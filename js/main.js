@@ -1249,6 +1249,10 @@ function render(){
  window.scrollTo({top:0,left:0,behavior:"instant"});
  if(baseList)initShop(baseList);
  initPage(parts);
+ try{var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll("section,.prod,.why-card,.fcard,.showcase-card,.num-card").forEach(function(n,i){
+   n.classList.add("reveal");n.style.transitionDelay=(i%4)*70+"ms";io.observe(n);});}catch(e){}
 }
 function initPage(parts){
  /* catalog tabs (home) */

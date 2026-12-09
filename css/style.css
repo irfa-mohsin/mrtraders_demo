@@ -860,3 +860,18 @@ html{scroll-behavior:smooth}
 img{max-width:100%}
 ::selection{background:#1e88c7;color:#fff}
 @media(max-width:760px){.wa-float{bottom:96px;right:14px}.chat-float{bottom:28px;right:14px}}
+
+/* ===== Animations: WhatsApp blink + scroll reveal ===== */
+.wa-float{animation:waBlink 1.6s ease-in-out infinite}
+.wa-float::after{content:"";position:absolute;inset:-6px;border-radius:50%;
+border:3px solid rgba(37,211,102,.75);animation:waRing 1.6s ease-out infinite;pointer-events:none}
+@keyframes waBlink{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes waRing{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.chat-float{animation:chatBob 3s ease-in-out infinite}
+@keyframes chatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.hero h1,.hero .lead{animation:fadeUp .9s ease both}
+.hero .lead{animation-delay:.15s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wa-float,.chat-float,.reveal{animation:none;transition:none;opacity:1;transform:none}}
