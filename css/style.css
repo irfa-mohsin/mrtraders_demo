@@ -848,3 +848,5 @@ footer a:hover{color:#35a3dd}
 .wa-float{background:#25d366}
 .chat-float{background:linear-gradient(135deg,#35a3dd,#14719f)}
 .float-dot{display:none}
+footer,footer p,footer span,footer li{color:#c7d3de!important}
+footer b,footer strong{color:#fff!important}
