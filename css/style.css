@@ -722,3 +722,23 @@ html[data-theme="light"] .quote-bar{background:#161616}
 html[data-theme="light"] .chat-float{background:#ffc72c}
 html[data-theme="light"] .best-badge{background:#ffc72c;color:#111}
 html[data-theme="light"] .trust-item b{color:#b45309}
+
+/* ===== Floating icons improvement ===== */
+.wa-float,.chat-float{width:auto;height:56px;border-radius:999px;padding:0 20px 0 16px;
+display:flex;align-items:center;gap:9px;text-decoration:none;
+transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.wa-float svg{width:28px;height:28px;flex:none}
+.chat-float svg{width:26px;height:26px;flex:none}
+.float-label{font-weight:800;font-size:.92rem;letter-spacing:-.01em}
+.wa-float .float-label{color:#fff}
+.chat-float .float-label{color:#111}
+.wa-float:hover,.chat-float:hover{transform:translateY(-3px) scale(1.03)}
+.wa-float{box-shadow:0 16px 36px -12px rgba(34,193,94,.65)}
+.chat-float{box-shadow:0 16px 36px -12px rgba(255,199,44,.55)}
+.float-dot{position:absolute;top:8px;right:12px;width:10px;height:10px;border-radius:50%;
+background:#ffc72c;border:2px solid #0d0d0d;animation:floatPulse 1.8s ease-in-out infinite}
+@keyframes floatPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.75}}
+@media(max-width:560px){.float-label{display:none}
+ .wa-float,.chat-float{width:54px;height:54px;padding:0;justify-content:center;border-radius:50%}}
+@media(prefers-reduced-motion:reduce){.float-dot{animation:none}
+ .wa-float:hover,.chat-float:hover{transform:none}}
