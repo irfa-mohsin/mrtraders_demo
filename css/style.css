@@ -769,3 +769,17 @@ html[data-theme="light"] .pagination button.active{background:#ffc72c;color:#111
 .chat-float svg{width:30px;height:30px}
 .float-dot{top:4px;right:4px}
 @media(max-width:560px){.wa-float,.chat-float{width:56px;height:56px}}
+
+/* ===== Light mode force-fix + badge position ===== */
+html[data-theme="light"]{--bg:#f6f7f9!important;--bg2:#eef1f4!important;--panel:#ffffff!important;
+--panel2:#f1f4f7!important;--ink:#141a21!important;--muted:#52606d!important;--faint:#7c8a96!important;
+--line:rgba(20,26,33,.1)!important;--line2:rgba(20,26,33,.2)!important;
+--header-bg:rgba(255,255,255,.92)!important;
+--card:linear-gradient(160deg,#ffffff,#f4f6f8)!important}
+html[data-theme="light"] body{background:#f6f7f9;color:#141a21}
+html[data-theme="light"] header{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .prod,html[data-theme="light"] .why-card,
+html[data-theme="light"] .panel,html[data-theme="light"] .pcard,
+html[data-theme="light"] .fcard{background:#fff;color:#141a21}
+.real-card .best-badge{top:auto;bottom:14px;left:14px}
+.chat-panel{z-index:120}
