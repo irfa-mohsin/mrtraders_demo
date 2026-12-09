@@ -250,7 +250,10 @@ function renderChrome(route){
     +'<a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a>'
     +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact</a></div></div>'
   +'</nav>'
-  +'<div class="head-tools"><label class="head-search">⌕ <input id="headSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
+   +'<div class="head-tools"><button class="theme-toggle" type="button" id="themeToggle" '
+ +'aria-label="Toggle light and dark mode" title="Light / dark mode">'
+ +((document.documentElement&&document.documentElement.getAttribute("data-theme"))==="light"?"☾":"☀")+'</button>'
+ +'<label class="head-search">⌕ <input id="headSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
   +'<a class="quote-btn" href="#/contact">Get a quote <span aria-hidden="true">→</span><span class="count" id="navCount">'+quoteCount()+'</span></a>'
   +'<button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>';
  el("mobileMenu").innerHTML='<label class="mobile-search">⌕ <input id="mobileSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
@@ -1423,6 +1426,12 @@ document.addEventListener("click",function(e){
   if(q){var a=ANSWERS[+q.getAttribute("data-chat-q")];bubble(a[0],true);
    setTimeout(function(){bubble(a[1]);},250);}});
 })();
+document.addEventListener("click",function(e){
+ var t=e.target.closest?e.target.closest("#themeToggle"):null;if(!t)return;
+ var next=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";
+ document.documentElement.setAttribute("data-theme",next);
+ try{localStorage.setItem("mrtraders_theme",next);}catch(err){}
+ t.textContent=next==="light"?"☾":"☀";});
 window.addEventListener("hashchange",render);
 /* ---------- Interactive 3D product stage (three.js) ---------- */
 window.initMRStage=function(holder, initialId){
