@@ -762,3 +762,10 @@ border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weig
  .pagination button{min-width:42px;padding:9px 12px}}
 html[data-theme="light"] .pagination button{background:#fff}
 html[data-theme="light"] .pagination button.active{background:#ffc72c;color:#111}
+
+/* ===== Logo-only floating icons ===== */
+.wa-float,.chat-float{width:60px;height:60px;padding:0;border-radius:50%;justify-content:center}
+.wa-float svg{width:32px;height:32px}
+.chat-float svg{width:30px;height:30px}
+.float-dot{top:4px;right:4px}
+@media(max-width:560px){.wa-float,.chat-float{width:56px;height:56px}}
