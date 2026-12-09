@@ -364,7 +364,7 @@ function pageHome(){
  +'<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="'+IMG.hero+'" alt="Warehouse lit by LED high-bay lights"></div>'
  +'<div class="hero-spec"><div class="hero-spec-main"><b id="heroModelName">MR Flood Light</b>'
  +'<span id="heroModelSpec">50W / 150W / 200W · 85~265V · In Stock</span></div>'
- +'<div class="hero-spec-buy"><span class="price" id="heroModelPrice">'+fmt(16800)+'</span>'
+ +'<div class="hero-spec-buy"><span class="price" id="heroModelPrice">Price on WhatsApp</span>'
  +'<button class="btn btn-amber hero-add" type="button" id="heroAdd" data-add="flood-100" data-watt="100">Add to quote</button></div></div>'
  +'<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
  +[["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]].map(function(m){
