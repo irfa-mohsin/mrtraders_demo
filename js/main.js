@@ -487,7 +487,26 @@ function initShop(baseList){
  var ft=el("filtersToggle"),fp=el("filtersPanel");
  if(ft&&fp)ft.addEventListener("click",function(){
   var open=fp.classList.toggle("open");ft.setAttribute("aria-expanded",open);});
- function render(){
+ var PAGE_META={"":{t:"MR Traders — LED Lighting for Homes & Industry"},
+"products":{t:"Products — MR Traders LED Lighting"},
+"applications":{t:"Applications — MR Traders LED Lighting"},
+"about":{t:"About — MR Traders"},clients:{t:"Our Clients — MR Traders"},
+oem:{t:"OEM Partnership — MR Traders"},certifications:{t:"Certifications — MR Traders"},
+careers:{t:"Careers — MR Traders"},"go-green":{t:"Go Green, Go Smart — MR Traders"},
+projects:{t:"Projects — MR Traders"},catalogs:{t:"Catalogs — MR Traders"},
+blog:{t:"Blog — MR Traders"},press:{t:"Press — MR Traders"},
+contact:{t:"Get a Quote — MR Traders"},compare:{t:"Compare Products — MR Traders"}};
+function setPageMeta(parts){
+ var title;
+ if(parts[0]==="product"&&parts[1]){var p=byId(parts[1]);
+  title=p?(p.name+" "+p.watts.join("/")+"W — MR Traders"):PAGE_META.products.t;}
+ else if(parts[0]==="products"&&parts[1]){var c=catById(parts[1]);
+  title=c?(c[1]+" — MR Traders"):PAGE_META.products.t;}
+ else title=(PAGE_META[parts[0]||""]||PAGE_META[""]).t;
+ document.title=title;
+ var og=document.querySelector('meta[property="og:title"]');
+ if(og)og.setAttribute("content",title);}
+function render(){
   var apps=[].slice.call(document.querySelectorAll("[data-fapp]:checked")).map(function(i){return i.getAttribute("data-fapp");});
   var warr=[].slice.call(document.querySelectorAll("[data-fwarr]:checked")).map(function(i){return +i.getAttribute("data-fwarr");});
   var maxW=+el("wattRange").value, q=el("shopSearch").value.trim().toLowerCase(), sort=el("shopSort").value;
@@ -1065,6 +1084,7 @@ function render(){
  else if(parts[0]==="blog"&&parts[1])html=pagePost(parts[1]);
  else if(ROUTES[route]){html=ROUTES[route]();if(route==="products")baseList=PRODUCTS;}
  else html=pageHome();
+ setPageMeta(parts);
  renderChrome(TOPMAP[parts[0]||""]||"home");
  el("app").innerHTML=html;
  window.scrollTo({top:0,left:0,behavior:"instant"});
@@ -1080,7 +1100,8 @@ function initPage(parts){
    el("catTiles").innerHTML=catTilesHTML(btn.getAttribute("data-cattab"));});});
  /* 3D stage (home hero + product page) */
  var holder=el("stageCanvas");
- if(holder&&window.initMRStage){
+ if(holder){
+  var startStage=function(){if(!window.initMRStage)return;
   var p=byId(parts[1]);
   var initial=p&&["highbay-150","flood-100","bulb-18","panel-36"].indexOf(p.id)>-1?p.id:"highbay-150";
   window.initMRStage(holder,initial);
@@ -1099,6 +1120,11 @@ function initPage(parts){
      el("heroModelPrice").textContent=fmt(mp.price);
      el("heroAdd").setAttribute("data-add",mp.id);el("heroAdd").setAttribute("data-watt",mp.watt);
     }});});
+  };
+  if(window.THREE)startStage();
+  else{var s=document.createElement("script");s.src="js/vendor/three.min.js";
+   s.onload=startStage;s.onerror=function(){/* photo fallback stays visible */};
+   document.head.appendChild(s);}
  }
  /* compare slider */
  var cmp=el("compare"),rng=el("compareRange");
