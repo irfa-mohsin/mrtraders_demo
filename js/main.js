@@ -1,87 +1,105 @@
 /* ================= MR Traders — sample catalog data ================= */
-var IMG={bulb:"assets/images/bulb.webp",panel:"assets/images/panel.webp",down:"assets/images/down.jpeg",tube:"assets/images/tube.webp",
-flood:"assets/images/flood.jpeg",street:"assets/images/street.webp",hero:"assets/images/hero.webp"};
+var IMG={bulb:"assets/images/mr-01.webp",panel:"assets/images/mr-02.webp",down:"assets/images/mr-03.jpeg",tube:"assets/images/mr-04.webp",
+flood:"assets/images/mr-05.jpeg",street:"assets/images/mr-06.webp",hero:"assets/images/mr-07.webp",
+mrBulb:"assets/images/mr-08.jpeg",mrBulb2:"assets/images/mr-09.jpeg",mrDown:"assets/images/mr-10.jpeg",
+mrDownBack:"assets/images/mr-11.jpeg",mrPanelSlim:"assets/images/mr-12.jpeg",
+mrPanelRound:"assets/images/mr-13.jpeg",mrPanelBack:"assets/images/mr-14.jpeg",
+mrCeiling:"assets/images/mr-15.jpeg",mrFlood50:"assets/images/mr-16.jpeg",
+mrFlood100:"assets/images/mr-17.jpeg",mrFlood150:"assets/images/mr-18.jpeg",
+mrFlood200:"assets/images/mr-19.jpeg",mrFanRod:"assets/images/mr-20.jpeg"};
+/* real MR product photos pushed to the repo (23 files, 17 unique) */
+var REAL_PHOTOS=[
+ [IMG.mrFlood150,"Flood Light 150W","flood-100"],[IMG.mrDown,"Downlight","down-12"],
+ [IMG.mrBulb,"LED Bulb","bulb-18"],[IMG.mrPanelRound,"Round Panel Light","slim-18"],
+ [IMG.mrFlood50,"Flood Light 50W","security-50"],[IMG.mrPanelSlim,"Slim Panel Light","panel-36"],
+ [IMG.mrFlood200,"Flood Light 200W","flood-400"],[IMG.mrCeiling,"Ceiling Light","ceiling-24"],
+ [IMG.mrFlood100,"Flood Light 100W","flood-100"],[IMG.mrPanelBack,"Panel — clips","slim-18"],
+ [IMG.mrDownBack,"Downlight — rear","down-12"],[IMG.mrFanRod,"Fan Rod 18 inch",""]];
+/* fan rod price list from the pushed MR Lights poster (Rs/piece, ex-godown Lahore) */
+var FAN_RODS=[[15,50,200],[18,50,230],[24,50,300],[30,25,380],[36,25,460],[42,25,530],
+[48,25,600],[60,25,750],[72,25,920],[84,25,1070],[96,25,1220],[108,25,1380],[120,25,1530],
+["Hook",100,150]];
 var GROUPS=[
- {id:"indoor",name:"Indoor Lighting",img:IMG.down,subs:"Panels · Pendants · Downlights · Track"},
+ {id:"indoor",name:"Indoor Lighting",img:IMG.mrDown,subs:"Panels · Pendants · Downlights · Track"},
  {id:"industrial",name:"Industrial Indoor",img:IMG.hero,subs:"High-Bay · Tri-Proof · Linear"},
- {id:"smart",name:"Smart & Decorative",img:IMG.bulb,subs:"Connected · Accent · Architectural · RGB"},
- {id:"outdoor",name:"Outdoor Lighting",img:IMG.flood,subs:"Street · Flood · Stadium · Security"}];
+ {id:"smart",name:"Smart & Decorative",img:IMG.mrBulb,subs:"Connected · Accent · Architectural · RGB"},
+ {id:"outdoor",name:"Outdoor Lighting",img:IMG.mrFlood150,subs:"Street · Flood · Stadium · Security"}];
 var CATS=[
- ["led-bulbs","LED Bulbs","indoor",IMG.bulb,"Everyday LED bulbs for homes and offices — bright, reliable output with clear warranty coverage."],
- ["ceiling-lights","LED Ceiling Lights","indoor",IMG.panel,"Surface-mounted ceiling lights that fit straight onto any ceiling — even light for every room."],
+ ["led-bulbs","LED Bulbs","indoor",IMG.mrBulb,"Everyday LED bulbs for homes and offices — bright, reliable output with clear warranty coverage."],
+ ["ceiling-lights","LED Ceiling Lights","indoor",IMG.mrCeiling,"Surface-mounted ceiling lights that fit straight onto any ceiling — even light for every room."],
  ["tube-lights","LED Tube Lights","industrial",IMG.tube,"High-efficacy LED tubes from 9W to 45W for homes, offices and industrial spaces."],
- ["down-lights","Down Lights","indoor",IMG.down,"Recessed downlights in globe, COB and adjustable formats, 6W to 25W."],
- ["panel-lights","Panel Lights","indoor",IMG.panel,"Flush panel lights for false ceilings — round, square and 2×2 formats for offices and homes."],
- ["slim-panel-lights","Slim Panel Lights","indoor",IMG.panel,"Low-profile slim panels for false ceilings and modern interiors with clean, even light."],
- ["surface-mount-lights","Surface Mount Lights","indoor",IMG.down,"Round and square surface-mount luminaires that install without a false ceiling."],
- ["spot-lights","Spot Lights","indoor",IMG.down,"Directional spot lights for retail, galleries and accent lighting."],
+ ["down-lights","Down Lights","indoor",IMG.mrDown,"Recessed downlights in globe, COB and adjustable formats, 6W to 25W."],
+ ["panel-lights","Panel Lights","indoor",IMG.mrPanelSlim,"Flush panel lights for false ceilings — round, square and 2×2 formats for offices and homes."],
+ ["slim-panel-lights","Slim Panel Lights","indoor",IMG.mrPanelRound,"Low-profile slim panels for false ceilings and modern interiors with clean, even light."],
+ ["surface-mount-lights","Surface Mount Lights","indoor",IMG.mrCeiling,"Round and square surface-mount luminaires that install without a false ceiling."],
+ ["spot-lights","Spot Lights","indoor",IMG.mrDown,"Directional spot lights for retail, galleries and accent lighting."],
  ["highbay-lights","Highbay Lights","industrial",IMG.hero,"Industrial highbay luminaires for warehouses, factories and tall spaces."],
  ["tri-proof-lights","Tri Proof Lights","industrial",IMG.tube,"Sealed tri-proof battens for damp, dusty and wash-down areas."],
  ["batten-lights","Batten Lights","industrial",IMG.tube,"Linear batten fittings for workshops, garages and utility areas."],
- ["strip-lights","Strip Lights","smart",IMG.bulb,"Flexible LED strips for coves, shelves, signage and accent lines."],
- ["track-lights","Track Lights","smart",IMG.down,"Adjustable track heads for retail displays and galleries."],
+ ["strip-lights","Strip Lights","smart",IMG.mrBulb2,"Flexible LED strips for coves, shelves, signage and accent lines."],
+ ["track-lights","Track Lights","smart",IMG.mrDown,"Adjustable track heads for retail displays and galleries."],
  ["street-lights","Street Lights","outdoor",IMG.street,"IP66 LED street lights from 30W to 350W for streets, roads and highways."],
- ["flood-lights","Flood Lights","outdoor",IMG.flood,"Waterproof LED flood lights from 20W to 400W, IP65/IP66, for security and area coverage."],
- ["canopy-lights","Canopy Lights","outdoor",IMG.flood,"Canopy luminaires for fuel pumps, parking decks and covered entrances."],
- ["high-mast-lights","High Mast Lights","outdoor",IMG.street,"High-mast floodlighting for yards, interchanges and large open areas."],
+ ["flood-lights","Flood Lights","outdoor",IMG.mrFlood150,"Waterproof LED flood lights from 20W to 400W, IP65/IP66, for security and area coverage."],
+ ["canopy-lights","Canopy Lights","outdoor",IMG.mrFlood100,"Canopy luminaires for fuel pumps, parking decks and covered entrances."],
+ ["high-mast-lights","High Mast Lights","outdoor",IMG.mrFlood200,"High-mast floodlighting for yards, interchanges and large open areas."],
  ["tunnel-lights","Tunnel Lights","outdoor",IMG.street,"Tunnel and underpass luminaires with controlled glare and surge protection."],
- ["stadium-lights","Stadium Lights","outdoor",IMG.flood,"High-output sports floodlighting for stadiums, arenas and courts."],
- ["security-lights","Security Lights","outdoor",IMG.flood,"Perimeter and security floodlights for boundaries and compounds."],
- ["projection-lights","Projection Lights","outdoor",IMG.flood,"Long-throw projection lights for facades and large-area throws."],
- ["module-lights","Module Lights","outdoor",IMG.bulb,"LED modules for signage, channel letters and decorative outlines."],
- ["search-lights","Search Lights","outdoor",IMG.flood,"Long-range search lights for security and inspection work."],
- ["padel-court-lights","Padel Court Lights","outdoor",IMG.flood,"Court floodlighting tuned for padel and small-sided sports."]];
+ ["stadium-lights","Stadium Lights","outdoor",IMG.mrFlood200,"High-output sports floodlighting for stadiums, arenas and courts."],
+ ["security-lights","Security Lights","outdoor",IMG.mrFlood50,"Perimeter and security floodlights for boundaries and compounds."],
+ ["projection-lights","Projection Lights","outdoor",IMG.mrFlood150,"Long-throw projection lights for facades and large-area throws."],
+ ["module-lights","Module Lights","outdoor",IMG.mrBulb,"LED modules for signage, channel letters and decorative outlines."],
+ ["search-lights","Search Lights","outdoor",IMG.mrFlood200,"Long-range search lights for security and inspection work."],
+ ["padel-court-lights","Padel Court Lights","outdoor",IMG.mrFlood150,"Court floodlighting tuned for padel and small-sided sports."]];
 /* id,name,cat,watts[],lumens,ip,warrantyYears,price,img,extra */
 var P=[
-["bulb-12","Aura LED Bulb","led-bulbs",[12],"1,200 lm","IP20",1,450,IMG.bulb,"E27 base · 6500K daylight"],
-["bulb-18","Aura LED Bulb Pro","led-bulbs",[18],"1,800 lm","IP20",1,650,IMG.bulb,"E27 base · brighter rooms & shops"],
-["ceiling-24","Halo Ceiling Light","ceiling-lights",[18,24,36],"2,400 lm","IP20",2,3200,IMG.panel,"Surface mount · no false ceiling needed"],
+["bulb-12","Aura LED Bulb","led-bulbs",[12],"1,200 lm","IP20",1,450,IMG.mrBulb,"E27 base · 6500K daylight"],
+["bulb-18","Aura LED Bulb Pro","led-bulbs",[18],"1,800 lm","IP20",1,650,IMG.mrBulb2,"E27 base · brighter rooms & shops"],
+["ceiling-24","Halo Ceiling Light","ceiling-lights",[18,24,36],"2,400 lm","IP20",2,3200,IMG.mrCeiling,"Surface mount · no false ceiling needed"],
 ["tube-18","T8 LED Tube 4 ft","tube-lights",[9,18,22],"1,900 lm","IP20",1,1450,IMG.tube,"Replaces 36W fluorescent"],
 ["tube-36","Industrial Tube","tube-lights",[28,36,45],"3,900 lm","IP20",2,2650,IMG.tube,"Workshops & production floors"],
-["down-12","Recessed Downlight","down-lights",[6,12,18,24],"1,080 lm","IP20",2,950,IMG.down,"6-inch cut-out · 4000K / 6500K"],
-["down-cob","COB Downlight","down-lights",[12,20,30],"2,100 lm","IP20",2,1750,IMG.down,"Focused beam · retail & lobbies"],
-["panel-36","Slim Panel Light 2×2","panel-lights",[36,48],"3,600 lm","IP20",2,2850,IMG.panel,"Recessed / surface · offices & clinics"],
-["panel-backlit","Backlit Panel","panel-lights",[40,48,72],"4,560 lm","IP20",3,4200,IMG.panel,"Even light, no yellowing diffuser"],
-["slim-18","Slim Panel Round","slim-panel-lights",[6,12,18,24],"1,620 lm","IP20",1,1150,IMG.panel,"False ceilings · homes & offices"],
-["surface-18","Surface Mount Round","surface-mount-lights",[12,18,24],"1,710 lm","IP20",2,1550,IMG.down,"No false ceiling required"],
-["spot-10","Track Spot Light","spot-lights",[10,20,30],"1,100 lm","IP20",2,1950,IMG.down,"Adjustable head · accent beams"],
+["down-12","Recessed Downlight","down-lights",[6,12,18,24],"1,080 lm","IP20",2,950,IMG.mrDown,"6-inch cut-out · 4000K / 6500K"],
+["down-cob","COB Downlight","down-lights",[12,20,30],"2,100 lm","IP20",2,1750,IMG.mrDownBack,"Focused beam · retail & lobbies"],
+["panel-36","Slim Panel Light 2×2","panel-lights",[36,48],"3,600 lm","IP20",2,2850,IMG.mrPanelSlim,"Recessed / surface · offices & clinics"],
+["panel-backlit","Backlit Panel","panel-lights",[40,48,72],"4,560 lm","IP20",3,4200,IMG.mrPanelRound,"Even light, no yellowing diffuser"],
+["slim-18","Slim Panel Round","slim-panel-lights",[6,12,18,24],"1,620 lm","IP20",1,1150,IMG.mrPanelRound,"False ceilings · homes & offices"],
+["surface-18","Surface Mount Round","surface-mount-lights",[12,18,24],"1,710 lm","IP20",2,1550,IMG.mrCeiling,"No false ceiling required"],
+["spot-10","Track Spot Light","spot-lights",[10,20,30],"1,100 lm","IP20",2,1950,IMG.mrDown,"Adjustable head · accent beams"],
 ["highbay-150","High-Bay Light","highbay-lights",[100,150,200],"21,000 lm","IP65",3,16800,IMG.hero,"140 lm/W · 6–10 m ceilings"],
 ["highbay-240","High-Bay Light Max","highbay-lights",[200,240,300],"33,600 lm","IP65",3,24500,IMG.hero,"Tall bays & heavy industry"],
 ["triproof-50","Tri-Proof Batten","tri-proof-lights",[40,50],"6,250 lm","IP66",3,5400,IMG.tube,"Damp & wash-down areas"],
 ["batten-36","LED Batten","batten-lights",[18,36],"3,420 lm","IP20",2,2350,IMG.tube,"Garages, stores & utility rooms"],
-["strip-5m","LED Strip 5 m","strip-lights",[24,48],"2,400 lm","IP20",1,1850,IMG.bulb,"Coves, shelves & signage"],
-["track-20","Track Light Bar","track-lights",[20,30],"2,000 lm","IP20",2,3400,IMG.down,"Retail displays & galleries"],
+["strip-5m","LED Strip 5 m","strip-lights",[24,48],"2,400 lm","IP20",1,1850,IMG.mrBulb2,"Coves, shelves & signage"],
+["track-20","Track Light Bar","track-lights",[20,30],"2,000 lm","IP20",2,3400,IMG.mrDown,"Retail displays & galleries"],
 ["street-120","Street Light","street-lights",[60,90,120,150],"14,400 lm","IP66",3,12400,IMG.street,"Surge protection · pole mount"],
 ["street-200","Street Light Highway","street-lights",[150,200,250,350],"30,000 lm","IP66",3,21800,IMG.street,"Main roads & highways"],
-["flood-100","Flood Light","flood-lights",[50,100,150,200],"11,000 lm","IP66",2,6850,IMG.flood,"Die-cast body · adjustable bracket"],
-["flood-400","Flood Light Max","flood-lights",[300,400],"44,000 lm","IP65",3,19800,IMG.flood,"Yards, facades & billboards"],
-["canopy-120","Canopy Light","canopy-lights",[100,120],"15,000 lm","IP65",3,14200,IMG.flood,"Fuel pumps & parking decks"],
-["mast-500","High Mast Flood","high-mast-lights",[400,500,1000],"65,000 lm","IP66",3,46500,IMG.street,"Interchanges & large yards"],
+["flood-100","Flood Light","flood-lights",[50,100,150,200],"11,000 lm","IP66",2,6850,IMG.mrFlood100,"Die-cast body · adjustable bracket"],
+["flood-400","Flood Light Max","flood-lights",[300,400],"44,000 lm","IP65",3,19800,IMG.mrFlood200,"Yards, facades & billboards"],
+["canopy-120","Canopy Light","canopy-lights",[100,120],"15,000 lm","IP65",3,14200,IMG.mrFlood150,"Fuel pumps & parking decks"],
+["mast-500","High Mast Flood","high-mast-lights",[400,500,1000],"65,000 lm","IP66",3,46500,IMG.mrFlood200,"Interchanges & large yards"],
 ["tunnel-140","Tunnel Light","tunnel-lights",[85,140,200],"19,600 lm","IP66",3,18900,IMG.street,"Controlled glare · surge protected"],
-["stadium-800","Stadium Flood","stadium-lights",[600,800,1000],"120,000 lm","IP66",3,88500,IMG.flood,"Arenas & sports grounds"],
-["security-50","Security Flood","security-lights",[30,50,100],"5,500 lm","IP66",2,3950,IMG.flood,"Boundaries & compounds"],
-["projection-300","Projection Light","projection-lights",[150,300,500],"36,000 lm","IP65",3,26400,IMG.flood,"Long-throw facade lighting"],
-["module-1","Signage Module","module-lights",[1,2],"110 lm","IP65",1,180,IMG.bulb,"Channel letters & outlines"],
-["search-300","Search Light","search-lights",[200,300,600],"27,000 lm","IP65",2,22400,IMG.flood,"Long-range security beam"],
-["padel-240","Padel Court Light","padel-court-lights",[240,320],"44,400 lm","IP66",3,31800,IMG.flood,"Even court coverage, low glare"]];
+["stadium-800","Stadium Flood","stadium-lights",[600,800,1000],"120,000 lm","IP66",3,88500,IMG.mrFlood200,"Arenas & sports grounds"],
+["security-50","Security Flood","security-lights",[30,50,100],"5,500 lm","IP66",2,3950,IMG.mrFlood50,"Boundaries & compounds"],
+["projection-300","Projection Light","projection-lights",[150,300,500],"36,000 lm","IP65",3,26400,IMG.mrFlood150,"Long-throw facade lighting"],
+["module-1","Signage Module","module-lights",[1,2],"110 lm","IP65",1,180,IMG.mrBulb,"Channel letters & outlines"],
+["search-300","Search Light","search-lights",[200,300,600],"27,000 lm","IP65",2,22400,IMG.mrFlood200,"Long-range security beam"],
+["padel-240","Padel Court Light","padel-court-lights",[240,320],"44,400 lm","IP66",3,31800,IMG.mrFlood150,"Even court coverage, low glare"]];
 var PRODUCTS=P.map(function(r){return{id:r[0],name:r[1],cat:r[2],watts:r[3],watt:r[3][Math.min(1,r[3].length-1)],
  lumens:r[4],ip:r[5],warranty:r[6],price:r[7],img:r[8],extra:r[9],sku:"MR-"+r[0].toUpperCase()};});
 var APPS=[
 ["warehouse","Warehouse","Highbay · Tri Proof · Tube",IMG.hero,["highbay-lights","tri-proof-lights","tube-lights"]],
-["parking-lot","Parking Lot","Canopy · Flood · High Mast",IMG.flood,["canopy-lights","flood-lights","high-mast-lights"]],
-["fuel-pump","Fuel Pump","Canopy · Street · Flood",IMG.flood,["canopy-lights","street-lights","flood-lights"]],
-["office","Office","Panel · Down Light · Linear",IMG.panel,["panel-lights","down-lights","slim-panel-lights"]],
+["parking-lot","Parking Lot","Canopy · Flood · High Mast",IMG.mrFlood150,["canopy-lights","flood-lights","high-mast-lights"]],
+["fuel-pump","Fuel Pump","Canopy · Street · Flood",IMG.mrFlood100,["canopy-lights","street-lights","flood-lights"]],
+["office","Office","Panel · Down Light · Linear",IMG.mrPanelSlim,["panel-lights","down-lights","slim-panel-lights"]],
 ["garage","Garage","Tri Proof · Tube · Canopy",IMG.tube,["tri-proof-lights","tube-lights","canopy-lights"]],
 ["factory","Factory","Highbay · Flood · Batten",IMG.hero,["highbay-lights","flood-lights","batten-lights"]],
 ["industries","Industries","High Mast · Projection · Highbay",IMG.hero,["high-mast-lights","projection-lights","highbay-lights"]],
-["retail","Retail","Track · Spot · Strip · Panel",IMG.down,["track-lights","spot-lights","strip-lights","panel-lights"]],
-["healthcare","Healthcare","Panel · Linear · Sealed",IMG.panel,["panel-lights","tri-proof-lights","down-lights"]],
-["hospitality","Hospitality","Strip · Pendant · Accent",IMG.bulb,["strip-lights","spot-lights","ceiling-lights"]],
-["security","Security","Flood · Projection · Emergency",IMG.flood,["security-lights","projection-lights","flood-lights"]],
+["retail","Retail","Track · Spot · Strip · Panel",IMG.mrDown,["track-lights","spot-lights","strip-lights","panel-lights"]],
+["healthcare","Healthcare","Panel · Linear · Sealed",IMG.mrPanelRound,["panel-lights","tri-proof-lights","down-lights"]],
+["hospitality","Hospitality","Strip · Pendant · Accent",IMG.mrBulb,["strip-lights","spot-lights","ceiling-lights"]],
+["security","Security","Flood · Projection · Emergency",IMG.mrFlood50,["security-lights","projection-lights","flood-lights"]],
 ["streets","Streets","Street · High Mast",IMG.street,["street-lights","high-mast-lights"]],
-["garden","Garden","Module · Flood · Security",IMG.street,["module-lights","flood-lights","security-lights"]],
-["stadium-arena","Stadium / Arena","Stadium · Projection · Flood",IMG.flood,["stadium-lights","projection-lights","flood-lights"]],
-["residential-home","Residential / Home","Bulb · Strip · Surface Mount",IMG.bulb,["led-bulbs","strip-lights","surface-mount-lights","ceiling-lights"]],
+["garden","Garden","Module · Flood · Security",IMG.mrFlood50,["module-lights","flood-lights","security-lights"]],
+["stadium-arena","Stadium / Arena","Stadium · Projection · Flood",IMG.mrFlood200,["stadium-lights","projection-lights","flood-lights"]],
+["residential-home","Residential / Home","Bulb · Strip · Surface Mount",IMG.mrBulb,["led-bulbs","strip-lights","surface-mount-lights","ceiling-lights"]],
 ["landscape-pathway","Landscape & Pathway","Module · Street · Flood",IMG.street,["module-lights","street-lights","security-lights"]]];
 var TIERS=[
  {y:1,name:"Standard Series",tag:"Everyday",desc:"Reliable everyday performance for homes, retail and offices."},
@@ -104,16 +122,16 @@ var PROJECTS=[
   desc:"Backlit panels and downlights across open-plan floors and meeting rooms.",meta:"Sample case",
   body:"A sample case study: 2×2 backlit panels with downlight accents, colour temperature matched across floors for a consistent look."}];
 var POSTS=[
- {id:"choose-bulbs",title:"How to choose LED bulbs: wattage, lumens and price explained",img:IMG.bulb,mins:8,
+ {id:"choose-bulbs",title:"How to choose LED bulbs: wattage, lumens and price explained",img:IMG.mrBulb,mins:8,
   desc:"Compare bulb wattage, lumens and price, and pick energy-efficient bulbs that last — with a simple buyer's checklist.",
   body:["Lumens measure brightness; watts measure power. A modern 12W LED bulb gives roughly the light of an old 75W incandescent, so shop by lumens first and watts second.","Check the base (E27 screw or B22 bayonet), the colour temperature — 3000K warm for living rooms, 6500K daylight for kitchens and work areas — and the warranty length, which is the clearest signal of driver quality.","Finally, compare price per lumen, not price per bulb. The cheapest bulb is rarely the cheapest light over three years."]},
- {id:"panel-guide",title:"LED panel lights: the complete guide to modern panel lighting",img:IMG.panel,mins:10,
+ {id:"panel-guide",title:"LED panel lights: the complete guide to modern panel lighting",img:IMG.mrPanelSlim,mins:10,
   desc:"Sizes, mounting, colour temperature and payback — how to pick the right LED panel for your space.",
   body:["Panels come in 2×2 ft and 1×4 ft formats for false ceilings, plus round and square slim panels for homes. Backlit panels age more gracefully than edge-lit ones because the diffuser does not yellow.","For offices, aim for even, glare-free light at desk level; 36–48W panels spaced on a regular grid usually beat a few overpowered fittings.","Payback is simple maths: watts saved × hours × tariff. Our savings calculator on the Go Green page does it in seconds."]},
- {id:"downlight-price",title:"Down lights price: what affects the cost of LED down lights",img:IMG.down,mins:7,
+ {id:"downlight-price",title:"Down lights price: what affects the cost of LED down lights",img:IMG.mrDown,mins:7,
   desc:"Wattage, drivers, housing, brand and warranty — what drives downlight pricing and how to choose value.",
   body:["Two downlights that look identical can differ three-fold in price. The gap is usually the driver, the heat sink mass, and the warranty behind them.","Cut-out size matters too: measure your ceiling hole before ordering, and match colour temperature across a room so the ceiling reads as one surface.","For bulk orders, ask for the price at your quantity — downlight pricing moves quickly with volume."]},
- {id:"strip-guide",title:"LED strip lights: types, price and where to use them",img:IMG.bulb,mins:9,
+ {id:"strip-guide",title:"LED strip lights: types, price and where to use them",img:IMG.mrBulb2,mins:9,
   desc:"SMD vs COB strips, interior, kitchen and commercial use, and what affects strip-light pricing.",
   body:["SMD strips show individual dots; COB strips give a continuous line of light and look far better in visible coves and shelves.","Price depends on LED density, colour rendering, waterproofing and the power supply you pair with the strip — never run a long strip from one end only.","Use aluminium channel for heat and a clean finish; it is the difference between a strip that lasts and one that dims in a year."]},
  {id:"warehouse-lighting",title:"Warehouse lighting: high-bay sizing without the guesswork",img:IMG.hero,mins:11,
@@ -166,7 +184,10 @@ function toast(msg){var t=el("toast");t.textContent=msg;t.classList.add("show");
 function addToQuote(id){state.quote[id]=(state.quote[id]||0)+1;syncQuoteBadge();
  var p=byId(id);toast((p?p.name:"Item")+" added to your quote list");
  document.querySelectorAll('[data-inq="'+id+'"]').forEach(function(n){n.textContent="In quote ×"+state.quote[id];n.style.display="";});}
-function syncQuoteBadge(){var c=el("navCount");if(c)c.textContent=quoteCount();}
+function syncQuoteBadge(){var c=el("navCount");if(c)c.textContent=quoteCount();
+ var bar=el("quoteBar");if(bar){var n=quoteCount();
+  bar.classList.toggle("show",n>0);
+  el("quoteBarText").innerHTML=n+" item"+(n===1?"":"s")+" in quote · <b>"+fmt(quoteTotal())+"</b>";}}
 
 /* ================= header / footer (reference nav structure) ================= */
 function dropCats(groupIds){
@@ -174,6 +195,13 @@ function dropCats(groupIds){
   var links=CATS.filter(function(c){return c[2]===gid;}).map(function(c){
    return '<a href="#/products/'+c[0]+'">'+c[1]+'</a>';}).join("");
   return '<div><h4>'+groupName(gid)+'</h4>'+links+'</div>';}).join("");
+}
+function headToolsHTML(){
+ var dark=document.documentElement.dataset.theme!=="light";
+ return '<div class="head-tools"><label class="head-search">\u2315 <input id="headSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
+  +'<button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to '+(dark?"light":"dark")+' theme" title="Switch theme">'+(dark?"\u2600":"\u263e")+'</button>'
+  +'<a class="quote-btn" href="#/contact"><span class="qlabel">Get a quote</span> <span aria-hidden="true">\u2192</span><span class="count" id="navCount">'+quoteCount()+'</span></a>'
+  +'<button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">\u2630</button></div>';
 }
 function renderChrome(route){
  var top=route.split("/")[0]||"home";
@@ -197,9 +225,7 @@ function renderChrome(route){
     +'<a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a>'
     +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact</a></div></div>'
   +'</nav>'
-  +'<div class="head-tools"><label class="head-search">⌕ <input id="headSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
-  +'<a class="quote-btn" href="#/contact">Get a quote <span aria-hidden="true">→</span><span class="count" id="navCount">'+quoteCount()+'</span></a>'
-  +'<button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>';
+  +headToolsHTML();
  el("mobileMenu").innerHTML='<h4>Products</h4><a href="#/products">All Products</a>'
   +CATS.slice(0,11).map(function(c){return '<a href="#/products/'+c[0]+'">'+c[1]+'</a>';}).join("")
   +'<h4>Applications</h4><a href="#/applications">All Applications</a>'
@@ -208,6 +234,13 @@ function renderChrome(route){
   +'<h4>Resources</h4><a href="#/projects">Projects</a><a href="#/catalogs">Catalogs</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a>'
   +'<h4>Company</h4><a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a>'
   +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact</a>';
+ el("themeBtn").addEventListener("click",function(){
+  var next=document.documentElement.dataset.theme==="light"?"dark":"light";
+  document.documentElement.dataset.theme=next;
+  this.textContent=next==="light"?"\u263e":"\u2600";
+  this.setAttribute("aria-label","Switch to "+(next==="light"?"dark":"light")+" theme");
+  toast(next==="light"?"Light theme on":"Dark theme on");});
+ syncQuoteBadge();
  el("burger").addEventListener("click",function(){
   var m=el("mobileMenu"),open=m.classList.toggle("open");
   this.setAttribute("aria-expanded",open);this.textContent=open?"✕":"☰";});
@@ -216,7 +249,7 @@ function renderChrome(route){
  hs.addEventListener("keydown",function(e){if(e.key==="Enter"){state.search=hs.value.trim().toLowerCase();location.hash="#/products";}});
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
   +'<div><h3>MR Traders</h3><p>LED lighting for homes, offices, factories and streets. Clear specs, open guide prices, and bulk quotes without the runaround.</p>'
-  +'<p style="margin-top:18px">Phone / WhatsApp: <b style="color:#fff">to be added</b><br>Email: <b style="color:#fff">to be added</b><br>Address: <b style="color:#fff">to be added</b></p></div>'
+  +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0321-4068093</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Ex-Godown Lahore</p></div>'
   +'<nav class="foot-links" aria-label="Explore"><h4>Explore</h4><a href="#/products">Products</a><a href="#/applications">Applications</a><a href="#/warranty/2">Warranty</a><a href="#/catalogs">Catalogs</a></nav>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a><a href="#/certifications">Certifications</a><a href="#/careers">Careers</a></nav>'
   +'<nav class="foot-links" aria-label="Resources"><h4>Resources</h4><a href="#/projects">Projects</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact Us →</a></nav>'
@@ -257,6 +290,30 @@ function catTilesHTML(mode){
   var n=PRODUCTS.filter(function(p){return catById(p.cat)[2]===g.id;}).length;
   return '<a class="cat-tile" href="#/products"><div class="ph"><img src="'+g.img+'" alt="'+g.name+'" loading="lazy"><span class="n">'+n+'</span></div>'
   +'<h3>'+g.name+'</h3><p>'+g.subs+'</p></a>';}).join("");
+}
+function realSectionHTML(){
+ return '<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Real MR products</p>'
+ +'<h2 class="sec">Straight from the godown shelf.</h2>'
+ +'<p class="lead" style="margin-bottom:36px">Actual MR flood lights, panels, downlights and bulbs — '
+ +'tap any photo to view it full-screen.</p>'
+ +'<div class="real-layout"><div class="real-grid">'
+ +REAL_PHOTOS.map(function(ph,i){
+   return '<button class="real-tile" type="button" data-lightbox="'+i+'" aria-label="View photo: '+ph[1]+'">'
+   +'<img src="'+ph[0]+'" alt="'+ph[1]+'" loading="lazy"><span><b>MR</b> '+ph[1]+'</span></button>';}).join("")
+ +'</div><div class="fan-panel"><p class="eyebrow2" style="margin-bottom:10px">Fan rod price list</p>'
+ +'<h3>Fan rods, priced by size.</h3>'
+ +'<p>Pick a size and quantity — the total updates instantly from the MR price list.</p>'
+ +'<div class="fan-fields"><div><label for="fanSize">Size</label><select id="fanSize">'
+ +FAN_RODS.map(function(r,i){
+   return '<option value="'+i+'"'+(i===1?" selected":"")+'>'
+   +(r[0]==="Hook"?"Fan Hook":"Fan Rod "+r[0]+" inch")+' — '+fmt(r[2])+'/pc</option>';}).join("")
+ +'</select></div><div><label for="fanQty">Pieces</label>'
+ +'<input id="fanQty" type="number" min="1" value="50" inputmode="numeric"></div></div>'
+ +'<div class="fan-total"><span>Total</span><b id="fanTotal">'+fmt(11500)+'</b></div>'
+ +'<p class="fan-note" id="fanNote"></p>'
+ +'<button class="btn btn-amber" type="button" id="copyFan">Copy fan rod enquiry</button>'
+ +'<p class="fan-note">Prices ex-godown Lahore, subject to change without notice. All sizes available on demand.</p>'
+ +'</div></div></div></section>';
 }
 function sustainHTML(){
  return '<section class="sustain center"><div class="wrap"><span class="tagpill">● Sustainability</span>'
@@ -324,6 +381,7 @@ function pageHome(){
  +'<div class="cat-tiles" id="catTiles" style="text-align:left">'+catTilesHTML("category")+'</div>'
  +'<p style="margin:52px 0 0"><a class="btn btn-amber" href="#/products">Explore the full catalog →</a></p>'
  +'</div></section>'
+ +realSectionHTML()
  +'<section style="padding-top:0"><div class="wrap"><div class="split"><div>'
  +'<p class="eyebrow2">Our approach</p><h2 class="sec">Pakistan-based LED supplier.</h2>'
  +'<p class="lead">MR Traders brings industrial-grade LED lighting to Pakistani sites — specified for local conditions, '
@@ -489,9 +547,24 @@ function pageProduct(id){
   .concat(PRODUCTS.filter(function(x){return catById(x.cat)[2]===c[2]&&x.cat!==p.cat;}))
   .slice(0,3);
  var stageId={"highbay-150":"highbay-150","flood-100":"flood-100","bulb-18":"bulb-18","panel-36":"panel-36"}[p.id]||"highbay-150";
+ var gal={"down-lights":[IMG.mrDown,IMG.mrDownBack],"spot-lights":[IMG.mrDown,IMG.mrDownBack],
+  "track-lights":[IMG.mrDown,IMG.mrDownBack],
+  "panel-lights":[IMG.mrPanelSlim,IMG.mrPanelRound,IMG.mrPanelBack],
+  "slim-panel-lights":[IMG.mrPanelRound,IMG.mrPanelBack,IMG.mrPanelSlim],
+  "surface-mount-lights":[IMG.mrCeiling,IMG.mrPanelRound,IMG.mrPanelBack],
+  "ceiling-lights":[IMG.mrCeiling,IMG.mrPanelRound,IMG.mrPanelBack],
+  "flood-lights":[IMG.mrFlood50,IMG.mrFlood100,IMG.mrFlood150,IMG.mrFlood200],
+  "security-lights":[IMG.mrFlood50,IMG.mrFlood100,IMG.mrFlood150],
+  "stadium-lights":[IMG.mrFlood200,IMG.mrFlood150,IMG.mrFlood100],
+  "canopy-lights":[IMG.mrFlood150,IMG.mrFlood100,IMG.mrFlood200],
+  "led-bulbs":[IMG.mrBulb,IMG.mrBulb2],"strip-lights":[IMG.mrBulb2,IMG.mrBulb],
+  "module-lights":[IMG.mrBulb,IMG.mrBulb2]}[p.cat]||[p.img];
  return '<section style="padding:56px 0 84px"><div class="wrap">'
- +'<p class="crumb"><a href="#/products">Products</a> · <a href="#/products/'+c[0]+'">'+c[1]+'</a> · <b style="color:var(--amber)">'+esc(p.name)+'</b></p>'
- +'<div class="pd"><div><div class="ph"><img src="'+p.img+'" alt="'+esc(p.name)+'"></div>'
+ +'<p class="crumb"><a href="#/products">Products</a> · <a href="#/products/'+c[0]+'">'+c[1]+'</a> · <b style="color:var(--amber-text)">'+esc(p.name)+'</b></p>'
+ +'<div class="pd"><div><div class="ph"><img id="pdImg" src="'+p.img+'" alt="'+esc(p.name)+'"></div>'
+ +(gal.length>1?'<div class="thumbs" role="group" aria-label="Product photos">'
+   +gal.map(function(g,i){return '<button type="button" data-thumb="'+g+'" aria-pressed="'+(g===p.img)+'" aria-label="Photo '+(i+1)+'"><img src="'+g+'" alt="" loading="lazy"></button>';}).join("")
+   +'</div>':'')
  +'<div class="stage"><div class="stage-top"><span>● View in 3D</span><span>Drag to rotate</span></div>'
  +'<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="'+IMG.hero+'" alt="Warehouse lit by LED high-bay lights"></div>'
  +'<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
@@ -861,7 +934,7 @@ function pageContact(){
  +'<h1>Let\'s light your facility.</h1>'
  +'<p class="lead">Order a sample, request a quote, or ask about a specific luminaire. '
  +'Build your quote list below, then copy or download the request to send to MR Traders.</p>'
- +'<div class="meta-row"><span>Call us: to be added</span><span>Visit us: address to be added</span><span>Email us: to be added</span></div>'
+ +'<div class="meta-row"><span>Malik M. Riaz: 0321-4068093</span><span>Malik M. Shehbaz: 0321-4887973</span><span>Ex-Godown Lahore</span></div>'
  +'</div></div>'
  +'<section><div class="wrap"><p class="eyebrow2">Talk to us</p><h2 class="sec">Send us an enquiry.</h2>'
  +'<p class="lead" style="margin-bottom:44px">Tell us about your facility and what you need — a sample, a spec, or a quote.</p>'
@@ -968,6 +1041,31 @@ function initPage(parts){
      el("heroAdd").setAttribute("data-add",mp.id);
     }});});
  }
+ /* fan rod price finder */
+ if(el("fanSize")){
+  var fanCalc=function(){
+   var r=FAN_RODS[+el("fanSize").value],qty=Math.max(1,+el("fanQty").value||1);
+   el("fanTotal").textContent=fmt(r[2]*qty);
+   el("fanNote").textContent=fmt(r[2])+" per piece · "+r[1]+" pcs per carton · "
+    +Math.ceil(qty/r[1])+" carton"+(Math.ceil(qty/r[1])===1?"":"s")+" for "+qty+" pcs";};
+  el("fanSize").addEventListener("change",fanCalc);
+  el("fanQty").addEventListener("input",fanCalc);fanCalc();
+  el("copyFan").addEventListener("click",function(){
+   var r=FAN_RODS[+el("fanSize").value],qty=Math.max(1,+el("fanQty").value||1);
+   var text="MR Traders — Fan Rod Enquiry\n"
+    +(r[0]==="Hook"?"Fan Hook":"Fan Rod "+r[0]+" inch")+" × "+qty+" pcs @ "+fmt(r[2])
+    +" = "+fmt(r[2]*qty)+" (ex-godown Lahore)";
+   function done(){toast("Fan rod enquiry copied — paste it into WhatsApp to send");}
+   if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done,function(){downloadText("mr-fan-rod-enquiry.txt",text);done();});
+   else{downloadText("mr-fan-rod-enquiry.txt",text);done();}});
+ }
+ /* product photo thumbnails */
+ document.querySelectorAll("[data-thumb]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   document.querySelectorAll("[data-thumb]").forEach(function(b){b.setAttribute("aria-pressed","false");});
+   btn.setAttribute("aria-pressed","true");
+   var img=el("pdImg");if(img)img.src=btn.getAttribute("data-thumb");});});
  /* compare slider */
  var cmp=el("compare"),rng=el("compareRange");
  if(cmp&&rng)rng.addEventListener("input",function(){cmp.style.setProperty("--split",rng.value+"%");});
@@ -1053,6 +1151,29 @@ document.addEventListener("click",function(e){
  document.addEventListener("pointerleave",function(){
   if(current){current.style.setProperty("--rx","0deg");current.style.setProperty("--ry","0deg");current=null;}
  });
+})();
+/* photo lightbox */
+(function(){
+ var idx=0;
+ function show(i){
+  idx=(i+REAL_PHOTOS.length)%REAL_PHOTOS.length;
+  el("lbImg").src=REAL_PHOTOS[idx][0];
+  el("lbImg").alt=REAL_PHOTOS[idx][1];
+  el("lbCap").textContent="MR "+REAL_PHOTOS[idx][1]+"  ·  "+(idx+1)+" / "+REAL_PHOTOS.length;
+  el("lightbox").classList.add("open");}
+ function close(){el("lightbox").classList.remove("open");}
+ document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-lightbox]"):null;
+  if(t)show(+t.getAttribute("data-lightbox"));});
+ el("lbClose").addEventListener("click",close);
+ el("lbPrev").addEventListener("click",function(){show(idx-1);});
+ el("lbNext").addEventListener("click",function(){show(idx+1);});
+ el("lightbox").addEventListener("click",function(e){if(e.target===this)close();});
+ document.addEventListener("keydown",function(e){
+  if(!el("lightbox").classList.contains("open"))return;
+  if(e.key==="Escape")close();
+  if(e.key==="ArrowLeft")show(idx-1);
+  if(e.key==="ArrowRight")show(idx+1);});
 })();
 window.addEventListener("hashchange",render);
 /* ---------- Interactive 3D product stage (three.js) ---------- */
