@@ -1351,10 +1351,24 @@ document.addEventListener("click",function(e){
    el("chatQuick").innerHTML=ANSWERS.map(function(a,i){
     return '<button type="button" data-chat-q="'+i+'">'+a[0]+'</button>';}).join("")
     +'<a href="https://wa.me/'+SITE.whatsapp+'" target="_blank" rel="noopener">WhatsApp par baat karein</a>';}}
+ function sendChat(){var inp=el("chatText"),text=inp.value.trim();if(!text)return;
+  bubble(text,true);inp.value="";
+  var low=text.toLowerCase(),found=null;
+  var keys=[["price","Prices"],["rate","Prices"],["kitna","Prices"],["delivery","Delivery"],
+   ["warranty","Warranty"],["guarantee","Warranty"],["bulk","Bulk / dealer order"],
+   ["dealer","Bulk / dealer order"],["fan rod","Fan rod sizes"],["contact","Contact"],
+   ["number","Contact"],["address","Contact"],["lahore","Delivery"]];
+  for(var i=0;i<keys.length;i++){if(low.indexOf(keys[i][0])>-1){
+   found=ANSWERS.filter(function(a){return a[0]===keys[i][1];})[0];break;}}
+  setTimeout(function(){bubble(found?found[1]:
+   "Is sawal ka jawab main WhatsApp par confirm kar dunga — neeche WhatsApp button se Malik M. Riaz (0321-4068093) ko message karein.");},250);}
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="chatText")sendChat();});
  document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("#chatFloat")){openChat();return;}
   if(e.target.closest&&e.target.closest("#chatClose")){
    el("chatPanel").hidden=true;el("chatFloat").setAttribute("aria-expanded","false");return;}
+  if(e.target.closest&&e.target.closest("#chatSend")){sendChat();return;}
   var q=e.target.closest?e.target.closest("[data-chat-q]"):null;
   if(q){var a=ANSWERS[+q.getAttribute("data-chat-q")];bubble(a[0],true);
    setTimeout(function(){bubble(a[1]);},250);}});
@@ -1394,7 +1408,7 @@ window.initMRStage=function(holder, initialId){
     var plastic  = new THREE.MeshStandardMaterial({color:0xf2f4f6, roughness:0.42, metalness:0.05});
     var lensWarm = new THREE.MeshStandardMaterial({color:0xfff3d6, emissive:0xffd98a, emissiveIntensity:2.4, roughness:0.35});
     var lensCool = new THREE.MeshStandardMaterial({color:0xf4fbff, emissive:0xd9f1ff, emissiveIntensity:1.9, roughness:0.35});
-    var amberRing= new THREE.MeshStandardMaterial({color:0xffb81c, emissive:0xff9d00, emissiveIntensity:1.1, roughness:0.4});
+    var amberRing= new THREE.MeshStandardMaterial({color:0xf97316, emissive:0xea580c, emissiveIntensity:1.1, roughness:0.4});
 
     function mesh(geo, mat, x, y, z, rx, ry, rz){
       var m = new THREE.Mesh(geo, mat);
@@ -1534,7 +1548,7 @@ window.initMRStage=function(holder, initialId){
       0,-2.02,0, -Math.PI/2);
     scene.add(floor);
     scene.add(mesh(new THREE.TorusGeometry(1.75,0.016,10,90),
-      new THREE.MeshStandardMaterial({color:0xffb81c, emissive:0xff9d00, emissiveIntensity:0.45, roughness:0.5}),
+      new THREE.MeshStandardMaterial({color:0xf97316, emissive:0xea580c, emissiveIntensity:0.45, roughness:0.5}),
       0,-2.0,0, Math.PI/2));
 
     var sprite = (function(){
