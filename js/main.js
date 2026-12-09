@@ -367,8 +367,7 @@ function pageHome(){
  +'<div class="hero-spec-buy"><span class="price" id="heroModelPrice">Price on WhatsApp</span>'
  +'<button class="btn btn-amber hero-add" type="button" id="heroAdd" data-add="flood-100" data-watt="100">Add to quote</button></div></div>'
  +'<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
- +[[stageId,esc(p.name)],["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]]
-  .filter(function(m,i,a){return a.findIndex(function(x){return x[0]===m[0];})===i;}).map(function(m){
+ +[["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]].map(function(m){
    return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]==="flood-100")+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div></div>'
  +'<div class="trust-strip"><div class="wrap trust-row">'
@@ -720,7 +719,8 @@ function pageProduct(id){
  +'<div class="stage"><div class="stage-top"><span>● View in 3D</span><span>Drag to rotate</span></div>'
  +'<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="'+IMG.hero+'" alt="Warehouse lit by LED high-bay lights"></div>'
  +'<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
- +[["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]].map(function(m){
+ +[[stageId,esc(p.name)],["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]]
+  .filter(function(m,i,a){return a.findIndex(function(x){return x[0]===m[0];})===i;}).map(function(m){
    return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]===stageId)+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div>'
  +'<div><p class="eyebrow2">'+groupName(c[2])+' · '+c[1]+'</p>'
