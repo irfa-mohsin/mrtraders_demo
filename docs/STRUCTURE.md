@@ -13,13 +13,9 @@ mrtraders_demo/
 │       └── three.min.js    # Three.js library for the 3D product stage
 ├── assets/
 │   └── images/             # Product and hero images (no data URIs in code)
-│       ├── hero.webp
-│       ├── bulb.webp
-│       ├── panel.webp
-│       ├── down.jpeg
-│       ├── tube.webp
-│       ├── flood.jpeg
-│       └── street.webp
+│       ├── bulb.webp, panel.webp, down.jpeg, tube.webp, flood.jpeg, street.webp, hero.webp
+│       ├── mr-01.webp … mr-20.jpeg   # Site images, incl. 13 real MR product photos
+│       └── WhatsApp Image … .jpeg    # Original user-supplied photos (17 unique, 6 duplicates)
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
