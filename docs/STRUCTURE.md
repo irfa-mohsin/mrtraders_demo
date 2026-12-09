@@ -1,0 +1,51 @@
+# Project structure
+
+## Layout
+
+```
+mrtraders_demo/
+├── index.html              # Full demo site (single-file build)
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
+├── .gitignore
+└── docs/
+    ├── STRUCTURE.md        # This file
+    └── DEPLOYMENT.md
+```
+
+`index.html` is a single-file build: HTML, CSS and JavaScript are in one file and
+assets are inlined, so the site works by opening the file or by serving the repo root.
+Splitting it into `css/`, `js/` and `assets/` folders is the next step when the site
+moves from demo to a production build.
+
+## Page map
+
+All pages are hash-routed inside `index.html`, in the MR Traders dark / amber theme.
+
+| Page | Purpose |
+| --- | --- |
+| Home | Hero with 3D stage, stats, sectors, catalog tabs, origin, results, featured categories, sustainability, FAQ |
+| Products | Shop with filters, search and sort (31 sample products) |
+| Product detail | Specs, guide price, 3D viewer, Add to Quote |
+| Applications | 16 application pages (home, office, factory, warehouse, street, etc.) |
+| Warranty | 3 warranty-tier pages |
+| About | Brand story and origin |
+| Our Clients | Client showcase |
+| OEM Partnership | OEM / private-label programme |
+| Certifications | Standards and certifications |
+| Careers | Open roles |
+| Go Green Go Smart | Sustainability + savings calculator |
+| Projects | Projects + case pages |
+| Catalogs | Downloadable catalogs |
+| Blog | Articles |
+| Press | Press releases |
+| Contact | Quote builder + enquiry form |
+
+## Key components
+
+- **3D stage** — hero product viewer, drag to rotate, tab switching syncs specs / price
+- **Catalog** — segmented filters, live result count, labeled spec grid (Power / Brightness / Warranty), In-quote badge
+- **Quote builder** — sticky quote bar, quantity controls, copy / download quote
+- **Calculator** — savings estimate from old lighting vs LED
+- **Comparison slider** — before / after lighting
