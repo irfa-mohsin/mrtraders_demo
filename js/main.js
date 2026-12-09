@@ -3,7 +3,7 @@
    whatsapp: international format, digits only, e.g. "923001234567".
    While it is empty, the WhatsApp button opens WhatsApp's share picker
    so the customer can still send the quote to any number. */
-var SITE={whatsapp:"923214068093",phone:"0321-4068093 / 0321-4887973",email:"",
+var SITE={whatsapp:"923214068093",phone:"0321-4068093 / 0321-4887973",email:"info@mrtraders.com",
 address:"Lahore (Ex-Godown)",ga4:"",metaPixel:"",
 contacts:[["Malik M. Riaz","0321-4068093"],["Malik M. Shehbaz","0321-4887973"]]};
 /* Analytics load only when real IDs are filled in above. */
@@ -357,7 +357,7 @@ function pageHome(){
  return '<div class="hero"><img class="hero-bg" src="'+IMG.hero+'" alt="" aria-hidden="true"><div class="wrap hero-grid">'
  +'<div class="hero-copy"><p class="kicker">LED lights in Pakistan for homes and industry</p>'
  +'<h1>Every Site.<br><span class="hero-accent">Lit Right.</span></h1>'
- +'<p class="sub">MR Traders supplies LED lighting with clear specs and guide prices on every product — for homes, offices, factories and streets.</p>'
+ +'<p class="sub">MR Traders is a specialized LED bulb manufacturer — durable, energy-efficient bulbs and flood lights in multiple voltage ranges for homes, shops and industry across Pakistan.</p>'
  +'<div class="hero-ctas"><a class="btn btn-amber" href="#/products">Explore products →</a><a class="btn btn-ghost" href="#/contact">Get a quote →</a></div>'
  +'<div class="hero-points"><span><b>140</b> lm/W efficacy</span><span><b>IP66</b> sealed outdoor</span><span><b>3-yr</b> Pro warranty</span></div></div>'
  +'<div class="stage hero-stage"><div class="stage-top"><span class="live-dot">View in 3D</span><span>Drag to rotate · scroll to explore</span></div>'
@@ -378,6 +378,25 @@ function pageHome(){
    ["Bulk / dealer orders","Dealer rates ke liye rabta karein"]]
   .map(function(t){return '<div class="trust-item"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join("")
  +'</div></div>'
+ +'<section><div class="wrap"><p class="eyebrow2">Our products</p>'
+ +'<h2 class="sec">MR Traders asal products.</h2>'
+ +'<p class="lead" style="margin-bottom:40px">Client ki asal range — tamam products 85~265V wide voltage par chalte hain. '
+ +'Price ke liye WhatsApp par inquire karein.</p>'
+ +'<div class="grid4 real-grid">'
+ +[["Signature","7W","In Stock","assets/images/real-signature.jpg","Premium 7W SMD ceiling light — elegant and energy efficient."],
+   ["MR Signature","7W","In Stock","assets/images/real-mr-signature.jpg","Cool Light 6500K super bright, Natural White 4000K, Warm White 3000K cozy and soft."],
+   ["MR Glow","7W","In Stock","assets/images/real-mr-glow.jpg","Ultra-slim, energy-saving SMD light — smart lighting upgrade."],
+   ["MR Flood Light","50W","In Stock","assets/images/real-flood-50.jpg","Powerful 50W flood light for outdoor and commercial use — bright, durable, weather-resistant."],
+   ["MR Flood Light","150W / 200W","In Stock","assets/images/real-flood-150.jpg","Main gates, courtyards, parking, factories, gardens aur security lighting ke liye."],
+   ["MR LED Bulb","50W","Coming Soon","assets/images/real-mr-bulb-50.jpg","Maximum light, minimum bill. Heavy-duty power, crystal clear light, 85~265V wide voltage."],
+   ["MR LED Bulb","30W / 40W / 50W","Coming Soon","assets/images/real-mr-bulb.jpg","Bade rooms, commercial shops aur halls ke liye ideal. 85% energy saving."]]
+  .map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
+   +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
+   +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
+   +'<div class="actions"><a class="add real-inquire" target="_blank" rel="noopener" '
+   +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalam o Alaikum, mujhe "+p[0]+" "+p[1]+" ki price chahiye.")+'">Inquire on WhatsApp</a></div>'
+   +'</div></article>';}).join("")
+ +'</div></div></section>'
  +'<div class="wrap"><div class="stats-strip">'
  +'<div class="stat"><b>'+PRODUCTS.length+'<em>+</em></b><span>Products listed</span></div>'
  +'<div class="stat"><b>'+CATS.length+'</b><span>Product categories</span></div>'
@@ -459,7 +478,7 @@ function pageHome(){
    ["Lahore godown se supply","Prices ex-godown Lahore hain, tamam fan rod sizes demand par bhi available hain."],
    ["Warranty claim bhi WhatsApp par","Har product par warranty likhi hai, claim form bhi WhatsApp se hi jata hai — daftar ke chakkar nahi."],
    ["Dealer aur bulk rates","Dukaan aur project orders ke liye Malik M. Shehbaz se dealer rates confirm karein: 0321-4887973."],
-   ["Sawal ka jawab foran","Site par chatbot hai, aur WhatsApp icon se seedha baat bhi ho jati hai."]]
+   ["Specialized manufacturer","LED bulb production par mukammal focus — har bulb dispatch se pehle test hota hai, 25,000+ hours lifespan."]]
   .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
  +'</div></div></section>'
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Customer reviews</p>'

@@ -678,3 +678,7 @@ html[data-theme="light"] .hero .btn-ghost,html[data-theme="light"] .page-hero .b
 html[data-theme="light"] .theme-toggle{background:rgba(20,26,33,.05)}
 html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#c4cdd6;border-color:#eef1f4}
 @media(max-width:760px){.theme-toggle{width:42px;height:42px}}
+
+.real-grid{margin-top:0}
+.real-desc{color:var(--muted);line-height:1.6;font-size:.93rem;margin:8px 0 16px}
+.real-inquire{display:grid;place-items:center;text-decoration:none;text-align:center}
