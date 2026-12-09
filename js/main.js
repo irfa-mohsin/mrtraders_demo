@@ -362,13 +362,13 @@ function pageHome(){
  +'<div class="hero-points"><span><b>140</b> lm/W efficacy</span><span><b>IP66</b> sealed outdoor</span><span><b>3-yr</b> Pro warranty</span></div></div>'
  +'<div class="stage hero-stage"><div class="stage-top"><span class="live-dot">View in 3D</span><span>Drag to rotate · scroll to explore</span></div>'
  +'<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="'+IMG.hero+'" alt="Warehouse lit by LED high-bay lights"></div>'
- +'<div class="hero-spec"><div class="hero-spec-main"><b id="heroModelName">High-Bay Light</b>'
- +'<span id="heroModelSpec">100W / 150W / 200W · 21,000 lm · IP65</span></div>'
+ +'<div class="hero-spec"><div class="hero-spec-main"><b id="heroModelName">MR Flood Light</b>'
+ +'<span id="heroModelSpec">50W / 150W / 200W · 85~265V · In Stock</span></div>'
  +'<div class="hero-spec-buy"><span class="price" id="heroModelPrice">'+fmt(16800)+'</span>'
- +'<button class="btn btn-amber hero-add" type="button" id="heroAdd" data-add="highbay-150" data-watt="150">Add to quote</button></div></div>'
+ +'<button class="btn btn-amber hero-add" type="button" id="heroAdd" data-add="flood-100" data-watt="100">Add to quote</button></div></div>'
  +'<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
- +[["highbay-150","High-Bay"],["flood-100","Flood"],["bulb-18","Bulb"],["panel-36","Panel"]].map(function(m){
-   return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]==="highbay-150")+'">'+m[1]+'</button>';}).join("")
+ +[["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]].map(function(m){
+   return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]==="flood-100")+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div></div>'
  +'<div class="trust-strip"><div class="wrap trust-row">'
  +[["Lahore based","Ex-godown Lahore se supply"],
@@ -686,7 +686,7 @@ function pageProduct(id){
  +'<div class="stage"><div class="stage-top"><span>● View in 3D</span><span>Drag to rotate</span></div>'
  +'<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="'+IMG.hero+'" alt="Warehouse lit by LED high-bay lights"></div>'
  +'<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
- +[["highbay-150","High-Bay"],["flood-100","Flood"],["bulb-18","Bulb"],["panel-36","Panel"]].map(function(m){
+ +[["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]].map(function(m){
    return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]===stageId)+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div>'
  +'<div><p class="eyebrow2">'+groupName(c[2])+' · '+c[1]+'</p>'
@@ -1220,7 +1220,7 @@ function initPage(parts){
  if(holder){
   var startStage=function(){if(!window.initMRStage)return;
   var p=byId(parts[1]);
-  var initial=p&&["highbay-150","flood-100","bulb-18","panel-36"].indexOf(p.id)>-1?p.id:"highbay-150";
+  var initial=p&&["flood-100","bulb-18","panel-36"].indexOf(p.id)>-1?p.id:"flood-100";
   window.initMRStage(holder,initial);
   document.querySelectorAll("[data-model]").forEach(function(btn){
    btn.addEventListener("click",function(){
@@ -1230,11 +1230,13 @@ function initPage(parts){
     if(window.MRStage)window.MRStage.show(id);
     /* keep the hero spec / price / quote button in sync with the 3D model */
     var mp=byId(id);
+    var REAL3D={"flood-100":["MR Flood Light","50W / 150W / 200W · 85~265V · In Stock"],
+     "bulb-18":["MR LED Bulb","30W / 40W / 50W · 85~265V · Coming Soon"],
+     "panel-36":["Signature SMD","7W · 85~265V · In Stock"]};
     if(mp&&el("heroModelName")){
-     el("heroModelName").textContent=mp.name;
-     el("heroModelSpec").textContent=mp.watts.map(function(w){return w+"W";}).join(" / ")
-      +" · "+mp.lumens+" · "+mp.ip+" · "+mp.warranty+"-yr warranty";
-     el("heroModelPrice").textContent=fmt(mp.price);
+     el("heroModelName").textContent=(REAL3D[id]||[mp.name])[0];
+     el("heroModelSpec").textContent=(REAL3D[id]||["",mp.lumens])[1];
+     el("heroModelPrice").textContent="Price on WhatsApp";
      el("heroAdd").setAttribute("data-add",mp.id);el("heroAdd").setAttribute("data-watt",mp.watt);
     }});});
   };
@@ -1486,7 +1488,7 @@ window.initMRStage=function(holder, initialId){
     var plastic  = new THREE.MeshStandardMaterial({color:0xf2f4f6, roughness:0.42, metalness:0.05});
     var lensWarm = new THREE.MeshStandardMaterial({color:0xfff3d6, emissive:0xffd98a, emissiveIntensity:2.4, roughness:0.35});
     var lensCool = new THREE.MeshStandardMaterial({color:0xf4fbff, emissive:0xd9f1ff, emissiveIntensity:1.9, roughness:0.35});
-    var amberRing= new THREE.MeshStandardMaterial({color:0xf97316, emissive:0xea580c, emissiveIntensity:1.1, roughness:0.4});
+    var amberRing= new THREE.MeshStandardMaterial({color:0xffc72c, emissive:0xe0a800, emissiveIntensity:1.1, roughness:0.4});
 
     function mesh(geo, mat, x, y, z, rx, ry, rz){
       var m = new THREE.Mesh(geo, mat);
@@ -1626,7 +1628,7 @@ window.initMRStage=function(holder, initialId){
       0,-2.02,0, -Math.PI/2);
     scene.add(floor);
     scene.add(mesh(new THREE.TorusGeometry(1.75,0.016,10,90),
-      new THREE.MeshStandardMaterial({color:0xf97316, emissive:0xea580c, emissiveIntensity:0.45, roughness:0.5}),
+      new THREE.MeshStandardMaterial({color:0xffc72c, emissive:0xe0a800, emissiveIntensity:0.45, roughness:0.5}),
       0,-2.0,0, Math.PI/2));
 
     var sprite = (function(){
