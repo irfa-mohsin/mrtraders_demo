@@ -3,7 +3,18 @@
    whatsapp: international format, digits only, e.g. "923001234567".
    While it is empty, the WhatsApp button opens WhatsApp's share picker
    so the customer can still send the quote to any number. */
-var SITE={whatsapp:"",phone:"",email:"",address:""};
+var SITE={whatsapp:"",phone:"",email:"",address:"",ga4:"",metaPixel:""};
+/* Analytics load only when real IDs are filled in above. */
+(function(){try{
+ if(SITE.ga4){var g=document.createElement("script");g.async=true;
+  g.src="https://www.googletagmanager.com/gtag/js?id="+SITE.ga4;document.head.appendChild(g);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+  gtag("js",new Date());gtag("config",SITE.ga4);}
+ if(SITE.metaPixel){var f=document.createElement("script");
+  f.src="https://connect.facebook.net/en_US/fbevents.js";document.head.appendChild(f);
+  window.fbq=function(){fbq.queue.push(arguments);};fbq.queue=[];
+  fbq("init",SITE.metaPixel);fbq("track","PageView");}
+}catch(e){}})();
 /* Real product photos supplied by the client (deduplicated). */
 var GALLERY=[
  "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.26%20PM.jpeg",
@@ -598,7 +609,17 @@ function pageWarranty(y){
  +'<section style="padding-top:0"><div class="wrap"><div class="grid3">'
  +TIERS.map(function(x){return '<a class="num-card" href="#/warranty/'+x.y+'" style="text-decoration:none;display:block">'
   +'<span class="no">'+x.y+' yrs</span><h3>'+x.name+'</h3><p>'+x.tag+' — '+x.desc+'</p></a>';}).join("")
- +'</div></div></section>';
+ +'</div></div></section>'
+ +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Warranty claim</p>'
+ +'<h2 class="sec">Something stopped working?</h2>'
+ +'<p class="lead" style="margin-bottom:36px">Tell us the product and the problem — we will reply with the next step under your warranty tier.</p>'
+ +'<div class="panel" style="max-width:720px"><div class="form-grid">'
+ +'<div><label for="claimName">Name *</label><input id="claimName" autocomplete="name" placeholder="Your name"></div>'
+ +'<div><label for="claimPhone">Phone / WhatsApp *</label><input id="claimPhone" autocomplete="tel" inputmode="tel" placeholder="03xx-xxxxxxx"></div>'
+ +'<div class="full"><label for="claimProduct">Product *</label><input id="claimProduct" placeholder="e.g. High-Bay Light 150W, bought March 2026"></div>'
+ +'<div class="full"><label for="claimIssue">What happened?</label><textarea id="claimIssue" rows="3" placeholder="Stopped working, flickering, dimmer than before…"></textarea></div>'
+ +'</div><div class="form-actions"><button class="btn btn-wa" type="button" id="claimBtn">Send claim on WhatsApp</button></div>'
+ +'<div class="status" id="claimStatus" aria-live="polite"></div></div></div></section>';
 }
 
 /* ================= PRODUCT DETAIL ================= */
@@ -860,6 +881,25 @@ function pageGoGreen(){
  +'<div class="calc-rows"><div><span>Saving per month</span><b id="saveMonth">Rs 0</b></div>'
  +'<div><span>Units saved / month</span><b id="saveUnits">0 kWh</b></div></div></div></div>'
  +'</div></section>'
+ +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Room light calculator</p>'
+ +'<h2 class="sec">How many lights does your space need?</h2>'
+ +'<p class="lead" style="margin-bottom:44px">Enter the room size and how it is used. '
+ +'We estimate the brightness needed and how many of our lights cover it.</p>'
+ +'<div class="calc"><div class="calc-fields">'
+ +'<div class="field"><label for="roomL">Room length (ft)</label><input id="roomL" type="number" min="1" value="20"></div>'
+ +'<div class="field"><label for="roomW">Room width (ft)</label><input id="roomW" type="number" min="1" value="15"></div>'
+ +'<div class="field"><label for="roomUse">Space is used as</label><select id="roomUse">'
+ +'<option value="150">Home / living (150 lux)</option><option value="300" selected>Office / shop (300 lux)</option>'
+ +'<option value="500">Workshop / factory (500 lux)</option><option value="200">Warehouse (200 lux)</option></select></div>'
+ +'<div class="field"><label for="roomProd">Light to use</label><select id="roomProd">'
+ +PRODUCTS.slice(0,14).map(function(p){return '<option value="'+p.id+'">'+p.name+' · '+p.lumens+'</option>';}).join("")
+ +'</select></div></div>'
+ +'<div class="calc-result" aria-live="polite"><div class="big" id="roomQty">–</div>'
+ +'<p id="roomNote">lights estimated for this space</p>'
+ +'<div class="calc-rows"><div><span>Area</span><b id="roomArea">–</b></div>'
+ +'<div><span>Brightness needed</span><b id="roomLumens">–</b></div></div>'
+ +'<p style="margin-top:20px"><button class="btn btn-amber" type="button" id="roomAdd">Add these to my quote</button></p>'
+ +'</div></div></div></section>'
  +sustainHTML()
  +ctaHTML("Plan a greener, smarter install.","Tell us about your site and we will model the savings, controls and payback.");
 }
@@ -1006,7 +1046,8 @@ function pageContact(){
  +'placeholder="Anything we should know — site size, ceiling height, deadline, delivery city…"></textarea></div></div>'
  +'<div class="form-actions"><button class="btn btn-wa" type="button" id="waQuote">Send quote on WhatsApp</button>'
  +'<button class="btn btn-amber" type="button" id="copyQuote">Copy quote request</button>'
- +'<button class="btn btn-outline" type="button" id="downloadQuote">Download (.txt)</button></div>'
+ +'<button class="btn btn-outline" type="button" id="downloadQuote">Download (.txt)</button>'
+ +'<button class="btn btn-outline" type="button" id="printQuote">Print / Save PDF</button></div>'
  +'<div class="status" id="quoteStatus" aria-live="polite"></div></form></div></div>'
  +'</div></section>';
 }
@@ -1148,6 +1189,42 @@ function initPage(parts){
    el("oldWatt").value=v[0];el("newWatt").value=v[1];calc();});
   calc();
  }
+ /* room light calculator */
+ if(el("roomL")){
+  var roomCalc=function(){
+   var L=+el("roomL").value||0,W=+el("roomW").value||0,lux=+el("roomUse").value||300;
+   var p=byId(el("roomProd").value),per=parseInt(String(p.lumens).replace(/[^0-9]/g,""),10)||1000;
+   var areaFt=L*W,areaM=areaFt*0.0929,need=Math.round(areaM*lux/0.7);
+   var qty=Math.max(1,Math.ceil(need/per));
+   el("roomQty").textContent=qty;
+   el("roomNote").textContent="× "+p.name+" ("+p.watt+"W) estimated for this space";
+   el("roomArea").textContent=areaFt.toLocaleString()+" sq ft";
+   el("roomLumens").textContent=need.toLocaleString()+" lm";
+   return{p:p,qty:qty};};
+  ["roomL","roomW","roomUse","roomProd"].forEach(function(id){
+   el(id).addEventListener("input",roomCalc);el(id).addEventListener("change",roomCalc);});
+  el("roomAdd").addEventListener("click",function(){
+   var r=roomCalc(),key=r.p.id+"@"+r.p.watt;
+   state.quote[key]=(state.quote[key]||0)+r.qty;saveQuote();syncQuoteBadge();
+   toast(r.qty+" × "+r.p.name+" added to your quote");});
+  roomCalc();
+ }
+ /* warranty claim */
+ if(el("claimBtn")){
+  el("claimBtn").addEventListener("click",function(){
+   var name=el("claimName").value.trim(),phone=el("claimPhone").value.trim(),
+       prod=el("claimProduct").value.trim(),issue=el("claimIssue").value.trim();
+   var st=el("claimStatus");
+   if(!name||!phone||!prod){st.textContent="Please add your name, phone and the product.";
+    st.className="status err";return;}
+   var text="MR Traders — Warranty Claim\nName: "+name+"\nPhone: "+phone
+    +"\nProduct: "+prod+"\nIssue: "+(issue||"-");
+   var url=SITE.whatsapp?("https://wa.me/"+SITE.whatsapp+"?text="+encodeURIComponent(text))
+    :("https://api.whatsapp.com/send?text="+encodeURIComponent(text));
+   window.open(url,"_blank","noopener");
+   st.textContent="Opening WhatsApp with your warranty claim ready to send.";
+   st.className="status ok";});
+ }
  /* quote form */
  if(el("quoteItems")){
   var refresh=function(){saveQuote();el("quoteItems").innerHTML=quoteItemsHTML();
@@ -1178,6 +1255,26 @@ function initPage(parts){
    if(navigator.clipboard&&navigator.clipboard.writeText)
     navigator.clipboard.writeText(text).then(done,function(){downloadText("mr-traders-quote.txt",text);done();});
    else{downloadText("mr-traders-quote.txt",text);done();}});
+  el("printQuote").addEventListener("click",function(){
+   if(!validateQuote())return;
+   var rows=quoteEntries().map(function(e){
+    return "<tr><td>"+esc(e.p.name)+" "+e.watt+"W</td><td>"+e.p.sku+"</td><td>"+e.qty
+     +"</td><td>"+fmt(e.p.price)+"</td><td>"+fmt(e.p.price*e.qty)+"</td></tr>";}).join("");
+   var w=window.open("","_blank");
+   if(!w){toast("Allow pop-ups to print your quote");return;}
+   w.document.write("<html><head><title>MR Traders Quote</title><style>"
+    +"body{font-family:Arial,sans-serif;padding:40px;color:#111}h1{margin:0}"
+    +"table{width:100%;border-collapse:collapse;margin:24px 0}td,th{border-bottom:1px solid #ddd;padding:10px;text-align:left}"
+    +".total{font-size:20px;font-weight:800}</style></head><body>"
+    +"<h1>MR Traders</h1><p>LED Lighting — Quote Request</p>"
+    +"<p>Name: "+esc(el("fName").value)+"<br>Phone: "+esc(el("fPhone").value)
+    +"<br>City: "+esc(el("fCity").value||"-")+"</p>"
+    +"<table><tr><th>Product</th><th>SKU</th><th>Qty</th><th>Guide price</th><th>Total</th></tr>"
+    +(rows||'<tr><td colspan="5">No products selected</td></tr>')+"</table>"
+    +'<p class="total">Estimated total: '+fmt(quoteTotal())+"</p>"
+    +"<p>Guide prices only — final bulk pricing is confirmed in the quote reply.</p>"
+    +"</body></html>");
+   w.document.close();w.focus();w.print();});
   el("downloadQuote").addEventListener("click",function(){
    if(!validateQuote())return;
    downloadText("mr-traders-quote.txt",quoteText());
