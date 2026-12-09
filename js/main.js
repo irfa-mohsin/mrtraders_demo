@@ -761,7 +761,7 @@ function pageProduct(id){
 /* ================= COMPANY PAGES ================= */
 function pageAbout(){
  return '<div class="page-hero center"><img class="bgimg" src="'+IMG.hero+'" alt=""><div class="wrap">'
- +'<p class="crumb" style="text-align:center"><span style="border:1px solid rgba(255,184,28,.5);color:var(--amber);border-radius:6px;padding:5px 12px">ABOUT // MR TRADERS</span>'
+ +'<p class="crumb" style="text-align:center"><span style="border:1px solid rgba(30,136,199,.5);color:var(--amber);border-radius:6px;padding:5px 12px">ABOUT // MR TRADERS</span>'
  +' &nbsp; LED LIGHTING · SHOWCASE + QUOTE · PAKISTAN</p>'
  +'<h1>Industrial LED Lighting, Specified Properly.</h1>'
  +'<p class="lead" style="margin-inline:auto">MR Traders supplies LED lighting for homes, offices, factories and streets across Pakistan — '
@@ -1538,7 +1538,7 @@ window.initMRStage=function(holder, initialId){
     var plastic  = new THREE.MeshStandardMaterial({color:0xf2f4f6, roughness:0.42, metalness:0.05});
     var lensWarm = new THREE.MeshStandardMaterial({color:0xfff3d6, emissive:0xffd98a, emissiveIntensity:2.4, roughness:0.35});
     var lensCool = new THREE.MeshStandardMaterial({color:0xf4fbff, emissive:0xd9f1ff, emissiveIntensity:1.9, roughness:0.35});
-    var amberRing= new THREE.MeshStandardMaterial({color:0xffc72c, emissive:0xe0a800, emissiveIntensity:1.1, roughness:0.4});
+    var amberRing= new THREE.MeshStandardMaterial({color:0x1e88c7, emissive:0x14719f, emissiveIntensity:1.1, roughness:0.4});
 
     function mesh(geo, mat, x, y, z, rx, ry, rz){
       var m = new THREE.Mesh(geo, mat);
@@ -1593,8 +1593,8 @@ window.initMRStage=function(holder, initialId){
       x.fillStyle = "#20262d"; x.fillRect(176,96,160,128);
       for(var r=0;r<5;r++) for(var col=0;col<6;col++){
         x.beginPath();
-        x.fillStyle = "#ffe9a8";
-        x.shadowColor = "#ffcf5e"; x.shadowBlur = 14;
+        x.fillStyle = "#bfe3f5";
+        x.shadowColor = "#35a3dd"; x.shadowBlur = 14;
         x.arc(198+col*23, 118+r*21, 7, 0, Math.PI*2); x.fill();
       }
       var t = new THREE.CanvasTexture(c);
@@ -1697,7 +1697,7 @@ window.initMRStage=function(holder, initialId){
         pts.push(new THREE.Vector3(-1.9+t*3.8,Math.sin(t*Math.PI*2.2)*0.55,Math.cos(t*Math.PI*2.2)*0.35));}
       var curve=new THREE.CatmullRomCurve3(pts);
       g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,120,0.055,10),
-        new THREE.MeshStandardMaterial({color:0xfff3d6,emissive:0xffc72c,emissiveIntensity:2.2,roughness:0.4})));
+        new THREE.MeshStandardMaterial({color:0xfff3d6,emissive:0x1e88c7,emissiveIntensity:2.2,roughness:0.4})));
       g.add(mesh(new THREE.BoxGeometry(0.55,0.28,0.4),graphite,-2.05,-0.75,0));
       return g;}
 
@@ -1726,7 +1726,7 @@ window.initMRStage=function(holder, initialId){
       0,-2.02,0, -Math.PI/2);
     scene.add(floor);
     scene.add(mesh(new THREE.TorusGeometry(1.75,0.016,10,90),
-      new THREE.MeshStandardMaterial({color:0xffc72c, emissive:0xe0a800, emissiveIntensity:0.45, roughness:0.5}),
+      new THREE.MeshStandardMaterial({color:0x1e88c7, emissive:0x14719f, emissiveIntensity:0.45, roughness:0.5}),
       0,-2.0,0, Math.PI/2));
 
     var sprite = (function(){
