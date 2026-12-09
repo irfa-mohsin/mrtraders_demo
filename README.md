@@ -27,7 +27,15 @@
 
 ```
 mrtraders_demo/
-├── index.html              # Full demo site (single-file build, assets inlined)
+├── index.html              # Page shell only
+├── css/
+│   └── style.css           # All site styles
+├── js/
+│   ├── main.js             # App logic, catalog, pages, quote builder, 3D stage
+│   └── vendor/
+│       └── three.min.js    # Three.js for the 3D product stage
+├── assets/
+│   └── images/             # hero, bulb, panel, down, tube, flood, street
 ├── README.md               # This file
 ├── LICENSE                 # MIT License
 ├── CONTRIBUTING.md         # How to contribute
