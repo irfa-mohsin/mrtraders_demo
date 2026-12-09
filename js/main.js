@@ -287,9 +287,11 @@ function wattPills(p,cls){
  return '<div class="watt-pills '+(cls||"")+'" role="group" aria-label="Choose wattage for '+esc(p.name)+'">'
  +p.watts.map(function(w){return '<button type="button" class="watt-pill" data-watt-pick="'+w+'"'
   +' aria-pressed="'+(w===p.watt)+'">'+w+'W</button>';}).join("")+'</div>';}
+var BESTSELLERS={"flood-100":"Bestseller","bulb-18":"Bestseller","down-12":"Popular","panel-36":"Popular"};
 function prodCard(p){
  var inq=quoteQtyFor(p.id);
  return '<article class="prod"><div class="ph"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></a>'
+   +(BESTSELLERS[p.id]?'<span class="best-badge">'+BESTSELLERS[p.id]+'</span>':"")
   +'<span class="inq" data-inq="'+p.id+'"'+(inq?'':' style="display:none"')+'>In quote ×'+(inq||0)+'</span></div>'
   +'<div class="body"><span class="cat">'+groupName(catById(p.cat)[2])+'</span>'
   +'<h3><a href="#/product/'+p.id+'">'+esc(p.name)+'</a></h3>'
@@ -365,6 +367,14 @@ function pageHome(){
  +[["highbay-150","High-Bay"],["flood-100","Flood"],["bulb-18","Bulb"],["panel-36","Panel"]].map(function(m){
    return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]==="highbay-150")+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div></div>'
+ +'<div class="trust-strip"><div class="wrap trust-row">'
+ +[["Lahore based","Ex-godown Lahore se supply"],
+   ["WhatsApp par quote","Malik M. Riaz · 0321-4068093"],
+   ["Fan rod tamam sizes","15 inch se 120 inch, price list site par"],
+   ["Warranty tiers","Standard 1 saal · Plus 2 · Pro 3 saal"],
+   ["Bulk / dealer orders","Dealer rates ke liye rabta karein"]]
+  .map(function(t){return '<div class="trust-item"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join("")
+ +'</div></div>'
  +'<div class="wrap"><div class="stats-strip">'
  +'<div class="stat"><b>'+PRODUCTS.length+'<em>+</em></b><span>Products listed</span></div>'
  +'<div class="stat"><b>'+CATS.length+'</b><span>Product categories</span></div>'
@@ -438,6 +448,17 @@ function pageHome(){
   .map(function(s){return '<a class="showcase-card" href="'+s[2]+'"><img src="'+s[1]+'" loading="lazy" decoding="async" alt="'+s[0]+'">'
    +'<span>'+s[0]+' →</span></a>';}).join("")
  +'</div></div></section>'
+ +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Why choose MR Lights</p>'
+ +'<h2 class="sec">Seedha rabta, saaf prices.</h2>'
+ +'<div class="why-grid">'
+ +[["Asal price list, chhupa kuch nahi","Fan rod ki poori price list site par lagi hai — size, carton quantity aur per-piece price ke saath."],
+   ["Quote seedha WhatsApp par","Products chunein, quantity set karein, quote ek click mein Malik M. Riaz ke WhatsApp par bhejein."],
+   ["Lahore godown se supply","Prices ex-godown Lahore hain, tamam fan rod sizes demand par bhi available hain."],
+   ["Warranty claim bhi WhatsApp par","Har product par warranty likhi hai, claim form bhi WhatsApp se hi jata hai — daftar ke chakkar nahi."],
+   ["Dealer aur bulk rates","Dukaan aur project orders ke liye Malik M. Shehbaz se dealer rates confirm karein: 0321-4887973."],
+   ["Sawal ka jawab foran","Site par chatbot hai, aur WhatsApp icon se seedha baat bhi ho jati hai."]]
+  .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
+ +'</div></div></section>'
  +'<section style="padding-top:0"><div class="wrap"><div class="split" style="align-items:start"><div>'
  +'<p class="eyebrow2">MR Lights price list</p><h2 class="sec">Fan rods, all sizes.</h2>'
  +'<p class="lead">Fan rods from 15 inch to 120 inch, plus fan hooks — prices ex-godown Lahore. '
@@ -463,10 +484,11 @@ function pageHome(){
   ["Which LED lights are best for a home?","Bulbs and ceiling lights for rooms without a false ceiling; downlights or slim panels where you have one."],
   ["What is the difference between panel, ceiling and down lights?","Panels sit flush in a false ceiling, ceiling lights mount on the surface, and downlights are small recessed fittings from 6W to 25W."],
   ["Which lights suit offices, factories and warehouses?","Offices use panels and downlights. Factories and warehouses use highbay, tri-proof, batten and tube lights."],
-  ["What street and flood lights are available?","Street lights are IP66 from 30W to 350W in this sample range; flood lights are IP65/IP66 from 20W to 400W."],
+  ["What street and flood lights are available?","Street lights are IP66 from 30W to 350W; flood lights are IP65/IP66 from 20W to 400W, including 50W, 100W, 150W and 200W models."],
   ["How much energy can I save by switching to LED?","Typically around half the lighting load versus the legacy fittings replaced — use the calculator on the Go Green page with your own tariff."],
-  ["What warranty do the lights carry?","Three sample tiers: Standard 1 year, Plus 2 years and Pro 3 years, shown on every product."],
-  ["How do I buy or get a price?","Add products to the quote list and send the request from the Contact page — guide prices are shown up front."],
+  ["What warranty do the lights carry?","Three tiers: Standard 1 year, Plus 2 years and Pro 3 years, shown on every product. Claims can be sent on WhatsApp from the Warranty page."],
+  ["How do I buy or get a price?","Add products to the quote list and send it on WhatsApp to Malik M. Riaz (0321-4068093), or call Malik M. Shehbaz (0321-4887973) for dealer rates. Prices are ex-godown Lahore."],
+  ["Do you sell fan rods?","Yes — fan rods from 15 inch to 120 inch plus fan hooks, with the full price list on the home page. All sizes are available on demand."],
   ["Do you offer custom or OEM lighting?","Yes — see the OEM Partnership page for private-label and custom programmes."]])
  +'</div></section>';
 }

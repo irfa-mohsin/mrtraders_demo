@@ -617,3 +617,17 @@ background:rgba(255,255,255,.04);color:var(--ink);padding:0 16px;font:inherit}
 .chat-input input:focus{outline:2px solid var(--amber);outline-offset:1px}
 .chat-input button{min-height:44px;border-radius:999px;border:0;background:var(--amber);
 color:#1a0e00;font-weight:800;padding:0 18px}
+
+/* ===== Competitor ideas: trust strip, why choose, bestseller ===== */
+.trust-strip{background:linear-gradient(120deg,#ff8a00,#f97316 55%,#ea580c);color:#1a0e00}
+.trust-row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:20px 0}
+.trust-item b{display:block;font-family:var(--font-display);font-size:1rem;letter-spacing:-.01em}
+.trust-item span{display:block;margin-top:3px;font-size:.85rem;font-weight:600;color:rgba(26,14,0,.78)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.why-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--card-shadow)}
+.why-card h3{margin:0 0 10px;font-size:1.08rem}
+.why-card p{margin:0;color:var(--muted);line-height:1.65;font-size:.95rem}
+.best-badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--amber);color:#1a0e00;
+font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+@media(max-width:1000px){.trust-row{grid-template-columns:repeat(3,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.trust-row{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:1fr}}
