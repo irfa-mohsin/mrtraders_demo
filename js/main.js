@@ -557,6 +557,7 @@ function shopShell(title,sub,crumb){
  +'<option value="name">Name: A to Z</option></select></div>'
  +'<div class="active-filters" id="activeFilters"></div>'
  +'<p class="count-line" id="shopCount"></p><div class="prod-grid" id="shopGrid"></div>'
+ +'<nav class="pagination" id="shopPager" aria-label="Product pages"></nav>'
  +'<div class="empty" id="shopEmpty" style="display:none">No product matches those filters. Reset the filters or try a different search.</div>'
  +'</div></div></div>';
 }
@@ -565,7 +566,9 @@ function initShop(baseList){
  var ft=el("filtersToggle"),fp=el("filtersPanel");
  if(ft&&fp)ft.addEventListener("click",function(){
   var open=fp.classList.toggle("open");ft.setAttribute("aria-expanded",open);});
-function render(){
+var page=1,PER_PAGE=15;
+function render(resetPage){
+  if(resetPage)page=1;
   var apps=[].slice.call(document.querySelectorAll("[data-fapp]:checked")).map(function(i){return i.getAttribute("data-fapp");});
   var warr=[].slice.call(document.querySelectorAll("[data-fwarr]:checked")).map(function(i){return +i.getAttribute("data-fwarr");});
   var maxW=+el("wattRange").value, q=el("shopSearch").value.trim().toLowerCase(), sort=el("shopSort").value;
@@ -595,16 +598,39 @@ function render(){
    +'<button type="button" class="filter-clear" id="filterClear">Clear all ×</button>':"";
   var fc=el("filterClear");
   if(fc)fc.addEventListener("click",function(){el("resetFilters").click();});
-  el("shopCount").innerHTML="<b>"+list.length+"</b> products";
-  grid.innerHTML=list.map(prodCard).join("");
+  var pages=Math.max(1,Math.ceil(list.length/PER_PAGE));
+  if(page>pages)page=pages;
+  var start=(page-1)*PER_PAGE,pageItems=list.slice(start,start+PER_PAGE);
+  el("shopCount").innerHTML=list.length
+   ?"Showing <b>"+(start+1)+"–"+(start+pageItems.length)+"</b> of <b>"+list.length+"</b> products"
+   :"<b>0</b> products";
+  grid.innerHTML=pageItems.map(prodCard).join("");
   el("shopEmpty").style.display=list.length?"none":"block";
+  var pager=el("shopPager");
+  if(pager){
+   if(pages<2){pager.innerHTML="";}
+   else{
+    var btns='<button type="button" data-page="prev" '+(page===1?"disabled":"")+'>← Previous</button>';
+    for(var i=1;i<=pages;i++)btns+='<button type="button" data-page="'+i+'" '
+     +(i===page?'class="active" aria-current="page"':"")+'>'+i+'</button>';
+    btns+='<button type="button" data-page="next" '+(page===pages?"disabled":"")+'>Next →</button>';
+    pager.innerHTML=btns;
+    pager.querySelectorAll("[data-page]").forEach(function(b){
+     b.addEventListener("click",function(){
+      var v=b.getAttribute("data-page");
+      page=v==="prev"?page-1:v==="next"?page+1:+v;
+      render();
+      var top=el("shopCount");if(top)top.scrollIntoView({behavior:"smooth",block:"start"});
+     });});
+   }
+  }
  }
  ["shopSearch","shopSort","wattRange"].forEach(function(id){
-  el(id).addEventListener("input",render);el(id).addEventListener("change",render);});
- document.querySelectorAll("[data-fapp],[data-fwarr]").forEach(function(i){i.addEventListener("change",render);});
+  el(id).addEventListener("input",function(){render(true);});el(id).addEventListener("change",function(){render(true);});});
+ document.querySelectorAll("[data-fapp],[data-fwarr]").forEach(function(i){i.addEventListener("change",function(){render(true);});});
  el("resetFilters").addEventListener("click",function(){
   document.querySelectorAll("[data-fapp],[data-fwarr]").forEach(function(i){i.checked=false;});
-  el("wattRange").value=1000;el("shopSearch").value="";state.search="";render();});
+  el("wattRange").value=1000;el("shopSearch").value="";state.search="";render(true);});
  render();
 }
 function pageProducts(){

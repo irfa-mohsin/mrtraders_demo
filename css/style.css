@@ -742,3 +742,23 @@ background:#ffc72c;border:2px solid #0d0d0d;animation:floatPulse 1.8s ease-in-ou
  .wa-float,.chat-float{width:54px;height:54px;padding:0;justify-content:center;border-radius:50%}}
 @media(prefers-reduced-motion:reduce){.float-dot{animation:none}
  .wa-float:hover,.chat-float:hover{transform:none}}
+
+/* ===== Pagination + UI/UX glitch fixes ===== */
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:44px 0 8px}
+.pagination button{min-width:46px;min-height:46px;padding:10px 16px;border-radius:10px;
+border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:800}
+.pagination button:hover:not(:disabled){border-color:var(--amber)}
+.pagination button.active{background:var(--amber);color:#111;border-color:var(--amber)}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.prod{display:flex;flex-direction:column;height:100%}
+.prod .body{display:flex;flex-direction:column;flex:1}
+.prod .actions{margin-top:auto}
+.prod .ph img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.real-card .ph img{aspect-ratio:4/3;object-fit:cover}
+.compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.quote-bar{max-width:min(640px,calc(100vw - 190px))}
+@media(max-width:760px){.quote-bar{max-width:calc(100vw - 24px);right:12px;left:12px;transform:none}
+ .pagination button{min-width:42px;padding:9px 12px}}
+html[data-theme="light"] .pagination button{background:#fff}
+html[data-theme="light"] .pagination button.active{background:#ffc72c;color:#111}
