@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><span class="logo-mark">MR</span><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.jpg" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -380,16 +380,24 @@ function pageHome(){
  +'</div></div>'
  +'<section><div class="wrap"><p class="eyebrow2">Our products</p>'
  +'<h2 class="sec">MR Traders asal products.</h2>'
- +'<p class="lead" style="margin-bottom:40px">Client ki asal range — tamam products 85~265V wide voltage par chalte hain. '
+ +'<p class="lead" style="margin-bottom:40px">Client ki asal range, asal tasveeron ke sath. '
  +'Price ke liye WhatsApp par inquire karein.</p>'
  +'<div class="grid4 real-grid">'
- +[["Signature","7W","In Stock","https://admin.mrtraders.online/cms-assets/products/bWyiVTzCOrFztieKAHRoffGcqGJQ3iL3lTrXm1R4.jpg","Premium 7W SMD ceiling light — elegant and energy efficient."],
-   ["MR Signature","7W","In Stock","https://admin.mrtraders.online/cms-assets/products/1npyh9EEMEe9tqofAYXIqIZfwl9MXQ4wgiwuvOxw.jpg","Cool Light 6500K super bright, Natural White 4000K, Warm White 3000K cozy and soft."],
-   ["MR Glow","7W","In Stock","https://admin.mrtraders.online/cms-assets/products/ibhPr9IXfDJpzZ2sRl8h85zA74AfRMz9Oa9MWkzg.jpg","Ultra-slim, energy-saving SMD light — smart lighting upgrade."],
-   ["MR Flood Light","50W","In Stock","https://admin.mrtraders.online/cms-assets/products/DvqARY6JYfeqEAYRqOs9IhCLWgPhwS8pgChcOTLR.jpg","Powerful 50W flood light for outdoor and commercial use — bright, durable, weather-resistant."],
-   ["MR Flood Light","150W / 200W","In Stock","https://admin.mrtraders.online/cms-assets/products/4aqBb0SxuFkaLW7Iak87Gkc2TAF0zEgRhY1ryoJx.jpg","Main gates, courtyards, parking, factories, gardens aur security lighting ke liye."],
-   ["MR LED Bulb","50W","Coming Soon","https://admin.mrtraders.online/cms-assets/products/lKzr4oaum2e0kctelNV5aFV3khxKUJiIrjaLAtgG.jpg","Maximum light, minimum bill. Heavy-duty power, crystal clear light, 85~265V wide voltage."],
-   ["MR LED Bulb","30W / 40W / 50W","Coming Soon","https://admin.mrtraders.online/cms-assets/products/o1F0yq5bgstpOGvX07vi8VFVtyVypsYR3LYu6QWB.jpg","Bade rooms, commercial shops aur halls ke liye ideal. 85% energy saving."]]
+ +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — 3000K aur 6500K dono mein available."],
+   ["LED Bulb","40W","In Stock","assets/client/bulb-40.jpg","40W LED bulb — bade rooms aur shops ke liye."],
+   ["LED Bulb","30W","In Stock","assets/client/bulb-30.jpg","30W LED bulb — tez roshni, kam bill."],
+   ["LED Bulb","20W","In Stock","assets/client/bulb-20.jpg","20W LED bulb — ghar aur office ke liye."],
+   ["LED Bulb","13W","In Stock","assets/client/bulb-13.jpg","13W LED bulb — rozana istemal ke liye."],
+   ["Ice Panel","24W","In Stock","assets/client/ice-24.jpg","24W Ice Panel — ceiling ke liye saaf, barabar roshni."],
+   ["Ice Panel","18W","In Stock","assets/client/ice-18.jpg","18W Ice Panel — slim aur energy saving."],
+   ["Ice Panel","12W","In Stock","assets/client/ice-12.jpg","12W Ice Panel — chhote rooms ke liye."],
+   ["Glow SMD","7W","In Stock","assets/client/glow-7.jpg","Glow 7W SMD — ultra-slim ceiling light."],
+   ["Signature SMD","7W","In Stock","assets/client/signature-7.jpg","Signature 7W SMD — premium ceiling light."],
+   ["Flood Light","200W","In Stock","assets/client/flood-200.jpg","200W flood light — factory, parking aur security ke liye."],
+   ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — outdoor aur commercial use."],
+   ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — gate aur courtyard ke liye."],
+   ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — ghar aur dukaan ke bahar ke liye."],
+   ["Fan Rod","15\"–120\"","Price list","assets/client/fan-rod.jpg","Fan rod tamam sizes — price list neeche di gayi hai."]]
   .map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
    +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
    +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'

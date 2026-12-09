@@ -819,3 +819,15 @@ html[data-theme="light"] .stage-tab{background:#fff;color:#141a21}
 html[data-theme="light"] .stage-tab[aria-pressed="true"]{background:#ffc72c;color:#111}
 html[data-theme="light"] .hero h1,html[data-theme="light"] .page-hero h1{color:#fff}
 html[data-theme="light"] .hero .lead,html[data-theme="light"] .page-hero .lead{color:#e8edf2}
+
+/* ===== MR Traders logo theme: silver + blue ===== */
+:root{--amber:#1e88c7;--amber2:#35a3dd}
+.btn-amber,.add,.pagination button.active,.stage-tab[aria-pressed="true"],
+.watt-pill[aria-pressed="true"],.best-badge{background:linear-gradient(135deg,#35a3dd,#14719f);color:#fff;border-color:#14719f}
+.eyebrow2{color:#35a3dd}
+.logo-img{height:46px;width:auto;border-radius:8px;object-fit:cover}
+.chat-float{background:linear-gradient(135deg,#35a3dd,#14719f)}
+.chat-float svg{stroke:#fff}
+html[data-theme="light"] .pagination button.active{background:#14719f;color:#fff}
+html[data-theme="light"] .eyebrow2{color:#14719f}
+.real-card .ph img{object-fit:cover}
