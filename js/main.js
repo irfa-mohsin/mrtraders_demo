@@ -459,6 +459,25 @@ function pageHome(){
    ["Sawal ka jawab foran","Site par chatbot hai, aur WhatsApp icon se seedha baat bhi ho jati hai."]]
   .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
  +'</div></div></section>'
+ +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Customer reviews</p>'
+ +'<h2 class="sec">Customers kya kehte hain.</h2>'
+ +'<p class="lead">Sample reviews hain — asal customer reviews client se confirm karke yahan lagaye jayenge.</p>'
+ +'<div class="why-grid">'
+ +[["★★★★★","Flood lights ki quality bohat achi hai, godown ke bahar 100W lagayi, roshni poori aur bill bhi kam.","Sample review · Lahore"],
+   ["★★★★★","Fan rod ke tamam sizes ek hi jagah mil gaye, price list pehle se saaf thi, koi behes nahi hui.","Sample review · Gujranwala"],
+   ["★★★★★","WhatsApp par quote bheja, usi din jawab mil gaya. Dealer rates bhi munasib hain.","Sample review · Faisalabad"]]
+  .map(function(r){return '<div class="why-card review-card"><div class="stars">'+r[0]+'</div><p>“'+r[1]+'”</p>'
+   +'<b>'+r[2]+'</b></div>';}).join("")
+ +'</div></div></section>'
+ +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Delivery & ordering</p>'
+ +'<h2 class="sec">Order karna asaan hai.</h2>'
+ +'<div class="why-grid">'
+ +[["1 · Quote bhejein","Products chunein ya fan rod size batayein, quote WhatsApp par Malik M. Riaz ko bhejein: 0321-4068093."],
+   ["2 · Price confirm","Final price aur availability WhatsApp par confirm hogi. Prices ex-godown Lahore hain."],
+   ["3 · Pickup / dispatch","Lahore godown se pickup, ya apne sheher dispatch ki maloomat order ke waqt confirm karein."]]
+  .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
+ +'</div><p class="lead" style="margin-top:22px">Cash on delivery, delivery charges aur shehron ki list client se confirm karke yahan add ki jayegi.</p>'
+ +'</div></section>'
  +'<section style="padding-top:0"><div class="wrap"><div class="split" style="align-items:start"><div>'
  +'<p class="eyebrow2">MR Lights price list</p><h2 class="sec">Fan rods, all sizes.</h2>'
  +'<p class="lead">Fan rods from 15 inch to 120 inch, plus fan hooks — prices ex-godown Lahore. '
@@ -1036,6 +1055,15 @@ function pageContact(){
  +'<p class="lead">Order a sample, request a quote, or ask about a specific luminaire. '
  +'Build your quote list below, then copy or download the request to send to MR Traders.</p>'
  +'<div class="meta-row"><span>Call us: '+(SITE.phone||"to be added")+'</span><span>Visit us: '+(SITE.address||"address to be added")+'</span><span>Email us: '+(SITE.email||"to be added")+'</span></div>'
+ +'<div class="why-grid contact-cards">'
+ +[["Malik M. Riaz","0321-4068093 — quote aur order ke liye WhatsApp karein"],
+   ["Malik M. Shehbaz","0321-4887973 — dealer aur bulk rates ke liye"],
+   ["Address","Lahore (Ex-Godown) — poora address client se confirm karke add hoga"],
+   ["Timing","Client se confirm karke add hogi"],
+   ["Email","Client se confirm karke add hoga"],
+   ["Facebook / Instagram","Client ke page links confirm karke add honge"]]
+  .map(function(c){return '<div class="why-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';}).join("")
+ +'</div>'
  +'</div></div>'
  +'<section><div class="wrap"><p class="eyebrow2">Talk to us</p><h2 class="sec">Send us an enquiry.</h2>'
  +'<p class="lead" style="margin-bottom:44px">Tell us about your facility and what you need — a sample, a spec, or a quote.</p>'

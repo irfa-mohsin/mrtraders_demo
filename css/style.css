@@ -631,3 +631,7 @@ color:#1a0e00;font-weight:800;padding:0 18px}
 font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
 @media(max-width:1000px){.trust-row{grid-template-columns:repeat(3,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.trust-row{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:1fr}}
+
+.review-card .stars{color:var(--amber);letter-spacing:.2em;margin-bottom:12px}
+.review-card b{display:block;margin-top:16px;color:#fff;font-size:.9rem}
+.contact-cards{margin-top:36px;text-align:left}
