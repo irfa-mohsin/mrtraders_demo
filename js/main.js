@@ -367,7 +367,8 @@ function pageHome(){
  +'<div class="hero-spec-buy"><span class="price" id="heroModelPrice">Price on WhatsApp</span>'
  +'<button class="btn btn-amber hero-add" type="button" id="heroAdd" data-add="flood-100" data-watt="100">Add to quote</button></div></div>'
  +'<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
- +[["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]].map(function(m){
+ +[[stageId,esc(p.name)],["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]]
+  .filter(function(m,i,a){return a.findIndex(function(x){return x[0]===m[0];})===i;}).map(function(m){
    return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]==="flood-100")+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div></div>'
  +'<div class="trust-strip"><div class="wrap trust-row">'
@@ -707,8 +708,12 @@ function pageProduct(id){
   .slice(0,3);
  var stageId={"flood-100":"flood-100","bulb-18":"bulb-18","panel-36":"panel-36"}[p.id]
   ||({"led-bulbs":"bulb-18","ceiling-lights":"panel-36","panel-lights":"panel-36","slim-panel-lights":"panel-36",
-  "surface-mount-lights":"panel-36","down-lights":"panel-36","spot-lights":"panel-36","tube-lights":"panel-36",
-  "batten-lights":"panel-36","strip-lights":"panel-36"}[p.cat]||"flood-100");
+  "surface-mount-lights":"down","down-lights":"down","spot-lights":"spot","track-lights":"spot",
+  "tube-lights":"tube","batten-lights":"tube","tri-proof-lights":"tube","strip-lights":"strip",
+  "highbay-lights":"highbay-150","canopy-lights":"highbay-150","street-lights":"street",
+  "high-mast-lights":"street","tunnel-lights":"tube","stadium-lights":"flood-100",
+  "security-lights":"flood-100","projection-lights":"spot","module-lights":"panel-36",
+  "search-lights":"spot","padel-court-lights":"flood-100","flood-lights":"flood-100"}[p.cat]||"flood-100");
  return '<section style="padding:56px 0 84px"><div class="wrap">'
  +'<p class="crumb"><a href="#/products">Products</a> · <a href="#/products/'+c[0]+'">'+c[1]+'</a> · <b style="color:var(--amber)">'+esc(p.name)+'</b></p>'
  +'<div class="pd"><div><div class="ph"><img src="'+p.img+'" alt="'+esc(p.name)+'"></div>'
@@ -1252,8 +1257,12 @@ function initPage(parts){
   var initial="flood-100";
   if(p){initial={"flood-100":"flood-100","bulb-18":"bulb-18","panel-36":"panel-36"}[p.id]
    ||({"led-bulbs":"bulb-18","ceiling-lights":"panel-36","panel-lights":"panel-36","slim-panel-lights":"panel-36",
-   "surface-mount-lights":"panel-36","down-lights":"panel-36","spot-lights":"panel-36","tube-lights":"panel-36",
-   "batten-lights":"panel-36","strip-lights":"panel-36"}[p.cat]||"flood-100");}
+  "surface-mount-lights":"down","down-lights":"down","spot-lights":"spot","track-lights":"spot",
+  "tube-lights":"tube","batten-lights":"tube","tri-proof-lights":"tube","strip-lights":"strip",
+  "highbay-lights":"highbay-150","canopy-lights":"highbay-150","street-lights":"street",
+  "high-mast-lights":"street","tunnel-lights":"tube","stadium-lights":"flood-100",
+  "security-lights":"flood-100","projection-lights":"spot","module-lights":"panel-36",
+  "search-lights":"spot","padel-court-lights":"flood-100","flood-lights":"flood-100"}[p.cat]||"flood-100");}
   window.initMRStage(holder,initial);
   document.querySelectorAll("[data-model]").forEach(function(btn){
    btn.addEventListener("click",function(){
@@ -1641,14 +1650,62 @@ window.initMRStage=function(holder, initialId){
       return g;
     }
 
+
+    function buildTube(){var g=new THREE.Group();
+      g.add(mesh(new THREE.CylinderGeometry(0.16,0.16,3.4,32),plastic,0,0,0,0,0,Math.PI/2));
+      g.add(mesh(new THREE.CylinderGeometry(0.17,0.17,0.22,32),alu,-1.8,0,0,0,0,Math.PI/2));
+      g.add(mesh(new THREE.CylinderGeometry(0.17,0.17,0.22,32),alu,1.8,0,0,0,0,Math.PI/2));
+      g.add(mesh(new THREE.BoxGeometry(3.2,0.05,0.18),lensWarm,0,-0.15,0));
+      g.add(lightCone(1.6,1.6,0.10)).children;
+      var cone=lightCone(1.7,1.7,0.10);cone.position.y=-1.0;cone.scale.z=0.4;g.add(cone);
+      return g;}
+    function buildDown(){var g=new THREE.Group();
+      g.add(mesh(new THREE.CylinderGeometry(0.95,0.8,0.35,48),plastic,0,0.55,0));
+      g.add(mesh(new THREE.TorusGeometry(0.92,0.06,14,64),alu,0,0.38,0,Math.PI/2));
+      g.add(mesh(new THREE.CylinderGeometry(0.72,0.72,0.08,48),lensWarm,0,0.34,0));
+      var cone=lightCone(1.25,2.0,0.13);cone.position.y=-0.75;g.add(cone);
+      return g;}
+    function buildSpot(){var g=new THREE.Group();
+      g.add(mesh(new THREE.BoxGeometry(2.6,0.12,0.22),graphite,0,1.25,0));
+      [-0.85,0,0.85].forEach(function(x){
+        g.add(mesh(new THREE.CylinderGeometry(0.05,0.05,0.35,12),darkMetal,x,1.02,0));
+        var head=new THREE.Group();head.position.set(x,0.62,0);head.rotation.x=0.5;
+        head.add(mesh(new THREE.CylinderGeometry(0.3,0.38,0.75,32),graphite,0,0,0));
+        head.add(mesh(new THREE.CylinderGeometry(0.3,0.3,0.06,32),lensWarm,0,-0.4,0));
+        g.add(head);});
+      var cone=lightCone(1.5,2.0,0.10);cone.position.y=-0.7;g.add(cone);
+      return g;}
+    function buildStreet(){var g=new THREE.Group();
+      g.add(mesh(new THREE.CylinderGeometry(0.09,0.11,3.0,16),darkMetal,-1.15,-0.4,0));
+      g.add(mesh(new THREE.CylinderGeometry(0.06,0.06,1.5,12),darkMetal,-0.45,1.08,0,0,0,Math.PI/2.25));
+      var head=new THREE.Group();head.position.set(0.55,1.25,0);head.rotation.z=-0.08;
+      head.add(mesh(new THREE.BoxGeometry(1.7,0.18,0.62),graphite,0,0,0));
+      head.add(mesh(new THREE.BoxGeometry(1.45,0.05,0.45),lensCool,0.05,-0.12,0));
+      g.add(head);
+      var cone=lightCone(1.35,2.2,0.12);cone.position.set(0.6,-0.1,0);g.add(cone);
+      return g;}
+    function buildStrip(){var g=new THREE.Group();
+      var pts=[];for(var i=0;i<=60;i++){var t=i/60;
+        pts.push(new THREE.Vector3(-1.9+t*3.8,Math.sin(t*Math.PI*2.2)*0.55,Math.cos(t*Math.PI*2.2)*0.35));}
+      var curve=new THREE.CatmullRomCurve3(pts);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,120,0.055,10),
+        new THREE.MeshStandardMaterial({color:0xfff3d6,emissive:0xffc72c,emissiveIntensity:2.2,roughness:0.4})));
+      g.add(mesh(new THREE.BoxGeometry(0.55,0.28,0.4),graphite,-2.05,-0.75,0));
+      return g;}
+
     var models = {
       "highbay-150": buildHighBay(),
       "flood-100": buildFlood(),
       "bulb-18": buildBulb(),
-      "panel-36": buildPanel()
+      "panel-36": buildPanel(),
+      "tube": buildTube(),
+      "down": buildDown(),
+      "spot": buildSpot(),
+      "street": buildStreet(),
+      "strip": buildStrip()
     };
     var stage = new THREE.Group(); scene.add(stage);
-    if(!models[initialId]) initialId="highbay-150";
+    if(!models[initialId]) initialId="flood-100";
     Object.keys(models).forEach(function(id){
       models[id].visible = (id === initialId);
       stage.add(models[id]);
