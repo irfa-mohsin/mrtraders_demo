@@ -705,7 +705,10 @@ function pageProduct(id){
  var related=PRODUCTS.filter(function(x){return x.cat===p.cat&&x.id!==p.id;})
   .concat(PRODUCTS.filter(function(x){return catById(x.cat)[2]===c[2]&&x.cat!==p.cat;}))
   .slice(0,3);
- var stageId={"highbay-150":"highbay-150","flood-100":"flood-100","bulb-18":"bulb-18","panel-36":"panel-36"}[p.id]||"highbay-150";
+ var stageId={"flood-100":"flood-100","bulb-18":"bulb-18","panel-36":"panel-36"}[p.id]
+  ||({"led-bulbs":"bulb-18","ceiling-lights":"panel-36","panel-lights":"panel-36","slim-panel-lights":"panel-36",
+  "surface-mount-lights":"panel-36","down-lights":"panel-36","spot-lights":"panel-36","tube-lights":"panel-36",
+  "batten-lights":"panel-36","strip-lights":"panel-36"}[p.cat]||"flood-100");
  return '<section style="padding:56px 0 84px"><div class="wrap">'
  +'<p class="crumb"><a href="#/products">Products</a> · <a href="#/products/'+c[0]+'">'+c[1]+'</a> · <b style="color:var(--amber)">'+esc(p.name)+'</b></p>'
  +'<div class="pd"><div><div class="ph"><img src="'+p.img+'" alt="'+esc(p.name)+'"></div>'
@@ -1246,7 +1249,11 @@ function initPage(parts){
  if(holder){
   var startStage=function(){if(!window.initMRStage)return;
   var p=byId(parts[1]);
-  var initial=p&&["flood-100","bulb-18","panel-36"].indexOf(p.id)>-1?p.id:"flood-100";
+  var initial="flood-100";
+  if(p){initial={"flood-100":"flood-100","bulb-18":"bulb-18","panel-36":"panel-36"}[p.id]
+   ||({"led-bulbs":"bulb-18","ceiling-lights":"panel-36","panel-lights":"panel-36","slim-panel-lights":"panel-36",
+   "surface-mount-lights":"panel-36","down-lights":"panel-36","spot-lights":"panel-36","tube-lights":"panel-36",
+   "batten-lights":"panel-36","strip-lights":"panel-36"}[p.cat]||"flood-100");}
   window.initMRStage(holder,initial);
   document.querySelectorAll("[data-model]").forEach(function(btn){
    btn.addEventListener("click",function(){

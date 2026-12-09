@@ -783,3 +783,20 @@ html[data-theme="light"] .panel,html[data-theme="light"] .pcard,
 html[data-theme="light"] .fcard{background:#fff;color:#141a21}
 .real-card .best-badge{top:auto;bottom:14px;left:14px}
 .chat-panel{z-index:120}
+
+/* ===== Compact product cards ===== */
+.prod-grid{gap:16px}
+.prod .ph img{height:190px;aspect-ratio:auto;object-fit:contain;background:#fff;padding:14px}
+.real-card .ph img{height:210px;object-fit:cover;padding:0}
+.prod .body{padding:16px 18px 18px;gap:2px}
+.prod h3{font-size:1.02rem;margin:4px 0 6px}
+.prod .cat{font-size:.62rem}
+.prod .sku{font-size:.72rem;margin-top:2px}
+.spec-pills{gap:6px;margin:10px 0 4px}
+.spec-pills span{padding:5px 9px;font-size:.72rem}
+.watt-pill{padding:5px 11px;min-height:32px;font-size:.8rem}
+.price-row{margin:8px 0 12px}
+.prod .price{font-size:1.18rem}
+.prod .actions .add,.prod .actions .det{padding:10px;min-height:42px;font-size:.9rem}
+.compare-btn{margin-top:8px;padding:9px;min-height:40px;font-size:.88rem}
+@media(max-width:560px){.prod .ph img{height:170px}}
