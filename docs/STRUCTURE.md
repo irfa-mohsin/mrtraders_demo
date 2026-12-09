@@ -4,7 +4,22 @@
 
 ```
 mrtraders_demo/
-├── index.html              # Full demo site (single-file build)
+├── index.html              # Page shell only: head, fonts, nav, app root, footer
+├── css/
+│   └── style.css           # All site styles (43 KB)
+├── js/
+│   ├── main.js             # App logic: catalog data, pages, filters, quote builder, calculator, 3D stage
+│   └── vendor/
+│       └── three.min.js    # Three.js library for the 3D product stage
+├── assets/
+│   └── images/             # Product and hero images (no data URIs in code)
+│       ├── hero.webp
+│       ├── bulb.webp
+│       ├── panel.webp
+│       ├── down.jpeg
+│       ├── tube.webp
+│       ├── flood.jpeg
+│       └── street.webp
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
@@ -14,14 +29,15 @@ mrtraders_demo/
     └── DEPLOYMENT.md
 ```
 
-`index.html` is a single-file build: HTML, CSS and JavaScript are in one file and
-assets are inlined, so the site works by opening the file or by serving the repo root.
-Splitting it into `css/`, `js/` and `assets/` folders is the next step when the site
-moves from demo to a production build.
+One concern per folder, like a professional project: HTML in the root, styles in
+`css/`, scripts in `js/` (third-party code in `js/vendor/`), images in
+`assets/images/`, and documentation in `docs/`. Nothing is inlined into
+`index.html` any more — it only links `css/style.css`, `js/vendor/three.min.js`
+and `js/main.js`.
 
 ## Page map
 
-All pages are hash-routed inside `index.html`, in the MR Traders dark / amber theme.
+All pages are hash-routed from `js/main.js`, in the MR Traders dark / amber theme.
 
 | Page | Purpose |
 | --- | --- |
