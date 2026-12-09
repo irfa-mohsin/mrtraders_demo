@@ -383,13 +383,13 @@ function pageHome(){
  +'<p class="lead" style="margin-bottom:40px">Client ki asal range — tamam products 85~265V wide voltage par chalte hain. '
  +'Price ke liye WhatsApp par inquire karein.</p>'
  +'<div class="grid4 real-grid">'
- +[["Signature","7W","In Stock","assets/images/real-signature.jpg","Premium 7W SMD ceiling light — elegant and energy efficient."],
-   ["MR Signature","7W","In Stock","assets/images/real-mr-signature.jpg","Cool Light 6500K super bright, Natural White 4000K, Warm White 3000K cozy and soft."],
-   ["MR Glow","7W","In Stock","assets/images/real-mr-glow.jpg","Ultra-slim, energy-saving SMD light — smart lighting upgrade."],
-   ["MR Flood Light","50W","In Stock","assets/images/real-flood-50.jpg","Powerful 50W flood light for outdoor and commercial use — bright, durable, weather-resistant."],
-   ["MR Flood Light","150W / 200W","In Stock","assets/images/real-flood-150.jpg","Main gates, courtyards, parking, factories, gardens aur security lighting ke liye."],
-   ["MR LED Bulb","50W","Coming Soon","assets/images/real-mr-bulb-50.jpg","Maximum light, minimum bill. Heavy-duty power, crystal clear light, 85~265V wide voltage."],
-   ["MR LED Bulb","30W / 40W / 50W","Coming Soon","assets/images/real-mr-bulb.jpg","Bade rooms, commercial shops aur halls ke liye ideal. 85% energy saving."]]
+ +[["Signature","7W","In Stock","https://admin.mrtraders.online/cms-assets/products/bWyiVTzCOrFztieKAHRoffGcqGJQ3iL3lTrXm1R4.jpg","Premium 7W SMD ceiling light — elegant and energy efficient."],
+   ["MR Signature","7W","In Stock","https://admin.mrtraders.online/cms-assets/products/1npyh9EEMEe9tqofAYXIqIZfwl9MXQ4wgiwuvOxw.jpg","Cool Light 6500K super bright, Natural White 4000K, Warm White 3000K cozy and soft."],
+   ["MR Glow","7W","In Stock","https://admin.mrtraders.online/cms-assets/products/ibhPr9IXfDJpzZ2sRl8h85zA74AfRMz9Oa9MWkzg.jpg","Ultra-slim, energy-saving SMD light — smart lighting upgrade."],
+   ["MR Flood Light","50W","In Stock","https://admin.mrtraders.online/cms-assets/products/DvqARY6JYfeqEAYRqOs9IhCLWgPhwS8pgChcOTLR.jpg","Powerful 50W flood light for outdoor and commercial use — bright, durable, weather-resistant."],
+   ["MR Flood Light","150W / 200W","In Stock","https://admin.mrtraders.online/cms-assets/products/4aqBb0SxuFkaLW7Iak87Gkc2TAF0zEgRhY1ryoJx.jpg","Main gates, courtyards, parking, factories, gardens aur security lighting ke liye."],
+   ["MR LED Bulb","50W","Coming Soon","https://admin.mrtraders.online/cms-assets/products/lKzr4oaum2e0kctelNV5aFV3khxKUJiIrjaLAtgG.jpg","Maximum light, minimum bill. Heavy-duty power, crystal clear light, 85~265V wide voltage."],
+   ["MR LED Bulb","30W / 40W / 50W","Coming Soon","https://admin.mrtraders.online/cms-assets/products/o1F0yq5bgstpOGvX07vi8VFVtyVypsYR3LYu6QWB.jpg","Bade rooms, commercial shops aur halls ke liye ideal. 85% energy saving."]]
   .map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
    +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
    +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
