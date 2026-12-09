@@ -699,3 +699,26 @@ html[data-theme="light"]{--amber:#b45309;--amber2:#92400e}
 html[data-theme="light"] .trust-strip{background:#fff;color:var(--ink)}
 html[data-theme="light"] .clients-band{background:#fff;color:var(--ink)}
 html[data-theme="light"] .sector{background:#f4f6f8;color:var(--ink)}
+
+/* ===== Cleanup pass: form buttons, light-mode conflicts, float overlap ===== */
+.form-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-actions .btn{white-space:nowrap;padding:14px 12px;font-size:.92rem;min-height:54px;width:100%}
+@media(max-width:560px){.form-actions{grid-template-columns:1fr 1fr}
+ .form-actions .btn{font-size:.82rem;padding:12px 6px}}
+.status.err{color:#e5484d}
+.status.ok{color:#1a9e54}
+.chat-float{background:#ffc72c;bottom:78px}
+.wa-float{bottom:148px}
+.chat-panel{bottom:148px}
+@media(max-width:560px){.chat-float{bottom:88px}.wa-float{bottom:150px}.chat-panel{bottom:150px}}
+html[data-theme="light"] .watt-pill{color:#2b3642;background:#fff}
+html[data-theme="light"] .watt-pill:hover{color:#000}
+html[data-theme="light"] .watt-pill[aria-pressed="true"]{background:#ffc72c;color:#111;border-color:#e0a800}
+html[data-theme="light"] .compare-btn,html[data-theme="light"] .filter-chip,
+html[data-theme="light"] .spec-pills span,html[data-theme="light"] .stage-tab{color:#2b3642;background:#fff}
+html[data-theme="light"] .stage-tab[aria-pressed="true"]{background:#ffc72c;color:#111}
+html[data-theme="light"] .btn-outline{border-color:var(--line2)}
+html[data-theme="light"] .quote-bar{background:#161616}
+html[data-theme="light"] .chat-float{background:#ffc72c}
+html[data-theme="light"] .best-badge{background:#ffc72c;color:#111}
+html[data-theme="light"] .trust-item b{color:#b45309}
