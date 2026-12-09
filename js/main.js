@@ -498,25 +498,6 @@ function initShop(baseList){
  var ft=el("filtersToggle"),fp=el("filtersPanel");
  if(ft&&fp)ft.addEventListener("click",function(){
   var open=fp.classList.toggle("open");ft.setAttribute("aria-expanded",open);});
- var PAGE_META={"":{t:"MR Traders — LED Lighting for Homes & Industry"},
-"products":{t:"Products — MR Traders LED Lighting"},
-"applications":{t:"Applications — MR Traders LED Lighting"},
-"about":{t:"About — MR Traders"},clients:{t:"Our Clients — MR Traders"},
-oem:{t:"OEM Partnership — MR Traders"},certifications:{t:"Certifications — MR Traders"},
-careers:{t:"Careers — MR Traders"},"go-green":{t:"Go Green, Go Smart — MR Traders"},
-projects:{t:"Projects — MR Traders"},catalogs:{t:"Catalogs — MR Traders"},
-blog:{t:"Blog — MR Traders"},press:{t:"Press — MR Traders"},
-contact:{t:"Get a Quote — MR Traders"},compare:{t:"Compare Products — MR Traders"}};
-function setPageMeta(parts){
- var title;
- if(parts[0]==="product"&&parts[1]){var p=byId(parts[1]);
-  title=p?(p.name+" "+p.watts.join("/")+"W — MR Traders"):PAGE_META.products.t;}
- else if(parts[0]==="products"&&parts[1]){var c=catById(parts[1]);
-  title=c?(c[1]+" — MR Traders"):PAGE_META.products.t;}
- else title=(PAGE_META[parts[0]||""]||PAGE_META[""]).t;
- document.title=title;
- var og=document.querySelector('meta[property="og:title"]');
- if(og)og.setAttribute("content",title);}
 function render(){
   var apps=[].slice.call(document.querySelectorAll("[data-fapp]:checked")).map(function(i){return i.getAttribute("data-fapp");});
   var warr=[].slice.call(document.querySelectorAll("[data-fwarr]:checked")).map(function(i){return +i.getAttribute("data-fwarr");});
@@ -1109,6 +1090,25 @@ var TOPMAP={"products":"products","product":"products","applications":"applicati
  "projects":"resources","catalogs":"resources","blog":"resources","press":"resources",
  "about":"company","clients":"company","oem":"company","certifications":"company","careers":"company",
  "go-green":"company","contact":"company","":"home"};
+var PAGE_META={"":{t:"MR Traders — LED Lighting for Homes & Industry"},
+"products":{t:"Products — MR Traders LED Lighting"},
+"applications":{t:"Applications — MR Traders LED Lighting"},
+"about":{t:"About — MR Traders"},clients:{t:"Our Clients — MR Traders"},
+oem:{t:"OEM Partnership — MR Traders"},certifications:{t:"Certifications — MR Traders"},
+careers:{t:"Careers — MR Traders"},"go-green":{t:"Go Green, Go Smart — MR Traders"},
+projects:{t:"Projects — MR Traders"},catalogs:{t:"Catalogs — MR Traders"},
+blog:{t:"Blog — MR Traders"},press:{t:"Press — MR Traders"},
+contact:{t:"Get a Quote — MR Traders"},warranty:{t:"Warranty — MR Traders"},compare:{t:"Compare Products — MR Traders"}};
+function setPageMeta(parts){
+ var title;
+ if(parts[0]==="product"&&parts[1]){var p=byId(parts[1]);
+  title=p?(p.name+" "+p.watts.join("/")+"W — MR Traders"):PAGE_META.products.t;}
+ else if(parts[0]==="products"&&parts[1]){var c=catById(parts[1]);
+  title=c?(c[1]+" — MR Traders"):PAGE_META.products.t;}
+ else title=(PAGE_META[parts[0]||""]||PAGE_META[""]).t;
+ document.title=title;
+ var og=document.querySelector('meta[property="og:title"]');
+ if(og)og.setAttribute("content",title);}
 function render(){
  var hash=location.hash.replace(/^#\/?/,"");
  var parts=hash.split("/").filter(Boolean);
@@ -1193,7 +1193,7 @@ function initPage(parts){
  if(el("roomL")){
   var roomCalc=function(){
    var L=+el("roomL").value||0,W=+el("roomW").value||0,lux=+el("roomUse").value||300;
-   var p=byId(el("roomProd").value),per=parseInt(String(p.lumens).replace(/[^0-9]/g,""),10)||1000;
+   var p=byId(el("roomProd").value)||PRODUCTS[0],per=parseInt(String(p.lumens).replace(/[^0-9]/g,""),10)||1000;
    var areaFt=L*W,areaM=areaFt*0.0929,need=Math.round(areaM*lux/0.7);
    var qty=Math.max(1,Math.ceil(need/per));
    el("roomQty").textContent=qty;
