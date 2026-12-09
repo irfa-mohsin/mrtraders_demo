@@ -157,6 +157,26 @@ var ROLES=[
 var state={quote:{},search:"",catTab:"category"};
 try{state.quote=JSON.parse(localStorage.getItem("mrtraders_quote_v2")||"{}")||{};}catch(e){state.quote={};}
 function saveQuote(){try{localStorage.setItem("mrtraders_quote_v2",JSON.stringify(state.quote));}catch(e){}}
+state.compare=[];state.recent=[];
+try{state.compare=JSON.parse(localStorage.getItem("mrtraders_compare")||"[]")||[];}catch(e){}
+try{state.recent=JSON.parse(localStorage.getItem("mrtraders_recent")||"[]")||[];}catch(e){}
+function saveCompare(){try{localStorage.setItem("mrtraders_compare",JSON.stringify(state.compare));}catch(e){}syncCompareBar();}
+function toggleCompare(id){
+ var i=state.compare.indexOf(id);
+ if(i>-1)state.compare.splice(i,1);
+ else{if(state.compare.length>=3){toast("Compare up to 3 products — remove one first");return;}
+  state.compare.push(id);toast("Added to compare");}
+ saveCompare();
+ document.querySelectorAll('[data-compare="'+id+'"]').forEach(function(b){
+  var on=state.compare.indexOf(id)>-1;b.setAttribute("aria-pressed",on);
+  b.textContent=on?"✓ Comparing":"Compare";});}
+function syncCompareBar(){var bar=el("compareBar");if(!bar)return;
+ var n=state.compare.length,onCompare=location.hash.indexOf("#/compare")===0;
+ if(n>0&&!onCompare){bar.style.display="flex";
+  bar.innerHTML='<span><b>'+n+'</b> to compare</span><a href="#/compare">Compare now →</a>'
+   +'<button type="button" id="compareClear">Clear</button>';
+  el("compareClear").addEventListener("click",function(){state.compare=[];saveCompare();render();});}
+ else bar.style.display="none";}
 function el(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function fmt(n){return "Rs "+Math.round(n).toLocaleString("en-PK");}
@@ -239,7 +259,7 @@ function renderChrome(route){
  if(ms)ms.addEventListener("keydown",function(e){if(e.key==="Enter"){
   state.search=ms.value.trim().toLowerCase();el("mobileMenu").classList.remove("open");
   if(location.hash==="#/products")render();else location.hash="#/products";}});
- syncQuoteBadge();
+ syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
   +'<div><h3>MR Traders</h3><p>LED lighting for homes, offices, factories and streets. Clear specs, open guide prices, and bulk quotes without the runaround.</p>'
   +'<p style="margin-top:18px">Phone / WhatsApp: <b style="color:#fff">to be added</b><br>Email: <b style="color:#fff">to be added</b><br>Address: <b style="color:#fff">to be added</b></p></div>'
@@ -256,7 +276,7 @@ function wattPills(p,cls){
   +' aria-pressed="'+(w===p.watt)+'">'+w+'W</button>';}).join("")+'</div>';}
 function prodCard(p){
  var inq=quoteQtyFor(p.id);
- return '<article class="prod"><div class="ph"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">'
+ return '<article class="prod"><div class="ph"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></a>'
   +'<span class="newtag">NEW</span><span class="inq" data-inq="'+p.id+'"'+(inq?'':' style="display:none"')+'>In quote ×'+(inq||0)+'</span></div>'
   +'<div class="body"><span class="cat">'+groupName(catById(p.cat)[2])+'</span>'
   +'<h3><a href="#/product/'+p.id+'">'+esc(p.name)+'</a></h3>'
@@ -265,7 +285,10 @@ function prodCard(p){
   +'<div class="spec-pills"><span><b>'+p.lumens+'</b></span><span>3000K / 4000K / 6500K</span><span>'+p.ip+'</span><span>'+p.warranty+'-yr warranty</span></div>'
   +'<div class="price-row"><span class="price">'+fmt(p.price)+'</span><span class="price-note">sample guide price</span></div>'
   +'<div class="actions"><button class="add" type="button" data-add="'+p.id+'" data-watt="'+p.watt+'">Add to quote</button>'
-  +'<a class="det" href="#/product/'+p.id+'">Details</a></div></div></article>';
+  +'<a class="det" href="#/product/'+p.id+'">Details</a></div>'
+  +'<button class="compare-btn" type="button" data-compare="'+p.id+'" aria-pressed="'
+  +(state.compare.indexOf(p.id)>-1)+'">'+(state.compare.indexOf(p.id)>-1?"✓ Comparing":"Compare")+'</button>'
+  +'</div></article>';
 }
 function projectCard(pr){
  return '<a class="pcard" href="#/projects/'+pr.id+'"><div class="ph"><img src="'+pr.img+'" alt="'+esc(pr.title)+'" loading="lazy">'
@@ -391,6 +414,9 @@ function pageHome(){
    +'<div class="foot"><span>MR Traders</span><b>View category →</b></div></div></a>';}).join("")+'</div>'
  +'</div></section>'
  +sustainHTML()
+ +(state.recent.length?'<section style="padding-bottom:0"><div class="wrap"><p class="eyebrow2">Recently viewed</p>'
+  +'<h2 class="sec">Pick up where you left off.</h2><div class="grid3" style="margin-top:36px">'
+  +state.recent.map(byId).filter(Boolean).slice(0,3).map(prodCard).join("")+'</div></div></section>':"")
  +'<section><div class="wrap"><p class="eyebrow2">FAQ</p><h2 class="sec">Frequently asked questions</h2>'
  +faqHTML([
   ["What types of LED lights does MR Traders supply?","Bulbs, ceiling lights, panel lights, downlights, tube lights, highbay, street, flood and strip lights for indoor, industrial and outdoor use."],
@@ -421,10 +447,12 @@ function shopShell(title,sub,crumb){
  +'</div></aside><div class="shop-head">'
  +(crumb?'<p class="crumb">'+crumb+'</p>':'')
  +'<p class="eyebrow2">Browse the catalog</p><h1>'+title+'</h1><p class="lead">'+sub+'</p>'
- +'<div class="shop-tools"><button class="filters-toggle" type="button" id="filtersToggle" aria-expanded="false">⌽ Filters</button><label class="searchbox">⌕ <input id="shopSearch" type="search" placeholder="Search products, wattage, kelvin…" value="'+esc(state.search)+'"></label>'
+ +'<div class="shop-tools"><button class="filters-toggle" type="button" id="filtersToggle" aria-expanded="false">⌽ Filters</button><label class="searchbox">⌕ <input id="shopSearch" type="search" placeholder="Search name, wattage, lumens, IP65, SKU…" value="'+esc(state.search)+'"></label>'
  +'<select id="shopSort" aria-label="Sort products"><option value="featured">Sort: Featured</option>'
  +'<option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option>'
- +'<option value="watt-high">Watt: high to low</option></select></div>'
+  +'<option value="watt-high">Watt: high to low</option><option value="watt-low">Watt: low to high</option>'
+ +'<option value="name">Name: A to Z</option></select></div>'
+ +'<div class="active-filters" id="activeFilters"></div>'
  +'<p class="count-line" id="shopCount"></p><div class="prod-grid" id="shopGrid"></div>'
  +'<div class="empty" id="shopEmpty" style="display:none">No product matches those filters. Reset the filters or try a different search.</div>'
  +'</div></div></div>';
@@ -444,11 +472,26 @@ function initShop(baseList){
      var a=APPS.filter(function(x){return x[0]===aid;})[0];return a&&a[4].indexOf(p.cat)>-1;}))return false;
    if(warr.length&&warr.indexOf(p.warranty)===-1)return false;
    if(Math.min.apply(null,p.watts)>maxW)return false;
-   if(q&&(p.name+" "+catById(p.cat)[1]+" "+p.watts.join(" ")+" "+p.sku).toLowerCase().indexOf(q)===-1)return false;
+   if(q){var hay=(p.name+" "+catById(p.cat)[1]+" "+groupName(catById(p.cat)[2])+" "
+     +p.watts.join(" ")+"w "+p.lumens+" "+p.ip+" "+p.warranty+" year warranty "+p.extra+" "+p.sku).toLowerCase();
+    if(!q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;}))return false;}
    return true;});
   if(sort==="price-low")list.sort(function(a,b){return a.price-b.price;});
   if(sort==="price-high")list.sort(function(a,b){return b.price-a.price;});
   if(sort==="watt-high")list.sort(function(a,b){return b.watt-a.watt;});
+  if(sort==="watt-low")list.sort(function(a,b){return a.watt-b.watt;});
+  if(sort==="name")list.sort(function(a,b){return a.name.localeCompare(b.name);});
+  var chips=[];
+  if(q)chips.push("Search: "+q);
+  apps.forEach(function(aid){var a=APPS.filter(function(x){return x[0]===aid;})[0];if(a)chips.push(a[1]);});
+  warr.forEach(function(y){chips.push(y+"-yr warranty");});
+  if(maxW<1000)chips.push("Up to "+maxW+"W");
+  var af=el("activeFilters");
+  if(af)af.innerHTML=chips.length?chips.map(function(c){
+   return '<span class="filter-chip">'+esc(c)+'</span>';}).join("")
+   +'<button type="button" class="filter-clear" id="filterClear">Clear all ×</button>':"";
+  var fc=el("filterClear");
+  if(fc)fc.addEventListener("click",function(){el("resetFilters").click();});
   el("shopCount").innerHTML="<b>"+list.length+"</b> products";
   grid.innerHTML=list.map(prodCard).join("");
   el("shopEmpty").style.display=list.length?"none":"block";
@@ -517,6 +560,8 @@ function pageWarranty(y){
 /* ================= PRODUCT DETAIL ================= */
 function pageProduct(id){
  var p=byId(id);if(!p)return pageProducts();
+ state.recent=[id].concat(state.recent.filter(function(x){return x!==id;})).slice(0,6);
+ try{localStorage.setItem("mrtraders_recent",JSON.stringify(state.recent));}catch(e){}
  var c=catById(p.cat);
  var related=PRODUCTS.filter(function(x){return x.cat===p.cat&&x.id!==p.id;})
   .concat(PRODUCTS.filter(function(x){return catById(x.cat)[2]===c[2]&&x.cat!==p.cat;}))
@@ -545,7 +590,11 @@ function pageProduct(id){
  +'<p class="watt-label">Choose wattage</p>'+wattPills(p,"watt-pills-lg")
  +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">'
  +'<button class="btn btn-amber" type="button" data-add="'+p.id+'" data-watt="'+p.watt+'">Add to quote</button>'
- +'<a class="btn btn-outline" href="#/contact">Get a quote →</a></div>'
+ +'<a class="btn btn-outline" href="#/contact">Get a quote →</a>'
+ +'<button class="btn btn-outline" type="button" data-compare="'+p.id+'" aria-pressed="'
+ +(state.compare.indexOf(p.id)>-1)+'">'+(state.compare.indexOf(p.id)>-1?"✓ Comparing":"Compare")+'</button>'
+ +'<a class="btn btn-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='
+ +encodeURIComponent(p.name+" "+p.watts.join("/")+"W · "+p.lumens+" · "+fmt(p.price)+" — MR Traders")+'">Share on WhatsApp</a></div>'
  +'<ul class="checks"><li>Specs and guide price shown up front</li>'
  +'<li>Bulk pricing confirmed in the quote reply</li><li>Warranty terms stated on your quote</li></ul>'
  +'</div></div>'
@@ -942,12 +991,35 @@ function downloadText(name,text){
  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
 }
 
+function pageCompare(){
+ var items=state.compare.map(byId).filter(Boolean);
+ if(!items.length)return '<section><div class="wrap center"><p class="eyebrow2">Compare</p>'
+  +'<h1 class="sec" style="margin-inline:auto">Nothing to compare yet.</h1>'
+  +'<p class="lead" style="margin-inline:auto">Tap “Compare” on any product card to line up to 3 lights side by side.</p>'
+  +'<p style="margin-top:30px"><a class="btn btn-amber" href="#/products">Browse products →</a></p></div></section>';
+ function row(label,fn){return '<tr><td>'+label+'</td>'+items.map(function(p){
+  return '<td>'+fn(p)+'</td>';}).join("")+'</tr>';}
+ return '<section style="padding:56px 0 84px"><div class="wrap">'
+ +'<p class="eyebrow2">Compare</p><h1 class="sec">Side by side.</h1>'
+ +'<div class="compare-wrap"><table class="compare-table"><tr><td></td>'
+ +items.map(function(p){return '<td><img src="'+p.img+'" alt="'+esc(p.name)+'"><h3>'+esc(p.name)+'</h3>'
+  +'<button class="q-remove" type="button" data-compare="'+p.id+'">Remove</button></td>';}).join("")+'</tr>'
+ +row("Guide price",function(p){return "<b>"+fmt(p.price)+"</b>";})
+ +row("Wattage options",function(p){return p.watts.map(function(w){return w+"W";}).join(" · ");})
+ +row("Brightness",function(p){return p.lumens;})
+ +row("IP rating",function(p){return p.ip;})
+ +row("Warranty",function(p){return p.warranty+" year"+(p.warranty>1?"s":"")+" ("+TIERS[p.warranty-1].name+")";})
+ +row("Category",function(p){return catById(p.cat)[1];})
+ +row("Notes",function(p){return esc(p.extra);})
+ +'<tr><td></td>'+items.map(function(p){
+   return '<td><button class="btn btn-amber" type="button" data-add="'+p.id+'" data-watt="'+p.watt+'">Add to quote</button></td>';}).join("")+'</tr>'
+ +'</table></div></div></section>';}
 /* ================= router & interactions ================= */
 var ROUTES={
  "":pageHome,"products":pageProducts,"applications":pageApplications,
  "about":pageAbout,"clients":pageClients,"oem":pageOEM,"certifications":pageCertifications,
  "careers":pageCareers,"go-green":pageGoGreen,"projects":pageProjects,"catalogs":pageCatalogs,
- "blog":pageBlog,"press":pagePress,"contact":pageContact};
+ "blog":pageBlog,"press":pagePress,"contact":pageContact,"compare":pageCompare};
 var TOPMAP={"products":"products","product":"products","applications":"applications","warranty":"warranty",
  "projects":"resources","catalogs":"resources","blog":"resources","press":"resources",
  "about":"company","clients":"company","oem":"company","certifications":"company","careers":"company",
@@ -1069,6 +1141,9 @@ document.addEventListener("click",function(e){
   var addBtn=scope.querySelector("[data-add]");
   if(addBtn)addBtn.setAttribute("data-watt",pick.getAttribute("data-watt-pick"));
   return;}
+ var cmp=e.target.closest?e.target.closest("[data-compare]"):null;
+ if(cmp){toggleCompare(cmp.getAttribute("data-compare"));
+  if(location.hash.indexOf("#/compare")===0)render();return;}
  var add=e.target.closest?e.target.closest("[data-add]"):null;
  if(add){addToQuote(add.getAttribute("data-add"),+add.getAttribute("data-watt")||null);return;}
  var cat=e.target.closest?e.target.closest("[data-catalog]"):null;

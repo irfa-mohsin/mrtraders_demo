@@ -523,3 +523,25 @@ padding:0 16px;min-height:48px;background:rgba(255,255,255,.03);margin:6px 0 10p
  .quote-bar{gap:10px;padding-left:16px;font-size:.9rem}
  .quote-bar a{padding:10px 14px}
 }
+
+/* ===== Phase 2: compare / search / recent ===== */
+.compare-btn{margin-top:10px;width:100%;min-height:42px;border-radius:8px;border:1px solid var(--line2);
+background:transparent;color:#dbe4eb;font-weight:700}
+.compare-btn:hover{border-color:var(--amber);color:#fff}
+.compare-btn[aria-pressed="true"]{background:rgba(255,184,28,.14);border-color:var(--amber);color:var(--amber)}
+.compare-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:79;display:flex;
+align-items:center;gap:14px;background:#10161f;border:1px solid var(--line2);border-radius:999px;
+padding:8px 10px 8px 20px;box-shadow:var(--shadow);max-width:calc(100vw - 24px)}
+.compare-bar span{font-weight:600;color:#dbe4eb;white-space:nowrap}
+.compare-bar a{background:#fff;color:#10151b;font-weight:800;text-decoration:none;border-radius:999px;padding:9px 16px;white-space:nowrap}
+.compare-bar button{background:none;border:0;color:var(--muted);font-weight:700;min-height:40px}
+.compare-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:16px}
+.compare-table{border-collapse:collapse;width:100%;min-width:640px;background:var(--panel)}
+.compare-table td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:#dbe4eb}
+.compare-table td:first-child{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:180px}
+.compare-table img{width:100%;max-width:220px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:12px}
+.active-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.active-filters:empty{margin:0}
+.filter-chip{background:rgba(255,184,28,.14);border:1px solid rgba(255,184,28,.5);color:var(--amber);
+border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
+.filter-clear{background:none;border:0;color:#fff;font-weight:800;min-height:36px}
