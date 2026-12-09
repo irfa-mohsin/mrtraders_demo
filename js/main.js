@@ -4,6 +4,25 @@
    While it is empty, the WhatsApp button opens WhatsApp's share picker
    so the customer can still send the quote to any number. */
 var SITE={whatsapp:"",phone:"",email:"",address:""};
+/* Real product photos supplied by the client (deduplicated). */
+var GALLERY=[
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.26%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.37%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.39%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.40%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.42%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.45%20PM%20%281%29.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.45%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.46%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.47%20PM%20%281%29.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.47%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.49%20PM%20%281%29.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.49%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.51%20PM%20%281%29.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.51%20PM%20%282%29.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.51%20PM.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.53%20PM%20%281%29.jpeg",
+ "assets/images/WhatsApp%20Image%202026-12-08%20at%2011.25.53%20PM.jpeg"];
 var IMG={bulb:"assets/images/bulb.webp",panel:"assets/images/panel.webp",down:"assets/images/down.jpeg",tube:"assets/images/tube.webp",
 flood:"assets/images/flood.jpeg",street:"assets/images/street.webp",hero:"assets/images/hero.webp"};
 var GROUPS=[
@@ -262,7 +281,7 @@ function renderChrome(route){
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
   +'<div><h3>MR Traders</h3><p>LED lighting for homes, offices, factories and streets. Clear specs, open guide prices, and bulk quotes without the runaround.</p>'
-  +'<p style="margin-top:18px">Phone / WhatsApp: <b style="color:#fff">to be added</b><br>Email: <b style="color:#fff">to be added</b><br>Address: <b style="color:#fff">to be added</b></p></div>'
+  +'<p style="margin-top:18px">Phone / WhatsApp: <b style="color:#fff">'+(SITE.phone||"to be added")+'</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Explore"><h4>Explore</h4><a href="#/products">Products</a><a href="#/applications">Applications</a><a href="#/warranty/2">Warranty</a><a href="#/catalogs">Catalogs</a></nav>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a><a href="#/certifications">Certifications</a><a href="#/careers">Careers</a></nav>'
   +'<nav class="foot-links" aria-label="Resources"><h4>Resources</h4><a href="#/projects">Projects</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact Us →</a></nav>'
@@ -277,13 +296,13 @@ function wattPills(p,cls){
 function prodCard(p){
  var inq=quoteQtyFor(p.id);
  return '<article class="prod"><div class="ph"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></a>'
-  +'<span class="newtag">NEW</span><span class="inq" data-inq="'+p.id+'"'+(inq?'':' style="display:none"')+'>In quote ×'+(inq||0)+'</span></div>'
+  +'<span class="inq" data-inq="'+p.id+'"'+(inq?'':' style="display:none"')+'>In quote ×'+(inq||0)+'</span></div>'
   +'<div class="body"><span class="cat">'+groupName(catById(p.cat)[2])+'</span>'
   +'<h3><a href="#/product/'+p.id+'">'+esc(p.name)+'</a></h3>'
   +wattPills(p)
   +'<span class="sku">'+p.sku+'</span>'
   +'<div class="spec-pills"><span><b>'+p.lumens+'</b></span><span>3000K / 4000K / 6500K</span><span>'+p.ip+'</span><span>'+p.warranty+'-yr warranty</span></div>'
-  +'<div class="price-row"><span class="price">'+fmt(p.price)+'</span><span class="price-note">sample guide price</span></div>'
+  +'<div class="price-row"><span class="price">'+fmt(p.price)+'</span><span class="price-note">guide price</span></div>'
   +'<div class="actions"><button class="add" type="button" data-add="'+p.id+'" data-watt="'+p.watt+'">Add to quote</button>'
   +'<a class="det" href="#/product/'+p.id+'">Details</a></div>'
   +'<button class="compare-btn" type="button" data-compare="'+p.id+'" aria-pressed="'
@@ -353,7 +372,7 @@ function pageHome(){
    return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]==="highbay-150")+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div></div>'
  +'<div class="wrap"><div class="stats-strip">'
- +'<div class="stat"><b>'+PRODUCTS.length+'<em>+</em></b><span>Sample products listed</span></div>'
+ +'<div class="stat"><b>'+PRODUCTS.length+'<em>+</em></b><span>Products listed</span></div>'
  +'<div class="stat"><b>'+CATS.length+'</b><span>Product categories</span></div>'
  +'<div class="stat"><b>'+APPS.length+'</b><span>Application areas</span></div>'
  +'<div class="stat"><b>IP66</b><span>Rain-sealed outdoor options</span></div>'
@@ -413,6 +432,12 @@ function pageHome(){
    +'<span class="pill">'+c[1]+'</span></div><div class="body"><h3>'+c[1]+'</h3><p>'+c[4]+'</p>'
    +'<div class="foot"><span>MR Traders</span><b>View category →</b></div></div></a>';}).join("")+'</div>'
  +'</div></section>'
+ +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Real products</p>'
+ +'<h2 class="sec">From our shelves, not a stock library.</h2>'
+ +'<p class="lead" style="margin-bottom:36px">Actual MR Traders product photos. Tap any photo to view it full size.</p>'
+ +'<div class="gallery-grid">'+GALLERY.map(function(src,i){
+   return '<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" loading="lazy" decoding="async" '
+    +'alt="MR Traders LED product photo '+(i+1)+'"></a>';}).join("")+'</div></div></section>'
  +sustainHTML()
  +(state.recent.length?'<section style="padding-bottom:0"><div class="wrap"><p class="eyebrow2">Recently viewed</p>'
   +'<h2 class="sec">Pick up where you left off.</h2><div class="grid3" style="margin-top:36px">'
@@ -586,7 +611,7 @@ function pageProduct(id){
  +'<tr><td>Ingress protection</td><td>'+p.ip+'</td></tr>'
  +'<tr><td>Warranty</td><td>'+p.warranty+' year'+(p.warranty>1?"s":"")+' ('+TIERS[p.warranty-1].name+')</td></tr>'
  +'<tr><td>Category</td><td>'+c[1]+'</td></tr></table>'
- +'<div class="price-row" style="display:flex;align-items:baseline;gap:10px"><span class="price" style="font-size:2rem">'+fmt(p.price)+'</span><span class="price-note">sample guide price</span></div>'
+ +'<div class="price-row" style="display:flex;align-items:baseline;gap:10px"><span class="price" style="font-size:2rem">'+fmt(p.price)+'</span><span class="price-note">guide price</span></div>'
  +'<p class="watt-label">Choose wattage</p>'+wattPills(p,"watt-pills-lg")
  +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">'
  +'<button class="btn btn-amber" type="button" data-add="'+p.id+'" data-watt="'+p.watt+'">Add to quote</button>'
@@ -612,7 +637,7 @@ function pageAbout(){
  +'<p class="lead" style="margin-inline:auto">MR Traders supplies LED lighting for homes, offices, factories and streets across Pakistan — '
  +'with clear specs, open guide prices and bulk quotes without the runaround.</p>'
  +'<div style="max-width:560px;margin:44px auto 0;text-align:left">'
- +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog",PRODUCTS.length+" sample products · "+CATS.length+" categories"],
+ +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog",PRODUCTS.length+" products · "+CATS.length+" categories"],
    ["Applications",APPS.length+" environments, home to stadium"],["Status","Sample demo · real details to be added"]]
   .map(function(r){return '<div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)">'
    +'<span style="font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join("")
@@ -627,7 +652,7 @@ function pageAbout(){
  +'<p class="lead" style="margin-top:18px">From a single shop to a full warehouse project, the same catalog serves homes, offices, '
  +'factories and streets — sized to the site, quoted in the open.</p></div></div>'
  +'<div class="grid4" style="margin-top:64px">'
- +[["Catalog",PRODUCTS.length+"+","Sample products with full specs"],["Categories",CATS.length,"Indoor to stadium lighting"],
+ +[["Catalog",PRODUCTS.length+"+","Products with full specs"],["Categories",CATS.length,"Indoor to stadium lighting"],
    ["Warranty","3 yrs","Pro Series industrial cover"],["Pricing","Rs","Guide price on every product"]]
   .map(function(s){return '<div class="num-card"><p class="eyebrow2" style="margin-bottom:10px">'+s[0]+'</p>'
    +'<div class="big-num" style="font-size:2.6rem;font-weight:800;color:var(--amber)">'+s[1]+'</div><p style="margin-top:10px">'+s[2]+'</p></div>';}).join("")
@@ -944,7 +969,7 @@ function pageContact(){
  +'<h1>Let\'s light your facility.</h1>'
  +'<p class="lead">Order a sample, request a quote, or ask about a specific luminaire. '
  +'Build your quote list below, then copy or download the request to send to MR Traders.</p>'
- +'<div class="meta-row"><span>Call us: to be added</span><span>Visit us: address to be added</span><span>Email us: to be added</span></div>'
+ +'<div class="meta-row"><span>Call us: '+(SITE.phone||"to be added")+'</span><span>Visit us: '+(SITE.address||"address to be added")+'</span><span>Email us: '+(SITE.email||"to be added")+'</span></div>'
  +'</div></div>'
  +'<section><div class="wrap"><p class="eyebrow2">Talk to us</p><h2 class="sec">Send us an enquiry.</h2>'
  +'<p class="lead" style="margin-bottom:44px">Tell us about your facility and what you need — a sample, a spec, or a quote.</p>'
