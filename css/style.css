@@ -831,3 +831,20 @@ html[data-theme="light"] .hero .lead,html[data-theme="light"] .page-hero .lead{c
 html[data-theme="light"] .pagination button.active{background:#14719f;color:#fff}
 html[data-theme="light"] .eyebrow2{color:#14719f}
 .real-card .ph img{object-fit:cover}
+.showcase-card span{border:1px solid #1e88c7!important}
+.showcase-card{border-color:rgba(30,136,199,.45)}
+
+/* ===== Dark sections stay readable in both themes + icon polish ===== */
+.sustain h2,.sustain h3{color:#fff!important}
+.sustain p{color:#c7d3de!important}
+.sus-card h3{color:#fff!important}
+.sus-card p{color:#aebfcc!important}
+footer h3,footer h4{color:#fff!important}
+footer p,footer li,footer a{color:#c7d3de}
+footer a:hover{color:#35a3dd}
+.page-hero h1{color:#fff!important}
+.hero h1{color:#fff!important}
+.wa-float,.chat-float{box-shadow:0 10px 28px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.25)}
+.wa-float{background:#25d366}
+.chat-float{background:linear-gradient(135deg,#35a3dd,#14719f)}
+.float-dot{display:none}
