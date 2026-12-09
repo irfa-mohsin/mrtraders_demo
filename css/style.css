@@ -800,3 +800,22 @@ html[data-theme="light"] .fcard{background:#fff;color:#141a21}
 .prod .actions .add,.prod .actions .det{padding:10px;min-height:42px;font-size:.9rem}
 .compare-btn{margin-top:8px;padding:9px;min-height:40px;font-size:.88rem}
 @media(max-width:560px){.prod .ph img{height:170px}}
+
+/* ===== Light theme text readability ===== */
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,
+html[data-theme="light"] h4,html[data-theme="light"] .sec,html[data-theme="light"] .prod h3,
+html[data-theme="light"] .why-card h3,html[data-theme="light"] .real-card h3,
+html[data-theme="light"] .fcard h3,html[data-theme="light"] .num-card h3{color:#141a21}
+html[data-theme="light"] p,html[data-theme="light"] .lead,html[data-theme="light"] li,
+html[data-theme="light"] td,html[data-theme="light"] label{color:#3d4a57}
+html[data-theme="light"] .eyebrow2{color:#9a6b00}
+html[data-theme="light"] .spec-pills span{background:#f1f4f7;color:#2b3642;border-color:#d5dde4}
+html[data-theme="light"] .sku,html[data-theme="light"] .count-line{color:#52606d}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+background:#fff;color:#141a21;border-color:#c9d3dc}
+html[data-theme="light"] .filters{background:#fff;color:#141a21}
+html[data-theme="light"] .fcheck{color:#2b3642}
+html[data-theme="light"] .stage-tab{background:#fff;color:#141a21}
+html[data-theme="light"] .stage-tab[aria-pressed="true"]{background:#ffc72c;color:#111}
+html[data-theme="light"] .hero h1,html[data-theme="light"] .page-hero h1{color:#fff}
+html[data-theme="light"] .hero .lead,html[data-theme="light"] .page-hero .lead{color:#e8edf2}
