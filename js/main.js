@@ -647,8 +647,8 @@ function pageProducts(){
   "")
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Categories</p><h2 class="sec">All categories</h2>'
  +'<div class="cat-tiles">'+catTilesHTML("category")+'</div>'
- +'<div class="chips" style="margin-top:36px">'+CATS.map(function(c){
-   return '<a href="#/products/'+c[0]+'" style="text-decoration:none"><span>'+c[1]+' ('+prodsInCat(c[0]).length+')</span></a>';}).join("")+'</div>'
+ +'<div class="chips" style="margin-top:36px">'+[["LED Bulbs",5],["Ice Panels",3],["SMD Lights",2],["Flood Lights",4],["Fan Rods",1]].map(function(c){
+   return '<a href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalamualaikum, mujhe MR Traders "+c[0]+" ki details chahiye")+'" target="_blank" rel="noopener" style="text-decoration:none"><span>'+c[0]+' ('+c[1]+')</span></a>';}).join("")+'</div>'
  +'</div></section>';
 }
 function pageCategory(id){
