@@ -463,9 +463,6 @@ function pageHome(){
   .map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><b>Rs '+r[2].toLocaleString()+'</b></td></tr>';}).join("")
  +'</table></div></div></div></section>'
  +sustainHTML()
- +(state.recent.length?'<section style="padding-bottom:0"><div class="wrap"><p class="eyebrow2">Recently viewed</p>'
-  +'<h2 class="sec">Pick up where you left off.</h2><div class="grid3" style="margin-top:36px">'
-  +state.recent.map(byId).filter(Boolean).slice(0,3).map(prodCard).join("")+'</div></div></section>':"")
  +'<section><div class="wrap"><p class="eyebrow2">FAQ</p><h2 class="sec">Frequently asked questions</h2>'
  +faqHTML([
   ["What types of LED lights does MR Traders supply?","Bulbs, ceiling lights, panel lights, downlights, tube lights, highbay, street, flood and strip lights for indoor, industrial and outdoor use."],
