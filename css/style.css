@@ -905,3 +905,10 @@ html[data-theme="light"] .sectors h2,html[data-theme="light"] .sectors h3{color:
 .clients-band .eyebrow2{color:#35a3dd!important}
 html[data-theme="light"] .clients-band h2,html[data-theme="light"] .clients-band h3{color:#141a21!important}
 html[data-theme="light"] .clients-band .lead{color:#3d4a57!important}
+
+/* ===== Attractive product view ===== */
+.real-card .ph{height:280px}
+.real-card .ph::after{content:"";position:absolute;inset:0;
+background:linear-gradient(180deg,transparent 55%,rgba(7,17,26,.55));pointer-events:none}
+.real-card:hover{transform:translateY(-6px);border-color:#35a3dd;box-shadow:0 24px 50px rgba(30,136,199,.35)}
+.real-card h3{font-size:1.15rem}
