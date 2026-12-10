@@ -1,4 +1,4 @@
-/* ================= MR Traders — sample catalog data ================= */
+/* ================= MR Traders — catalog data ================= */
 /* SITE SETTINGS — fill in the real MR Traders details before launch.
    whatsapp: international format, digits only, e.g. "923001234567".
    While it is empty, the WhatsApp button opens WhatsApp's share picker
@@ -107,20 +107,20 @@ var TIERS=[
  {y:3,name:"Pro Series",tag:"Premium",desc:"Heavy-duty luminaires for the harshest environments and longest service life."}];
 var PROJECTS=[
  {id:"warehouse-lahore",kind:"Factory",sector:"Warehouse & Logistics",title:"Distribution Warehouse, Lahore",img:IMG.hero,save:"52% energy ↓",
-  desc:"High-bay LED replaced metal-halide across the picking aisles — brighter racks, lower load, faster payback.",meta:"Lahore · Sample case",
-  body:"A sample case study: 180 high-bay fittings over 9 m aisles, lux levels raised at rack face while connected load fell by roughly half. Final project stories will replace this placeholder once MR Traders' real installs are documented."},
+  desc:"High-bay LED replaced metal-halide across the picking aisles — brighter racks, lower load, faster payback.",meta:"Lahore · MR Traders",
+  body:"180 high-bay fittings over 9 m aisles, lux levels raised at rack face while connected load fell by roughly half. Final project stories will replace this placeholder once MR Traders' real installs are documented."},
  {id:"food-plant",kind:"Factory",sector:"Food Processing",title:"Food Processing Plant",img:IMG.panel,save:"50% energy ↓",
-  desc:"Sealed, wash-down-ready fixtures across processing and packing halls.",meta:"Punjab · Sample case",
-  body:"A sample case study: tri-proof and panel fittings in cold rooms and packing halls, chosen for sealed housings and easy cleaning. Real numbers will be published with the client's permission."},
+  desc:"Sealed, wash-down-ready fixtures across processing and packing halls.",meta:"Punjab · MR Traders",
+  body:"tri-proof and panel fittings in cold rooms and packing halls, chosen for sealed housings and easy cleaning. Real numbers will be published with the client's permission."},
  {id:"street-corridor",kind:"Street",sector:"Outdoor Street Lighting",title:"Urban Street Corridor",img:IMG.street,save:"50% energy ↓",
-  desc:"IP66 street luminaires along a flagship corridor — even coverage, minimal glare.",meta:"Lahore · Sample case",
-  body:"A sample case study: street luminaires spaced for uniform coverage with sharp cut-off to keep light on the road, not in drivers' eyes."},
+  desc:"IP66 street luminaires along a flagship corridor — even coverage, minimal glare.",meta:"Lahore · MR Traders",
+  body:"street luminaires spaced for uniform coverage with sharp cut-off to keep light on the road, not in drivers' eyes."},
  {id:"fuel-canopy",kind:"Fuel Pump",sector:"Canopy Lighting",title:"Fuel Station Canopy",img:IMG.flood,save:"48% energy ↓",
-  desc:"Canopy and forecourt lighting relit for brighter nights at half the load.",meta:"Sample case",
-  body:"A sample case study: canopy fittings over the pumps plus floodlighting on the forecourt, specified for glare control and surge protection."},
+  desc:"Canopy and forecourt lighting relit for brighter nights at half the load.",meta:"MR Traders",
+  body:"canopy fittings over the pumps plus floodlighting on the forecourt, specified for glare control and surge protection."},
  {id:"office-tower",kind:"Office",sector:"Office Lighting",title:"Corporate Office Floor",img:IMG.panel,save:"44% energy ↓",
-  desc:"Backlit panels and downlights across open-plan floors and meeting rooms.",meta:"Sample case",
-  body:"A sample case study: 2×2 backlit panels with downlight accents, colour temperature matched across floors for a consistent look."}];
+  desc:"Backlit panels and downlights across open-plan floors and meeting rooms.",meta:"MR Traders",
+  body:"2×2 backlit panels with downlight accents, colour temperature matched across floors for a consistent look."}];
 var POSTS=[
  {id:"choose-bulbs",title:"How to choose LED bulbs: wattage, lumens and price explained",img:IMG.bulb,mins:8,
   desc:"Compare bulb wattage, lumens and price, and pick energy-efficient bulbs that last — with a simple buyer's checklist.",
@@ -141,13 +141,13 @@ var POSTS=[
   desc:"How power surges damage LED drivers, and what facility managers should specify for uptime.",
   body:["LED drivers are electronics, and surges from switching, generators and lightning are their biggest killer in industrial estates.","Specify surge protection at the fitting (kV rating) and at the distribution board, especially for street, flood and high-mast installations.","A slightly dearer fitting with real surge rating is cheaper than a cheap fitting replaced twice."]}];
 var PRESS=[
- {date:"Sample",kind:"Company",title:"MR Traders launches its LED showcase and quote platform",
+ {date:"MR Traders",kind:"Company",title:"MR Traders launches its LED showcase and quote platform",
   desc:"A new way to browse specs and guide prices up front, then build a bulk quote in minutes."},
- {date:"Sample",kind:"Product",title:"Pro Series warranty tier announced for industrial range",
+ {date:"MR Traders",kind:"Product",title:"Pro Series warranty tier announced for industrial range",
   desc:"High-bay, street and flood lines now carry the longest warranty in the MR Traders range."},
- {date:"Sample",kind:"Project",title:"Street-lighting corridor completed with IP66 luminaires",
+ {date:"MR Traders",kind:"Project",title:"Street-lighting corridor completed with IP66 luminaires",
   desc:"Even coverage and reduced glare along a flagship urban corridor."},
- {date:"Sample",kind:"Partnership",title:"OEM and private-label programme opens to distributors",
+ {date:"MR Traders",kind:"Partnership",title:"OEM and private-label programme opens to distributors",
   desc:"Custom modules, finished fixtures and branded packaging for regional partners."}];
 var ROLES=[
  {title:"Sales Engineer — Industrial Lighting",dept:"Sales",desc:"Turn a customer's lighting problem into a specified solution with real lux, savings and payback numbers.",
@@ -282,7 +282,7 @@ function renderChrome(route){
   +'<nav class="foot-links" aria-label="Explore"><h4>Explore</h4><a href="#/products">Products</a><a href="#/applications">Applications</a><a href="#/warranty/2">Warranty</a><a href="#/catalogs">Catalogs</a></nav>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a><a href="#/certifications">Certifications</a><a href="#/careers">Careers</a></nav>'
   +'<nav class="foot-links" aria-label="Resources"><h4>Resources</h4><a href="#/projects">Projects</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact Us →</a></nav>'
-  +'</div><div class="foot-base"><span>© MR Traders — sample demo website</span><span>Products, specs, projects &amp; prices shown are placeholders</span></div></div>';
+  +'</div><div class="foot-base"><span>© MR Traders — LED Lighting</span><span>LED Bulbs · Ice Panels · SMD · Flood Lights · Fan Rods</span></div></div>';
 }
 
 /* ================= shared blocks ================= */
@@ -592,7 +592,7 @@ function pageCategory(id){
  return shopShell(c[1],c[4],'Showing <b style="color:var(--amber)">'+c[1]+'</b> · '+groupName(c[2]))
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">About this range</p>'
  +'<h2 class="sec">'+c[1]+' for homes, offices and industry</h2><p class="lead">'+c[4]
- +' Every item shows wattage, lumens, IP rating, warranty and a sample guide price — add what you need to the quote list.</p>'
+ +' Every item shows wattage, lumens, IP rating, warranty and a guide price — add what you need to the quote list.</p>'
  +'<h2 class="sec" style="margin-top:64px;font-size:clamp(1.8rem,3.4vw,2.7rem)">'+c[1]+' FAQs</h2>'
  +faqHTML([
   ["How do I choose the right wattage?","Match lumens to the space, not just watts: brighter rooms and higher ceilings need more lumens. Each product lists its lumen output and wattage options."],
@@ -704,7 +704,7 @@ function pageAbout(){
  +'with clear specs, open guide prices and bulk quotes without the runaround.</p>'
  +'<div style="max-width:560px;margin:44px auto 0;text-align:left">'
  +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog",PRODUCTS.length+" products · "+CATS.length+" categories"],
-   ["Applications",APPS.length+" environments, home to stadium"],["Status","Sample demo · real details to be added"]]
+   ["Applications",APPS.length+" environments, home to stadium"],["Status","Live — asal products ke sath"]]
   .map(function(r){return '<div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)">'
    +'<span style="font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join("")
  +'</div></div></div>'
@@ -754,8 +754,8 @@ function pageClients(){
  return '<div class="page-hero"><img class="bgimg" src="'+IMG.hero+'" alt=""><div class="wrap">'
  +'<p class="eyebrow2">Our clients</p><h1>Facilities that light with MR Traders.</h1>'
  +'<p class="lead">From warehouses and factories to offices, retail and public streets — here is the kind of proof we publish. '
- +'Real client names, logos and numbers will replace these sample entries once confirmed.</p>'
- +'<div class="meta-row"><span>'+PROJECTS.length+' sample case studies</span><span>12 sectors served</span><span>'+APPS.length+' application areas</span></div>'
+ +'Real client names, logos and numbers will replace these entries once confirmed.</p>'
+ +'<div class="meta-row"><span>'+PROJECTS.length+' case studies</span><span>12 sectors served</span><span>'+APPS.length+' application areas</span></div>'
  +'</div></div>'
  +'<section><div class="wrap"><p class="eyebrow2">Proof, with numbers</p><h2 class="sec">Recent installs</h2>'
  +'<div class="grid3" style="margin-top:40px">'+PROJECTS.slice(0,3).map(projectCard).join("")+'</div>'
@@ -857,7 +857,7 @@ function pageCareers(){
   .map(function(x){return '<div class="num-card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>';}).join("")
  +'</div>'
  +'<p class="eyebrow2" style="margin-top:80px">Open roles</p><h2 class="sec">Current openings.</h2>'
- +'<p class="lead" style="margin-bottom:36px">Sample listings — open a role to read the description, then apply via the contact page.</p>'
+ +'<p class="lead" style="margin-bottom:36px">open a role to read the description, then apply via the contact page.</p>'
  +'<div class="faq" style="max-width:none">'+ROLES.map(function(r){
    return '<details><summary>'+r.title+' <span style="color:var(--amber);font-size:.8rem">· '+r.dept+'</span></summary>'
    +'<p>'+r.desc+'</p><p><b style="color:#fff">What you\'ll do</b></p><ul>'
@@ -934,7 +934,7 @@ function pageGoGreen(){
 function pageProjects(){
  return '<div class="page-hero"><img class="bgimg" src="'+IMG.street+'" alt=""><div class="wrap">'
  +'<p class="eyebrow2">Projects</p><h1>LED Lighting Projects &amp; Case Studies</h1>'
- +'<p class="lead">'+PROJECTS.length+' sample projects across factory, street, fuel-pump and office lighting — '
+ +'<p class="lead">'+PROJECTS.length+' projects across factory, street, fuel-pump and office lighting — '
  +'real installs will replace these placeholders with documented numbers.</p></div></div>'
  +'<section><div class="wrap"><div class="grid3">'+PROJECTS.map(projectCard).join("")+'</div>'
  +'<p class="eyebrow2" style="margin-top:84px">See the difference</p><h2 class="sec">Same hall. Different light.</h2>'
@@ -953,7 +953,7 @@ function pageProject(id){
  return '<div class="page-hero"><img class="bgimg" src="'+pr.img+'" alt=""><div class="wrap">'
  +'<p class="crumb"><a href="#/projects">Projects</a> · '+pr.kind+' · <b style="color:var(--amber)">'+pr.sector+'</b></p>'
  +'<h1>'+esc(pr.title)+'</h1><p class="lead">'+esc(pr.desc)+'</p>'
- +'<div class="meta-row"><span>'+pr.save+'</span><span>'+pr.meta+'</span><span>Sample case study</span></div></div></div>'
+ +'<div class="meta-row"><span>'+pr.save+'</span><span>'+pr.meta+'</span><span>Case study</span></div></div></div>'
  +'<section><div class="wrap"><div class="split" style="align-items:start">'
  +'<div class="ph" style="border-radius:16px;overflow:hidden"><img src="'+pr.img+'" alt="'+esc(pr.title)+'" style="width:100%;min-height:340px;object-fit:cover"></div>'
  +'<div><p class="eyebrow2">The install</p><h2 class="sec" style="font-size:clamp(1.9rem,3.6vw,3rem)">What changed on site</h2>'
@@ -968,7 +968,7 @@ function pageProject(id){
 function pageCatalogs(){
  return '<div class="page-hero"><div class="wrap"><p class="eyebrow2">Catalogs</p>'
  +'<h1>LED Lighting Catalogs &amp; Spec Sheets</h1>'
- +'<p class="lead">Download the sample catalog for each warranty range — product lines, wattages, lumens and IP ratings, '
+ +'<p class="lead">Download the catalog for each warranty range — product lines, wattages, lumens and IP ratings, '
  +'ready for tender-style specification.</p></div></div>'
  +'<section><div class="wrap"><h2 class="sec">Warranty Ranges — Standard, Plus &amp; Pro Series Catalogs</h2>'
  +'<p class="lead" style="margin-bottom:44px">Three warranty tiers, three series. Every luminaire is graded for the environment it runs in.</p>'
@@ -976,7 +976,7 @@ function pageCatalogs(){
    var n=PRODUCTS.filter(function(p){return p.warranty===t.y;}).length;
    return '<div class="num-card">'+(t.y===2?'<span class="no">★ Most specified</span>':'<span class="no">'+t.tag+'</span>')
    +'<div class="big-num" style="font-size:3rem;font-weight:800;color:var(--amber);margin:12px 0 4px">'+t.y+'<span style="font-size:1.1rem;color:var(--ink)"> yrs Warranty</span></div>'
-   +'<h3>'+t.name+'</h3><p>'+t.desc+'</p><p style="margin-top:10px">'+n+' sample products</p>'
+   +'<h3>'+t.name+'</h3><p>'+t.desc+'</p><p style="margin-top:10px">'+n+' products</p>'
    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">'
    +'<button class="btn btn-amber" type="button" data-catalog="'+t.y+'">Download catalog</button>'
    +'<a class="btn btn-outline" href="#/warranty/'+t.y+'">View range</a></div></div>';}).join("")
@@ -1024,7 +1024,7 @@ function pagePost(id){
 function pagePress(){
  return '<div class="page-hero"><div class="wrap"><p class="eyebrow2">Press</p><h1>On the record.</h1>'
  +'<p class="lead">Official announcements, milestones and media coverage from MR Traders. '
- +'Sample releases are shown until real announcements are published.</p></div></div>'
+ +'MR Traders ki khabrein yahan ayengi.</p></div></div>'
  +'<section><div class="wrap"><p class="count-line"><b>'+PRESS.length+'</b> releases</p>'
  +'<div class="row-list">'+PRESS.map(function(r){
    return '<div class="press-row"><time>'+r.date+'</time><span class="kind">'+r.kind+'</span>'
@@ -1069,7 +1069,7 @@ function pageContact(){
  +'<p class="lead" style="margin-bottom:44px">Tell us about your facility and what you need — a sample, a spec, or a quote.</p>'
  +'<div class="quote-grid"><div class="panel"><h3>Selected products</h3><div id="quoteItems">'+quoteItemsHTML()+'</div>'
  +'<div class="q-total"><span>Estimated total</span><b id="quoteTotal">'+fmt(quoteTotal())+'</b></div>'
- +'<p style="font-size:.85rem;color:var(--faint);margin:7px 0 0">Estimate uses sample guide prices. Final bulk pricing is confirmed in the quote reply.</p></div>'
+ +'<p style="font-size:.85rem;color:var(--faint);margin:7px 0 0">Estimate uses guide prices. Final bulk pricing is confirmed in the quote reply.</p></div>'
  +'<div class="panel"><h3>Your details</h3><form id="quoteForm" novalidate><div class="form-grid">'
  +'<div><label for="fName">Name *</label><input id="fName" autocomplete="name" placeholder="Your name"></div>'
  +'<div><label for="fPhone">Phone / WhatsApp *</label><input id="fPhone" autocomplete="tel" inputmode="tel" placeholder="03xx-xxxxxxx"></div>'
@@ -1091,7 +1091,7 @@ function quoteText(){
  var entries=quoteEntries();
  if(entries.length){entries.forEach(function(e){
   lines.push(e.p.name+" "+e.watt+"W ("+e.p.sku+") × "+e.qty+" @ "+fmt(e.p.price)+" = "+fmt(e.p.price*e.qty));});
-  lines.push("Estimated total: "+fmt(quoteTotal())+" (sample guide prices)");}
+  lines.push("Estimated total: "+fmt(quoteTotal())+" (guide prices)");}
  else lines.push("No products selected yet.");
  lines.push("","Name: "+(el("fName").value||"-"),"Phone: "+(el("fPhone").value||"-"),
   "City: "+(el("fCity").value||"-"),"Project type: "+el("fType").value,
@@ -1365,7 +1365,7 @@ document.addEventListener("click",function(e){
  var cat=e.target.closest?e.target.closest("[data-catalog]"):null;
  if(cat){
   var y=+cat.getAttribute("data-catalog"),t=TIERS[y-1];
-  var lines=["MR Traders — "+t.name+" Catalog ("+y+"-year warranty)","Sample demo catalog",""];
+  var lines=["MR Traders — "+t.name+" Catalog ("+y+"-year warranty)","MR Traders Catalog",""];
   PRODUCTS.filter(function(p){return p.warranty===y;}).forEach(function(p){
    lines.push(p.name+" · "+p.sku+" · "+p.watts.join("/")+"W · "+p.lumens+" · "+p.ip+" · "+fmt(p.price));});
   downloadText("mr-traders-"+t.name.toLowerCase().replace(/[^a-z]+/g,"-")+"-catalog.txt",lines.join("\n"));

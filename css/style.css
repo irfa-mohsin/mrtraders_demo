@@ -912,3 +912,17 @@ html[data-theme="light"] .clients-band .lead{color:#3d4a57!important}
 background:linear-gradient(180deg,transparent 55%,rgba(7,17,26,.55));pointer-events:none}
 .real-card:hover{transform:translateY(-6px);border-color:#35a3dd;box-shadow:0 24px 50px rgba(30,136,199,.35)}
 .real-card h3{font-size:1.15rem}
+
+/* ===== Responsive har screen ===== */
+img{max-width:100%}
+@media(max-width:1024px){.cat-tiles{grid-template-columns:repeat(2,1fr)!important}.grid4{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:768px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ .cat-tiles,.grid3,.grid4,.why-grid,.sector-grid{grid-template-columns:1fr!important}
+ .stats-strip{grid-template-columns:repeat(2,1fr)!important}
+ h1{font-size:2rem!important}.sec{font-size:1.7rem!important}
+ .split{grid-template-columns:1fr!important}
+ table{display:block;overflow-x:auto}
+ .real-card .ph{height:230px}
+}
+@media(max-width:420px){.stats-strip{grid-template-columns:1fr!important}.real-card .ph{height:200px}}
