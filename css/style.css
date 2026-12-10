@@ -894,3 +894,14 @@ border:3px solid rgba(37,211,102,.75);animation:waRing 1.6s ease-out infinite;po
 .sectors,.sectors h2,.sectors h3{color:#fff}
 .sectors p{color:#c7d3de}
 html[data-theme="light"] .sectors h2,html[data-theme="light"] .sectors h3{color:#fff!important}
+.clients-band h2,.clients-band h3{color:#fff!important}
+.clients-band .lead{color:#c7d3de!important}
+
+/* ===== Card height + sectors final fix ===== */
+.prod .ph{aspect-ratio:auto!important;height:150px}
+.prod .ph img{height:100%!important;width:100%;object-fit:contain}
+.real-card .ph{height:240px}
+.real-card .ph img{height:100%!important;object-fit:cover;padding:0}
+.clients-band .eyebrow2{color:#35a3dd!important}
+html[data-theme="light"] .clients-band h2,html[data-theme="light"] .clients-band h3{color:#141a21!important}
+html[data-theme="light"] .clients-band .lead{color:#3d4a57!important}
