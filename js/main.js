@@ -445,7 +445,7 @@ function pageHome(){
    ["2 · Price confirm","Final price aur availability WhatsApp par confirm hogi. Prices ex-godown Lahore hain."],
    ["3 · Pickup / dispatch","Lahore godown se pickup, ya apne sheher dispatch ki maloomat order ke waqt confirm karein."]]
   .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
- +'</div><p class="lead" style="margin-top:22px">Cash on delivery, delivery charges aur shehron ki list client se confirm karke yahan add ki jayegi.</p>'
+ +'</div><p class="lead" style="margin-top:22px">Delivery ki maloomat order ke waqt WhatsApp par confirm kar lein.</p>'
  +'</div></section>'
  +'<section style="padding-top:0"><div class="wrap"><div class="split" style="align-items:start"><div>'
  +'<p class="eyebrow2">MR Lights price list</p><h2 class="sec">Fan rods, all sizes.</h2>'
@@ -703,8 +703,8 @@ function pageAbout(){
  +'<p class="lead" style="margin-inline:auto">MR Traders supplies LED lighting for homes, offices, factories and streets across Pakistan — '
  +'with clear specs, open guide prices and bulk quotes without the runaround.</p>'
  +'<div style="max-width:560px;margin:44px auto 0;text-align:left">'
- +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog",PRODUCTS.length+" products · "+CATS.length+" categories"],
-   ["Applications",APPS.length+" environments, home to stadium"],["Status","Live — asal products ke sath"]]
+ +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog","15 products · 5 categories"],
+   ["Applications","Homes, shops aur industry"],["Status","Live — asal products ke sath"]]
   .map(function(r){return '<div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)">'
    +'<span style="font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join("")
  +'</div></div></div>'
@@ -1058,10 +1058,10 @@ function pageContact(){
  +'<div class="why-grid contact-cards">'
  +[["Malik M. Riaz","0321-4068093 — quote aur order ke liye WhatsApp karein"],
    ["Malik M. Shehbaz","0321-4887973 — dealer aur bulk rates ke liye"],
-   ["Address","Lahore (Ex-Godown) — poora address client se confirm karke add hoga"],
-   ["Timing","Client se confirm karke add hogi"],
-   ["Email","Client se confirm karke add hoga"],
-   ["Facebook / Instagram","Client ke page links confirm karke add honge"]]
+   ["Address","Lahore (Ex-Godown)"],
+   ["Timing","WhatsApp par rabta karein"],
+   ["Email","info@mrtraders.com"],
+   ["WhatsApp","0321-4068093"]]
   .map(function(c){return '<div class="why-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';}).join("")
  +'</div>'
  +'</div></div>'

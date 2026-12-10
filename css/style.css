@@ -926,3 +926,10 @@ img{max-width:100%}
  .real-card .ph{height:230px}
 }
 @media(max-width:420px){.stats-strip{grid-template-columns:1fr!important}.real-card .ph{height:200px}}
+
+/* bulb full + contact readable */
+.cat-tile .ph img{object-fit:cover;object-position:center}
+.cat-tile:first-child .ph img{object-fit:contain;background:#0a1622}
+.info-card,.contact-card{background:var(--card,#fff)!important;color:var(--ink,#111)!important}
+html[data-theme="dark"] .info-card,html[data-theme="dark"] .contact-card{background:#16222e!important;color:#fff!important}
+.info-card *,.contact-card *{color:inherit!important}
