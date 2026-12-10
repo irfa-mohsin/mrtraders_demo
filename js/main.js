@@ -776,7 +776,7 @@ function pageOEM(){
  +'<div class="meta-row"><span>Custom modules</span><span>Your branding &amp; packaging</span><span>Flexible quantities</span><span>Regional delivery</span></div>'
  +'</div></div>'
  +'<section><div class="wrap"><div class="stats-strip" style="padding-top:0">'
- +'<div class="stat"><b>'+5</b><span>Categories</span></div>'
+ +'<div class="stat"><b>5</b><span>Categories</span></div>'
  +'<div class="stat"><b>140<em>lm/W</em></b><span>Peak fixture efficacy</span></div>'
  +'<div class="stat"><b>3<em>yr</em></b><span>Warranty available</span></div>'
  +'<div class="stat"><b>IP66</b><span>Sealed outdoor lines</span></div></div>'
