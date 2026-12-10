@@ -405,27 +405,16 @@ function pageHome(){
    +'</div></article>';}).join("")
  +'</div></div></section>'
  +'<div class="wrap"><div class="stats-strip">'
- +'<div class="stat"><b>'+PRODUCTS.length+'<em>+</em></b><span>Products listed</span></div>'
- +'<div class="stat"><b>'+CATS.length+'</b><span>Product categories</span></div>'
- +'<div class="stat"><b>'+APPS.length+'</b><span>Application areas</span></div>'
- +'<div class="stat"><b>IP66</b><span>Rain-sealed outdoor options</span></div>'
+ +'<div class="stat"><b>'+15+'</b><span>Products listed</span></div>'
+ +'<div class="stat"><b>'+5+'</b><span>Product categories</span></div>'
+ +'<div class="stat"><b>'+25,000+<em></em></b><span>Hours lifespan</span></div>'
+ +'<div class="stat"><b>85~265V</b><span>Voltage range</span></div>'
  +'</div></div>'
- +'<section class="clients-band center"><div class="wrap"><p class="eyebrow2">Sectors we serve</p>'
- +'<h2 class="sec">Lighting for the places Pakistan works, shops and lives.</h2>'
- +'<p class="lead">From factories and warehouses to offices, retail, hospitality and public streets — one catalog, sized to the site. '
- +'Real client names and logos will appear here once MR Traders confirms them.</p>'
- +'<div class="sector-grid">'+["Manufacturing","Warehousing","Retail & Malls","Offices","Hospitality","Healthcare",
-   "Textiles","Food Processing","Fuel Stations","Streets & Roads","Sports & Courts","Homes"]
-   .map(function(s){return '<div class="sector">'+s+'</div>';}).join("")+'</div>'
- +'</div></section>'
  +'<section><div class="wrap center"><p class="eyebrow2">Our products catalog</p>'
  +'<h2 class="sec">Our Product Catalog.</h2>'
- +'<p class="lead">Browse the full MR Traders range three ways — by <a href="#/products">product category</a>, '
- +'by <a href="#/applications">application environment</a>, or by warranty length. Tap a tab to switch, or open any tile for its full page.</p>'
+ +'<p class="lead">MR Traders ki asal range — LED Bulbs, Ice Panels, SMD Lights, Flood Lights aur Fan Rods.</p>'
  +'<div class="tabs" role="group" aria-label="Browse catalog by">'
  +'<button class="tab" type="button" data-cattab="category" aria-pressed="true">Shop by Category</button>'
- +'<button class="tab" type="button" data-cattab="application" aria-pressed="false">Shop by Application</button>'
- +'<button class="tab" type="button" data-cattab="warranty" aria-pressed="false">Shop by Warranty</button></div>'
  +'<div class="cat-tiles" id="catTiles" style="text-align:left">'+catTilesHTML("category")+'</div>'
  +'<p style="margin:52px 0 0"><a class="btn btn-amber" href="#/products">Explore the full catalog →</a></p>'
  +'</div></section>'
@@ -438,45 +427,6 @@ function pageHome(){
  +'<p style="margin:32px 0 0"><a class="btn btn-amber" href="#/about">Get to know us →</a></p></div>'
  +'<div class="ph"><img src="'+IMG.hero+'" alt="Warehouse interior lit by rows of LED high-bay lights"></div>'
  +'</div></div></section>'
- +'<section class="results-band"><div class="wrap"><div class="split" style="align-items:start"><div>'
- +'<p class="eyebrow2">For us, results matter</p>'
- +'<h2 class="sec" style="font-size:clamp(1.9rem,3.4vw,2.9rem)">Are you looking for efficient fixtures that deliver real savings and safety?</h2>'
- +'<p class="lead">Our sample range is specified for uptime, sealed against dust and rain where it counts, and backed by warranty tiers '
- +'you can compare before you buy.</p></div>'
- +'<div class="big-stats">'
- +'<div class="big-stat"><p class="eyebrow2">Efficacy up to</p><div class="big-num">140 <em>lm/W</em></div>'
- +'<p>Maximum lumens per watt across the industrial high-bay range in this catalog.</p></div>'
- +'<div class="big-stat"><p class="eyebrow2">Warranty up to</p><div class="big-num">3 <em>years</em></div>'
- +'<p>Pro Series cover on industrial lines, confirmed in writing on your quote.</p></div>'
- +'</div></div></div></section>'
- +'<section><div class="wrap"><p class="eyebrow2">Field results</p>'
- +'<h2 class="sec">See the results of working with us.</h2>'
- +'<p class="lead" style="margin-bottom:44px">Sample project stories showing how installs are documented — real sites, '
- +'real before-and-after numbers will replace these placeholders.</p>'
- +'<div class="grid3">'+PROJECTS.slice(0,3).map(projectCard).join("")+'</div>'
- +'<p style="margin:40px 0 0"><a class="btn btn-outline" href="#/projects">View all projects →</a></p>'
- +'</div></section>'
- +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Featured products</p>'
- +'<h2 class="sec">MR Traders products for every site.</h2>'
- +'<p class="lead" style="margin-bottom:44px">Flagship categories from the indoor, industrial and outdoor ranges — '
- +'open a category to see the full lineup.</p>'
- +'<div class="grid4">'+featured.map(function(c){
-   return '<a class="fcard" href="#/products/'+c[0]+'"><div class="ph"><img src="'+c[3]+'" alt="'+c[1]+'" loading="lazy">'
-   +'<span class="pill">'+c[1]+'</span></div><div class="body"><h3>'+c[1]+'</h3><p>'+c[4]+'</p>'
-   +'<div class="foot"><span>MR Traders</span><b>View category →</b></div></div></a>';}).join("")+'</div>'
- +'</div></section>'
- +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Featured range</p>'
- +'<h2 class="sec">Lighting for every space.</h2>'
- +'<div class="showcase-grid">'
- +[["Panel & ceiling lights",IMG.panel,"#/products/panel-lights"],
-   ["Downlights",IMG.down,"#/products/down-lights"],
-   ["LED bulbs",IMG.bulb,"#/products/led-bulbs"],
-   ["Tube & batten lights",IMG.tube,"#/products/tube-lights"],
-   ["Flood lights",IMG.flood,"#/products/flood-lights"],
-   ["Street lights",IMG.street,"#/products/street-lights"]]
-  .map(function(s){return '<a class="showcase-card" href="'+s[2]+'"><img src="'+s[1]+'" loading="lazy" decoding="async" alt="'+s[0]+'">'
-   +'<span>'+s[0]+' →</span></a>';}).join("")
- +'</div></div></section>'
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Why choose MR Lights</p>'
  +'<h2 class="sec">Seedha rabta, saaf prices.</h2>'
  +'<div class="why-grid">'
@@ -487,16 +437,6 @@ function pageHome(){
    ["Dealer aur bulk rates","Dukaan aur project orders ke liye Malik M. Shehbaz se dealer rates confirm karein: 0321-4887973."],
    ["Specialized manufacturer","LED bulb production par mukammal focus — har bulb dispatch se pehle test hota hai, 25,000+ hours lifespan."]]
   .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
- +'</div></div></section>'
- +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Customer reviews</p>'
- +'<h2 class="sec">Customers kya kehte hain.</h2>'
- +'<p class="lead">Sample reviews hain — asal customer reviews client se confirm karke yahan lagaye jayenge.</p>'
- +'<div class="why-grid">'
- +[["★★★★★","Flood lights ki quality bohat achi hai, godown ke bahar 100W lagayi, roshni poori aur bill bhi kam.","Sample review · Lahore"],
-   ["★★★★★","Fan rod ke tamam sizes ek hi jagah mil gaye, price list pehle se saaf thi, koi behes nahi hui.","Sample review · Gujranwala"],
-   ["★★★★★","WhatsApp par quote bheja, usi din jawab mil gaya. Dealer rates bhi munasib hain.","Sample review · Faisalabad"]]
-  .map(function(r){return '<div class="why-card review-card"><div class="stars">'+r[0]+'</div><p>“'+r[1]+'”</p>'
-   +'<b>'+r[2]+'</b></div>';}).join("")
  +'</div></div></section>'
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Delivery & ordering</p>'
  +'<h2 class="sec">Order karna asaan hai.</h2>'
