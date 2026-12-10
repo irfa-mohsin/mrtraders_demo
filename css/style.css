@@ -885,3 +885,12 @@ border:3px solid rgba(37,211,102,.75);animation:waRing 1.6s ease-out infinite;po
 .prod:hover .ph img{transform:scale(1.05)}
 .real-card{border:1px solid rgba(53,163,221,.28);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .real-card .body{background:linear-gradient(180deg,rgba(53,163,221,.06),transparent)}
+
+/* ===== Compact cards final + sectors dark fix ===== */
+.prod .ph img{height:150px!important;padding:8px}
+.prod .body{padding:12px 16px 14px}
+.spec-pills{margin:6px 0 2px}
+.price-row{margin:6px 0 8px}
+.sectors,.sectors h2,.sectors h3{color:#fff}
+.sectors p{color:#c7d3de}
+html[data-theme="light"] .sectors h2,html[data-theme="light"] .sectors h3{color:#fff!important}
