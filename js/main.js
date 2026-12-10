@@ -718,7 +718,7 @@ function pageAbout(){
  +'<p class="lead" style="margin-top:18px">From a single shop to a full warehouse project, the same catalog serves homes, offices, '
  +'factories and streets — sized to the site, quoted in the open.</p></div></div>'
  +'<div class="grid4" style="margin-top:64px">'
- +[["Catalog",PRODUCTS.length+"+","Products with full specs"],["Categories",CATS.length,"Indoor to stadium lighting"],
+ +[["Catalog","15","Asal products, premium pictures ke sath"],["Categories","5","LED Bulbs se Fan Rods tak"],
    ["Warranty","3 yrs","Pro Series industrial cover"],["Pricing","Rs","Guide price on every product"]]
   .map(function(s){return '<div class="num-card"><p class="eyebrow2" style="margin-bottom:10px">'+s[0]+'</p>'
    +'<div class="big-num" style="font-size:2.6rem;font-weight:800;color:var(--amber)">'+s[1]+'</div><p style="margin-top:10px">'+s[2]+'</p></div>';}).join("")
@@ -776,7 +776,7 @@ function pageOEM(){
  +'<div class="meta-row"><span>Custom modules</span><span>Your branding &amp; packaging</span><span>Flexible quantities</span><span>Regional delivery</span></div>'
  +'</div></div>'
  +'<section><div class="wrap"><div class="stats-strip" style="padding-top:0">'
- +'<div class="stat"><b>'+CATS.length+'</b><span>Categories to private-label</span></div>'
+ +'<div class="stat"><b>'+5</b><span>Categories</span></div>'
  +'<div class="stat"><b>140<em>lm/W</em></b><span>Peak fixture efficacy</span></div>'
  +'<div class="stat"><b>3<em>yr</em></b><span>Warranty available</span></div>'
  +'<div class="stat"><b>IP66</b><span>Sealed outdoor lines</span></div></div>'
