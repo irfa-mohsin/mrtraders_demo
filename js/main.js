@@ -324,10 +324,9 @@ function catTilesHTML(mode){
   +'<h3>'+t.y+'-Year Warranty — '+t.name+'</h3><p>'+t.tag+' · '+t.desc+'</p></a>';}).join("")
   +'<a class="cat-tile" href="#/catalogs"><div class="ph"><img src="'+IMG.panel+'" alt="Catalogs" loading="lazy"></div>'
   +'<h3>Catalogs &amp; Spec Sheets</h3><p>Download the range brochures</p></a>';
- return GROUPS.map(function(g){
-  var n=PRODUCTS.filter(function(p){return catById(p.cat)[2]===g.id;}).length;
-  return '<a class="cat-tile" href="#/products"><div class="ph"><img src="'+g.img+'" alt="'+g.name+'" loading="lazy"><span class="n">'+n+'</span></div>'
-  +'<h3>'+g.name+'</h3><p>'+g.subs+'</p></a>';}).join("");
+ return [["LED Bulbs",5,"assets/client/bulb-50.jpg","13W – 50W"],["Ice Panels",3,"assets/client/ice-24.jpg","12W – 24W"],["SMD Lights",2,"assets/client/signature-7.jpg","Glow & Signature 7W"],["Flood Lights",4,"assets/client/flood-200.jpg","50W – 200W"],["Fan Rods",1,"assets/client/fan-rod.jpg","15 inch – 120 inch"]].map(function(g){
+  return '<a class="cat-tile" href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalamualaikum, mujhe MR Traders "+g[0]+" ki details chahiye")+'" target="_blank" rel="noopener"><div class="ph"><img src="'+g[2]+'" alt="'+g[0]+'" loading="lazy"><span class="n">'+g[1]+'</span></div>'
+  +'<h3>'+g[0]+'</h3><p>'+g[3]+'</p></a>';}).join("");
 }
 function sustainHTML(){
  return '<section class="sustain center"><div class="wrap"><span class="tagpill">● Sustainability</span>'
