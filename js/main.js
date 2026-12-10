@@ -405,9 +405,9 @@ function pageHome(){
    +'</div></article>';}).join("")
  +'</div></div></section>'
  +'<div class="wrap"><div class="stats-strip">'
- +'<div class="stat"><b>'+15+'</b><span>Products listed</span></div>'
- +'<div class="stat"><b>'+5+'</b><span>Product categories</span></div>'
- +'<div class="stat"><b>'+25,000+<em></em></b><span>Hours lifespan</span></div>'
+ +'<div class="stat"><b>15</b><span>Products listed</span></div>'
+ +'<div class="stat"><b>5</b><span>Product categories</span></div>'
+ +'<div class="stat"><b>25,000+</b><span>Hours lifespan</span></div>'
  +'<div class="stat"><b>85~265V</b><span>Voltage range</span></div>'
  +'</div></div>'
  +'<section><div class="wrap center"><p class="eyebrow2">Our products catalog</p>'
