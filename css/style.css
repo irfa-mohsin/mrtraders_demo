@@ -933,3 +933,20 @@ img{max-width:100%}
 .info-card,.contact-card{background:var(--card,#fff)!important;color:var(--ink,#111)!important}
 html[data-theme="dark"] .info-card,html[data-theme="dark"] .contact-card{background:#16222e!important;color:#fff!important}
 .info-card *,.contact-card *{color:inherit!important}
+
+/* ===== Premium look: buttons + floating icons ===== */
+.real-inquire,.btn-amber,.prod .actions .add{
+ background:linear-gradient(135deg,#0b1c2c,#123a56 55%,#1e88c7)!important;
+ color:#fff!important;border:1px solid rgba(192,214,232,.55)!important;
+ box-shadow:0 10px 24px rgba(10,40,70,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ letter-spacing:.02em;font-weight:700;border-radius:14px!important}
+.real-inquire:hover,.btn-amber:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.wa-float,.chat-float{width:58px!important;height:58px!important;padding:0!important;border-radius:50%!important;
+ display:grid!important;place-items:center;
+ background:linear-gradient(145deg,rgba(20,34,48,.92),rgba(8,18,28,.95))!important;
+ border:1px solid rgba(192,214,232,.65)!important;
+ box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ backdrop-filter:blur(8px)}
+.wa-float svg{fill:#25d366!important;width:30px;height:30px}
+.chat-float svg{fill:#e8f2fa!important;width:27px;height:27px}
+.wa-float:hover,.chat-float:hover{transform:translateY(-2px) scale(1.04)}
