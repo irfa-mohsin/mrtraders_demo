@@ -1043,3 +1043,8 @@ body{overflow-x:hidden}
 .wa-float,.chat-float{width:60px!important;height:60px!important;bottom:24px!important;display:grid!important;place-items:center!important}
 .wa-float{right:24px!important;left:auto!important}
 .chat-float{left:24px!important;right:auto!important}
+
+/* contact cards readable */
+.contact-cards .why-card{background:#fff!important}
+.contact-cards .why-card h3{color:#0b1c2c!important}
+.contact-cards .why-card p{color:#33475b!important;font-weight:600}
