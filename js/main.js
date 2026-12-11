@@ -4,7 +4,7 @@
    While it is empty, the WhatsApp button opens WhatsApp's share picker
    so the customer can still send the quote to any number. */
 var SITE={whatsapp:"923282100028",phone:"0328-2100028 / 0321-4887973",email:"info@mrtraders.com",
-address:"Lahore (Ex-Godown)",ga4:"",metaPixel:"",
+address:"Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore",ga4:"",metaPixel:"",
 contacts:[["Malik M. Riaz","0328-2100028"],["Malik M. Shehbaz","0321-4887973"]]};
 /* Analytics load only when real IDs are filled in above. */
 (function(){try{
@@ -239,16 +239,6 @@ function renderChrome(route){
   +'<div'+act("products")+'><a href="#/products">Products <span class="car">▾</span></a><div class="drop cols">'
     +dropCats(["indoor","industrial","smart","outdoor"])
     +'<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px"><a href="#/products" style="color:var(--amber)">View All Products →</a></div></div></div>'
-  +'<div'+act("applications")+'><a href="#/applications">Applications <span class="car">▾</span></a><div class="drop cols2">'
-    +APPS.map(function(a){return '<a href="#/applications/'+a[0]+'">'+a[1]+'<small>'+a[2]+'</small></a>';}).join("")
-    +'<a href="#/applications" style="color:var(--amber)">All Applications →</a></div></div>'
-  +'<div'+act("warranty")+'><a href="#/warranty/2">Warranty <span class="car">▾</span></a><div class="drop" style="min-width:340px">'
-    +TIERS.map(function(t){return '<a href="#/warranty/'+t.y+'">'+t.y+' yrs — '+t.tag+' · '+t.name+'<small>'+t.desc+'</small></a>';}).join("")+'</div></div>'
-  +'<div'+act("resources")+'><a href="#/projects">Resources <span class="car">▾</span></a><div class="drop" style="min-width:280px">'
-    +'<a href="#/projects">Projects</a><a href="#/catalogs">Catalogs</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a></div></div>'
-  +'<div'+act("company")+'><a href="#/about">Company <span class="car">▾</span></a><div class="drop" style="min-width:300px">'
-    +'<a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a>'
-    +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact</a></div></div>'
   +'</nav>'
    +'<div class="head-tools"><button class="theme-toggle" type="button" id="themeToggle" '
  +'aria-label="Toggle light and dark mode" title="Light / dark mode">'
@@ -259,12 +249,8 @@ function renderChrome(route){
  el("mobileMenu").innerHTML='<label class="mobile-search">⌕ <input id="mobileSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
   +'<h4>Products</h4><a href="#/products">All Products</a>'
   +CATS.map(function(c){return '<a href="#/products/'+c[0]+'">'+c[1]+'</a>';}).join("")
-  +'<h4>Applications</h4><a href="#/applications">All Applications</a>'
-  +APPS.map(function(a){return '<a href="#/applications/'+a[0]+'">'+a[1]+'</a>';}).join("")
-  +'<h4>Warranty</h4>'+TIERS.map(function(t){return '<a href="#/warranty/'+t.y+'">'+t.y+' Years — '+t.name+'</a>';}).join("")
-  +'<h4>Resources</h4><a href="#/projects">Projects</a><a href="#/catalogs">Catalogs</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a>'
-  +'<h4>Company</h4><a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a>'
-  +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact</a>';
+  +'<h4>Menu</h4><a href="#/about">About</a><a href="#/contact">Contact</a>'
+  +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/contact">Contact</a>';
  el("burger").addEventListener("click",function(){
   var m=el("mobileMenu"),open=m.classList.toggle("open");
   this.setAttribute("aria-expanded",open);this.textContent=open?"✕":"☰";});
@@ -279,9 +265,7 @@ function renderChrome(route){
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
   +'<div><h3>MR Traders</h3><p>LED lighting for homes, offices, factories and streets. Clear specs, open guide prices, and bulk quotes without the runaround.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
-  +'<nav class="foot-links" aria-label="Explore"><h4>Explore</h4><a href="#/products">Products</a><a href="#/applications">Applications</a><a href="#/warranty/2">Warranty</a><a href="#/catalogs">Catalogs</a></nav>'
-  +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a><a href="#/certifications">Certifications</a><a href="#/careers">Careers</a></nav>'
-  +'<nav class="foot-links" aria-label="Resources"><h4>Resources</h4><a href="#/projects">Projects</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact Us →</a></nav>'
+  +'<nav class="foot-links" aria-label="Quick Links"><h4>Quick Links</h4><a href="#/products">Products</a><a href="#/about">About</a><a href="#/contact">Contact Us</a></nav>'
   +'</div><div class="foot-base"><span>© MR Traders — LED Lighting</span><span>LED Bulbs · Ice Panels · SMD · Flood Lights · Fan Rods</span></div></div>';
 }
 
@@ -325,7 +309,7 @@ function catTilesHTML(mode){
   +'<a class="cat-tile" href="#/catalogs"><div class="ph"><img src="'+IMG.panel+'" alt="Catalogs" loading="lazy"></div>'
   +'<h3>Catalogs &amp; Spec Sheets</h3><p>Download the range brochures</p></a>';
  return [["LED Bulbs",5,"assets/client/bulb-50.jpg","13W – 50W"],["Ice Panels",3,"assets/client/ice-24.jpg","12W – 24W"],["SMD Lights",2,"assets/client/signature-7.jpg","Glow & Signature 7W"],["Flood Lights",4,"assets/client/flood-200.jpg","50W – 200W"],["Fan Rods",1,"assets/client/fan-rod.jpg","15 inch – 120 inch"]].map(function(g){
-  return '<a class="cat-tile" href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalamualaikum, mujhe MR Traders "+g[0]+" ki details chahiye")+'" target="_blank" rel="noopener"><div class="ph"><img src="'+g[2]+'" alt="'+g[0]+'" loading="lazy"><span class="n">'+g[1]+'</span></div>'
+  return '<a class="cat-tile" href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need details about MR Traders "+g[0]+"")+'" target="_blank" rel="noopener"><div class="ph"><img src="'+g[2]+'" alt="'+g[0]+'" loading="lazy"><span class="n">'+g[1]+'</span></div>'
   +'<h3>'+g[0]+'</h3><p>'+g[3]+'</p></a>';}).join("");
 }
 function sustainHTML(){
@@ -333,7 +317,7 @@ function sustainHTML(){
  +'<h2>Brighter sites,<br>lighter bills.</h2>'
  +'<p class="lead">Efficient LED fixtures with clear specs and honest guide prices — cut the energy, keep the light. '
  +'That is the MR Traders approach for homes, offices, factories and streets.</p>'
- +'<p style="margin:36px 0 0"><a class="btn btn-white" href="#/go-green">Explore Go Green, Go Smart →</a></p>'
+ +'<p style="margin:36px 0 0"><a class="btn btn-white" href="#/go-green">Contact Us</a></p>'
  +'<div class="sus-cards">'
  +'<div class="sus-card"><div class="ic">↯</div><h3>Lower energy, same light</h3><p>LED replacements typically halve lighting load versus the legacy fittings they replace.</p></div>'
  +'<div class="sus-card"><div class="ic">◎</div><h3>Built to be serviced</h3><p>Replaceable drivers and modular housings — repair, don\'t replace.</p></div>'
@@ -369,39 +353,31 @@ function pageHome(){
  +[["flood-100","MR Flood Light"],["bulb-18","MR LED Bulb"],["panel-36","Signature SMD"]].map(function(m){
    return '<button class="stage-tab" type="button" data-model="'+m[0]+'" aria-pressed="'+(m[0]==="flood-100")+'">'+m[1]+'</button>';}).join("")
  +'</div></div></div></div>'
- +'<div class="trust-strip"><div class="wrap trust-row">'
- +[["Lahore based","Ex-godown Lahore se supply"],
-   ["WhatsApp par quote","Malik M. Riaz · 0328-2100028"],
-   ["Fan rod tamam sizes","15 inch se 120 inch, price list site par"],
-   ["Warranty tiers","Standard 1 saal · Plus 2 · Pro 3 saal"],
-   ["Bulk / dealer orders","Dealer rates ke liye rabta karein"]]
-  .map(function(t){return '<div class="trust-item"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join("")
- +'</div></div>'
  +'<section><div class="wrap"><p class="eyebrow2">Our products</p>'
- +'<h2 class="sec">MR Traders asal products.</h2>'
+ +'<h2 class="sec">MR Traders real products.</h2>'
  +'<p class="lead" style="margin-bottom:40px">Client ki asal range, asal tasveeron ke sath. '
- +'Price ke liye WhatsApp par inquire karein.</p>'
+ +'Inquire on WhatsApp for price.</p>'
  +'<div class="grid4 real-grid">'
  +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — 3000K aur 6500K dono mein available."],
-   ["LED Bulb","40W","In Stock","assets/client/bulb-40.jpg","40W LED bulb — bade rooms aur shops ke liye."],
+   ["LED Bulb","40W","In Stock","assets/client/bulb-40.jpg","40W LED bulb — for large rooms and shops."],
    ["LED Bulb","30W","In Stock","assets/client/bulb-30.jpg","30W LED bulb — tez roshni, kam bill."],
-   ["LED Bulb","20W","In Stock","assets/client/bulb-20.jpg","20W LED bulb — ghar aur office ke liye."],
-   ["LED Bulb","13W","In Stock","assets/client/bulb-13.jpg","13W LED bulb — rozana istemal ke liye."],
-   ["Ice Panel","24W","In Stock","assets/client/ice-24.jpg","24W Ice Panel — ceiling ke liye saaf, barabar roshni."],
+   ["LED Bulb","20W","In Stock","assets/client/bulb-20.jpg","20W LED bulb — for home and office."],
+   ["LED Bulb","13W","In Stock","assets/client/bulb-13.jpg","13W LED bulb — for everyday use."],
+   ["Ice Panel","24W","In Stock","assets/client/ice-24.jpg","24W Ice Panel — clean, even light for ceilings."],
    ["Ice Panel","18W","In Stock","assets/client/ice-18.jpg","18W Ice Panel — slim aur energy saving."],
-   ["Ice Panel","12W","In Stock","assets/client/ice-12.jpg","12W Ice Panel — chhote rooms ke liye."],
+   ["Ice Panel","12W","In Stock","assets/client/ice-12.jpg","12W Ice Panel — for small rooms."],
    ["Glow SMD","7W","In Stock","assets/client/glow-7.jpg","Glow 7W SMD — ultra-slim ceiling light."],
    ["Signature SMD","7W","In Stock","assets/client/signature-7.jpg","Signature 7W SMD — premium ceiling light."],
-   ["Flood Light","200W","In Stock","assets/client/flood-200.jpg","200W flood light — factory, parking aur security ke liye."],
+   ["Flood Light","200W","In Stock","assets/client/flood-200.jpg","200W flood light — for factories, parking and security."],
    ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — outdoor aur commercial use."],
-   ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — gate aur courtyard ke liye."],
-   ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — ghar aur dukaan ke bahar ke liye."],
+   ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — for gates and courtyards."],
+   ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — for homes and shop fronts."],
    ["Fan Rod","15\"–120\"","Price list","assets/client/fan-rod.jpg","Fan rod tamam sizes — price list neeche di gayi hai."]]
   .map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
    +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
    +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
    +'<div class="actions"><a class="add real-inquire" target="_blank" rel="noopener" '
-   +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalam o Alaikum, mujhe "+p[0]+" "+p[1]+" ki price chahiye.")+'">Inquire on WhatsApp</a></div>'
+   +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need the price of "+p[0]+" "+p[1]+".")+'">Inquire on WhatsApp</a></div>'
    +'</div></article>';}).join("")
  +'</div></div></section>'
  +'<div class="wrap"><div class="stats-strip">'
@@ -412,7 +388,7 @@ function pageHome(){
  +'</div></div>'
  +'<section><div class="wrap center"><p class="eyebrow2">Our products catalog</p>'
  +'<h2 class="sec">Our Product Catalog.</h2>'
- +'<p class="lead">MR Traders ki asal range — LED Bulbs, Ice Panels, SMD Lights, Flood Lights aur Fan Rods.</p>'
+ +'<p class="lead">The real MR Traders range — LED Bulbs, Ice Panels, SMD Lights, Flood Lights and Fan Rods.</p>'
  +'<div class="tabs" role="group" aria-label="Browse catalog by">'
  +'<button class="tab" type="button" data-cattab="category" aria-pressed="true">Shop by Category</button>'
  +'<div class="cat-tiles" id="catTiles" style="text-align:left">'+catTilesHTML("category")+'</div>'
@@ -428,31 +404,31 @@ function pageHome(){
  +'<div class="ph"><img src="'+IMG.hero+'" alt="Warehouse interior lit by rows of LED high-bay lights"></div>'
  +'</div></div></section>'
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Why choose MR Lights</p>'
- +'<h2 class="sec">Seedha rabta, saaf prices.</h2>'
+ +'<h2 class="sec">Direct contact, clear prices.</h2>'
  +'<div class="why-grid">'
- +[["Asal price list, chhupa kuch nahi","Fan rod ki poori price list site par lagi hai — size, carton quantity aur per-piece price ke saath."],
-   ["Quote seedha WhatsApp par","Products chunein, quantity set karein, quote ek click mein Malik M. Riaz ke WhatsApp par bhejein."],
-   ["Lahore godown se supply","Prices ex-godown Lahore hain, tamam fan rod sizes demand par bhi available hain."],
-   ["Warranty claim bhi WhatsApp par","Har product par warranty likhi hai, claim form bhi WhatsApp se hi jata hai — daftar ke chakkar nahi."],
-   ["Dealer aur bulk rates","Dukaan aur project orders ke liye Malik M. Shehbaz se dealer rates confirm karein: 0321-4887973."],
-   ["Specialized manufacturer","LED bulb production par mukammal focus — har bulb dispatch se pehle test hota hai, 25,000+ hours lifespan."]]
+ +[["Real price list, nothing hidden","The full fan rod price list is on the site with sizes, carton quantities and per-piece prices."],
+   ["Quote straight on WhatsApp","Choose products, set quantities and send your quote to Malik M. Riaz on WhatsApp in one click."],
+   ["Supply from Lahore","Prices are ex-godown Lahore. All fan rod sizes are also available on demand."],
+   ["Warranty claims on WhatsApp","Warranty is written on every product and claims are sent on WhatsApp, no office visits needed."],
+   ["Dealer and bulk rates","For shop and project orders, confirm dealer rates with Malik M. Shehbaz: 0321-4887973."],
+   ["Specialized manufacturer","Full focus on LED bulb production. Every bulb is tested before dispatch, with a 25,000+ hour lifespan."]]
   .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
  +'</div></div></section>'
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Delivery & ordering</p>'
- +'<h2 class="sec">Order karna asaan hai.</h2>'
+ +'<h2 class="sec">Ordering is easy.</h2>'
  +'<div class="why-grid">'
- +[["1 · Quote bhejein","Products chunein ya fan rod size batayein, quote WhatsApp par Malik M. Riaz ko bhejein: 0328-2100028."],
-   ["2 · Price confirm","Final price aur availability WhatsApp par confirm hogi. Prices ex-godown Lahore hain."],
-   ["3 · Pickup / dispatch","Lahore godown se pickup, ya apne sheher dispatch ki maloomat order ke waqt confirm karein."]]
+ +[["1. Send your quote","Choose products or tell us the fan rod size and send your quote to Malik M. Riaz on WhatsApp: 0328-2100028."],
+   ["2. Price confirmation","Final price and availability will be confirmed on WhatsApp. Prices are ex-godown Lahore."],
+   ["3. Pickup / dispatch","Pick up from Lahore or confirm dispatch details for your city at the time of order."]]
   .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
- +'</div><p class="lead" style="margin-top:22px">Delivery ki maloomat order ke waqt WhatsApp par confirm kar lein.</p>'
+ +'</div><p class="lead" style="margin-top:22px">Please confirm delivery details on WhatsApp at the time of order.</p>'
  +'</div></section>'
  +'<section style="padding-top:0"><div class="wrap"><div class="split" style="align-items:start"><div>'
  +'<p class="eyebrow2">MR Lights price list</p><h2 class="sec">Fan rods, all sizes.</h2>'
  +'<p class="lead">Fan rods from 15 inch to 120 inch, plus fan hooks — prices ex-godown Lahore. '
  +'All sizes available on demand. Prices are subject to change without notice.</p>'
  +'<p style="margin:28px 0 0"><a class="btn btn-wa" target="_blank" rel="noopener" '
- +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalam o Alaikum, mujhe fan rod ki price / order ki maloomat chahiyein.")+'">Order on WhatsApp</a></p>'
+ +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need the price of fan rod ki price / order ki maloomat chahiyein.")+'">Order on WhatsApp</a></p>'
  +'<p class="lead" style="margin-top:22px;font-size:.98rem">Malik M. Riaz · 0328-2100028<br>Malik M. Shehbaz · 0321-4887973</p></div>'
  +'<div class="compare-wrap"><table class="compare-table price-table"><tr><td>Size</td><td>Qty / Ctn</td><td>Price / Piece</td></tr>'
  +[["Fan Rod 15 Inch","50 Pcs",200],["Fan Rod 18 Inch","50 Pcs",230],["Fan Rod 24 Inch","50 Pcs",300],
@@ -584,7 +560,7 @@ function pageProducts(){
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Categories</p><h2 class="sec">All categories</h2>'
  +'<div class="cat-tiles">'+catTilesHTML("category")+'</div>'
  +'<div class="chips" style="margin-top:36px">'+[["LED Bulbs",5],["Ice Panels",3],["SMD Lights",2],["Flood Lights",4],["Fan Rods",1]].map(function(c){
-   return '<a href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalamualaikum, mujhe MR Traders "+c[0]+" ki details chahiye")+'" target="_blank" rel="noopener" style="text-decoration:none"><span>'+c[0]+' ('+c[1]+')</span></a>';}).join("")+'</div>'
+   return '<a href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need details about MR Traders "+c[0]+"")+'" target="_blank" rel="noopener" style="text-decoration:none"><span>'+c[0]+' ('+c[1]+')</span></a>';}).join("")+'</div>'
  +'</div></section>';
 }
 function pageCategory(id){
@@ -1056,17 +1032,17 @@ function pageContact(){
  +'Build your quote list below, then copy or download the request to send to MR Traders.</p>'
  +'<div class="meta-row"><span>Call us: '+(SITE.phone||"to be added")+'</span><span>Visit us: '+(SITE.address||"address to be added")+'</span><span>Email us: '+(SITE.email||"to be added")+'</span></div>'
  +'<div class="why-grid contact-cards">'
- +[["Malik M. Riaz","0328-2100028 — quote aur order ke liye WhatsApp karein"],
-   ["Malik M. Shehbaz","0321-4887973 — dealer aur bulk rates ke liye"],
-   ["Address","Lahore (Ex-Godown)"],
-   ["Timing","WhatsApp par rabta karein"],
+ +[["Malik M. Riaz","0328-2100028 — WhatsApp for quotes and orders"],
+   ["Malik M. Shehbaz","0321-4887973 — for dealer and bulk rates"],
+   ["Address","Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore"],
+   ["Opening Hours","9:00 AM to 5:00 PM"],
    ["Email","info@mrtraders.com"],
    ["WhatsApp","0328-2100028"]]
   .map(function(c){return '<div class="why-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';}).join("")
  +'</div>'
  +'</div></div>'
- +'<section><div class="wrap"><p class="eyebrow2">Talk to us</p><h2 class="sec">Send us an enquiry.</h2>'
- +'<p class="lead" style="margin-bottom:44px">Tell us about your facility and what you need — a sample, a spec, or a quote.</p>'
+ +'<section><div class="wrap"><p class="eyebrow2">Talk to us</p><h2 class="sec">Contact Us Form</h2>'
+ +'<p class="lead" style="margin-bottom:44px">Fill this form and send it on WhatsApp. We reply during opening hours, 9:00 AM to 5:00 PM.</p>'
  +'<div class="quote-grid"><div class="panel"><h3>Selected products</h3><div id="quoteItems">'+quoteItemsHTML()+'</div>'
  +'<div class="q-total"><span>Estimated total</span><b id="quoteTotal">'+fmt(quoteTotal())+'</b></div>'
  +'<p style="font-size:.85rem;color:var(--faint);margin:7px 0 0">Estimate uses guide prices. Final bulk pricing is confirmed in the quote reply.</p></div>'
@@ -1399,7 +1375,7 @@ document.addEventListener("click",function(e){
 /* ---------- chat assistant ---------- */
 (function(){
  var ANSWERS=[
-  ["Prices","Guide prices har product par likhi hain. Fan rod Rs 200 (15 inch) se Rs 1,530 (120 inch) tak hai, fan hook Rs 150. Bulk order par final price quote mein confirm hoti hai."],
+  ["Prices","Guide prices are written on every product. Fan rods range from Rs 200 (15 inch) to Rs 1,530 (120 inch), fan hook Rs 150. Final bulk prices are confirmed in the quote."],
   ["Delivery","Prices ex-godown Lahore hain. Delivery ki maloomat ke liye WhatsApp par order confirm karein: Malik M. Riaz 0328-2100028."],
   ["Warranty","Teen warranty tiers hain: Standard 1 saal, Plus 2 saal, Pro 3 saal. Har product par uski warranty likhi hoti hai."],
   ["Bulk / dealer order","Products ko quote list mein add karein, quantity set karein, phir Contact page se quote WhatsApp par bhej dein. Dealer rates ke liye Malik M. Shehbaz: 0321-4887973."],
