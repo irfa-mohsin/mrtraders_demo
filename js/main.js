@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><h3>MR Traders</h3><p>LED lighting for homes, offices, factories and streets. Clear specs, open guide prices, and bulk quotes without the runaround.</p>'
+  +'<div><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About Us</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -338,7 +338,7 @@ function pageHome(){
  var featured=CATS.slice(0,12);
  return '<div class="hero"><img class="hero-bg" src="'+IMG.hero+'" alt="" aria-hidden="true"><div class="wrap hero-grid">'
  +'<div class="hero-copy"><p class="kicker">LED lights in Pakistan for homes and industry</p>'
- +'<h1>Every Site.<br><span class="hero-accent">Lit Right.</span></h1>'
+ +'<h1>Bright light,<br><span class="hero-accent">built to last.</span></h1>'
  +'<p class="sub">MR Traders is a specialized LED bulb manufacturer — durable, energy-efficient bulbs and flood lights in multiple voltage ranges for homes, shops and industry across Pakistan.</p>'
  +'<div class="hero-ctas"><a class="btn btn-amber" href="#/products">Explore products →</a><a class="btn btn-ghost" href="#/contact">Get a quote →</a></div>'
  +'<div class="hero-points"><span><b>140</b> lm/W efficacy</span><span><b>IP66</b> sealed outdoor</span><span><b>3-yr</b> Pro warranty</span></div></div>'
