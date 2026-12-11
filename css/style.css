@@ -998,3 +998,9 @@ p,.lead,.sub{text-wrap:pretty}
 .wa-float svg{fill:#fff!important}
 .chat-float{background:linear-gradient(145deg,#1e88c7,#0d4d73)!important;border:3px solid #fff!important}
 .chat-float svg{fill:#fff!important}
+
+/* nav spacing, white text on dark */
+.nav-links{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.nav-links a{text-decoration:none!important;white-space:nowrap;padding:10px 12px!important}
+.hero,.hero h1,.hero p,.hero .sub,.page-hero,.page-hero h1,.page-hero p{color:#fff!important}
+.hero .kicker{color:#9fd3f2!important}
