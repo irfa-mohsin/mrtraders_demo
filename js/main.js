@@ -236,19 +236,10 @@ function renderChrome(route){
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
-  +'<div'+act("products")+'><a href="#/products">Products <span class="car">▾</span></a><div class="drop cols">'
+  +'<div><a href="#/contact">Contact</a></div>'
+  +'<div'+act("products")+'><a href="#/products">Products</a><div class="drop cols">'
     +dropCats(["indoor","industrial","smart","outdoor"])
     +'<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px"><a href="#/products" style="color:var(--amber)">View All Products →</a></div></div></div>'
-  +'<div'+act("applications")+'><a href="#/applications">Applications <span class="car">▾</span></a><div class="drop cols2">'
-    +APPS.map(function(a){return '<a href="#/applications/'+a[0]+'">'+a[1]+'<small>'+a[2]+'</small></a>';}).join("")
-    +'<a href="#/applications" style="color:var(--amber)">All Applications →</a></div></div>'
-  +'<div'+act("warranty")+'><a href="#/warranty/2">Warranty <span class="car">▾</span></a><div class="drop" style="min-width:340px">'
-    +TIERS.map(function(t){return '<a href="#/warranty/'+t.y+'">'+t.y+' yrs — '+t.tag+' · '+t.name+'<small>'+t.desc+'</small></a>';}).join("")+'</div></div>'
-  +'<div'+act("resources")+'><a href="#/projects">Resources <span class="car">▾</span></a><div class="drop" style="min-width:280px">'
-    +'<a href="#/projects">Projects</a><a href="#/catalogs">Catalogs</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a></div></div>'
-  +'<div'+act("company")+'><a href="#/about">Company <span class="car">▾</span></a><div class="drop" style="min-width:300px">'
-    +'<a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a>'
-    +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact</a></div></div>'
   +'</nav>'
    +'<div class="head-tools"><button class="theme-toggle" type="button" id="themeToggle" '
  +'aria-label="Toggle light and dark mode" title="Light / dark mode">'
@@ -343,7 +334,7 @@ function sustainHTML(){
 function ctaHTML(title,sub){
  return '<section style="padding:84px 0"><div class="wrap center"><p class="eyebrow2">Start a conversation</p>'
  +'<h2 class="sec" style="margin-inline:auto">'+title+'</h2><p class="lead" style="margin-inline:auto">'+sub+'</p>'
- +'<p style="margin:34px 0 0"><a class="btn btn-amber" href="#/contact">Get a quote →</a></p></div></section>';
+ +'<p style="margin:34px 0 0"><a class="btn btn-amber" href="#/contact">WhatsApp par price poochein</a></p></div></section>';
 }
 function faqHTML(items){
  return '<div class="faq">'+items.map(function(f){
@@ -354,11 +345,11 @@ function faqHTML(items){
 function pageHome(){
  var featured=CATS.slice(0,12);
  return '<div class="hero"><img class="hero-bg" src="'+IMG.hero+'" alt="" aria-hidden="true"><div class="wrap hero-grid">'
- +'<div class="hero-copy"><p class="kicker">LED lights in Pakistan for homes and industry</p>'
- +'<h1>Every Site.<br><span class="hero-accent">Lit Right.</span></h1>'
- +'<p class="sub">MR Traders is a specialized LED bulb manufacturer — durable, energy-efficient bulbs and flood lights in multiple voltage ranges for homes, shops and industry across Pakistan.</p>'
- +'<div class="hero-ctas"><a class="btn btn-amber" href="#/products">Explore products →</a><a class="btn btn-ghost" href="#/contact">Get a quote →</a></div>'
- +'<div class="hero-points"><span><b>140</b> lm/W efficacy</span><span><b>IP66</b> sealed outdoor</span><span><b>3-yr</b> Pro warranty</span></div></div>'
+ +'<div class="hero-copy"><p class="kicker">MR Traders — LED Bulb Manufacturer, Lahore</p>'
+ +'<h1>Roshni jo<br><span class="hero-accent">saalon chale.</span></h1>'
+ +'<p class="sub">Hum LED bulbs, ice panels, SMD aur flood lights banate hain. Har bulb dispatch se pehle test hota hai, 25,000+ hours chalta hai. Price ke liye WhatsApp par message karein, jawab foran milega.</p>'
+ +'<div class="hero-ctas"><a class="btn btn-amber" href="#/products">Products dekhein</a><a class="btn btn-ghost" href="#/contact">WhatsApp par price poochein</a></div>'
+ +'<div class="hero-points"><span><b>25,000+</b> hours lifespan</span><span><b>85~265V</b> voltage range</span><span><b>Tested</b> har bulb dispatch se pehle</span></div></div>'
  +'<div class="stage hero-stage"><div class="stage-top"><span class="live-dot">View in 3D</span><span>Drag to rotate · scroll to explore</span></div>'
  +'<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="'+IMG.hero+'" alt="Warehouse lit by LED high-bay lights"></div>'
  +'<div class="hero-spec"><div class="hero-spec-main"><b id="heroModelName">MR Flood Light</b>'
@@ -681,7 +672,7 @@ function pageProduct(id){
  +'<p class="watt-label">Choose wattage</p>'+wattPills(p,"watt-pills-lg")
  +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">'
  +'<button class="btn btn-amber" type="button" data-add="'+p.id+'" data-watt="'+p.watt+'">Add to quote</button>'
- +'<a class="btn btn-outline" href="#/contact">Get a quote →</a>'
+ +'<a class="btn btn-outline" href="#/contact">WhatsApp par price poochein</a>'
  +'<button class="btn btn-outline" type="button" data-compare="'+p.id+'" aria-pressed="'
  +(state.compare.indexOf(p.id)>-1)+'">'+(state.compare.indexOf(p.id)>-1?"✓ Comparing":"Compare")+'</button>'
  +'<a class="btn btn-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='

@@ -972,3 +972,12 @@ html[data-theme="light"] .btn-outline{border:1.5px solid #1e88c7!important;color
 html[data-theme="dark"] .btn-outline{border:1.5px solid rgba(147,197,231,.6)!important;color:#e8f2fa!important;background:rgba(16,34,52,.6)!important}
 .btn:hover,.btn-outline:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .best-badge{box-shadow:0 6px 16px rgba(30,136,199,.4)}
+
+/* ===== Non-technical client: simple, big, clear ===== */
+body{font-size:17px;line-height:1.65}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)!important;line-height:1.08}
+.sec{font-size:clamp(1.9rem,4vw,2.8rem)!important}
+.nav-links a{font-size:1.05rem;font-weight:600;padding:10px 14px}
+.btn,.real-inquire{font-size:1.02rem;padding:15px 26px!important}
+.real-card h3{font-size:1.25rem}
+.lead,.sub{font-size:1.12rem}
