@@ -239,7 +239,7 @@ function renderChrome(route){
   +'<div'+act("products")+'><a href="#/products">Products <span class="car">▾</span></a><div class="drop cols">'
     +dropCats(["indoor","industrial","smart","outdoor"])
     +'<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px"><a href="#/products" style="color:var(--amber)">View All Products →</a></div></div></div>'
-  +'</nav>'
+  +'<div><a href="#/about">About Us</a></div><div><a href="#/specifications">Specifications</a></div><div><a href="#/why-us">Why Us</a></div><div><a href="#/contact">Contact</a></div></nav>'
    +'<div class="head-tools"><button class="theme-toggle" type="button" id="themeToggle" '
  +'aria-label="Toggle light and dark mode" title="Light / dark mode">'
  +((document.documentElement&&document.documentElement.getAttribute("data-theme"))==="light"?"☾":"☀")+'</button>'
@@ -1024,6 +1024,23 @@ function quoteItemsHTML(){
   +'<div class="qty"><button type="button" data-dec="'+e.key+'" aria-label="Decrease quantity">−</button>'
   +'<input type="number" min="1" value="'+e.qty+'" data-qty="'+e.key+'" aria-label="Quantity">'
   +'<button type="button" data-inc="'+e.key+'" aria-label="Increase quantity">+</button></div></div>';}).join("");
+}
+
+function pageSpecifications(){
+ return '<div class="page-hero"><div class="wrap"><p class="eyebrow2">Specifications</p><h1>Product Features</h1>'
+ +'<p class="lead">Energy efficient, long lifespan 25,000+ hours, voltage stable 85~265V, high brightness and durable industrial-grade build. Every bulb is tested before dispatch.</p></div></div>'
+ +'<section><div class="wrap"><div class="why-grid">'
+ +[["Energy Efficient","Lower power consumption with maximum light output."],["Long Lifespan","Built to last 25,000+ hours of operation."],["Voltage Stable","Consistent performance across voltage fluctuations, 85~265V."],["High Brightness","Superior lumen output for clear illumination."],["Durable Build","Industrial-grade materials for lasting quality."],["Quality Control","Every bulb tested before dispatch."]]
+ .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
+ +'</div></div></section>';
+}
+function pageWhyUs(){
+ return '<div class="page-hero"><div class="wrap"><p class="eyebrow2">Why Us</p><h1>Why Choose MR Traders</h1>'
+ +'<p class="lead">Specialized LED bulb manufacturer with factory-direct pricing and reliable partnerships with distributors nationwide.</p></div></div>'
+ +'<section><div class="wrap"><div class="why-grid">'
+ +[["Specialized Manufacturer","Focused exclusively on LED bulb production."],["Multiple Voltage Options","Products for low, standard and high voltage needs."],["Quality Control","Every bulb tested before dispatch."],["Competitive Pricing","Factory-direct pricing without middlemen."],["Trusted Supplier","Reliable partnerships with distributors nationwide."],["Opening Hours","9:00 AM to 5:00 PM, Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore."]]
+ .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
+ +'</div></div></section>';
 }
 function pageContact(){
  return '<div class="page-hero"><div class="wrap"><p class="eyebrow2">Contact</p>'
