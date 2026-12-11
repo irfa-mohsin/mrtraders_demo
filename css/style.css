@@ -1038,3 +1038,8 @@ footer .foot{display:grid;grid-template-columns:2fr 1fr;gap:28px}
 @media(max-width:520px){.cat-grid{grid-template-columns:1fr!important}}
 img{max-width:100%}
 body{overflow-x:hidden}
+
+/* align floating icons same size/line */
+.wa-float,.chat-float{width:60px!important;height:60px!important;bottom:24px!important;display:grid!important;place-items:center!important}
+.wa-float{right:24px!important;left:auto!important}
+.chat-float{left:24px!important;right:auto!important}
