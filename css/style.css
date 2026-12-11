@@ -1091,3 +1091,11 @@ h2.sec{font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.15}
 .lead{font-size:1.08rem;line-height:1.7}
 section{padding-block:clamp(56px,7vw,96px)}
 .wrap{max-width:1240px;margin-inline:auto}
+
+/* stylish dark default polish */
+html[data-theme="dark"] body{background:#071522}
+.btn{border-radius:999px;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(30,136,199,.35)}
+.real-card,.why-card,.cat-tile{border-radius:20px;transition:.3s}
+.real-card:hover,.why-card:hover{transform:translateY(-6px)}
+.eyebrow2{color:#35a3dd!important}
