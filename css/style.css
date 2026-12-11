@@ -1067,3 +1067,9 @@ footer h3,footer h4{color:#fff!important}
 footer a{color:#bcd7ea!important;text-decoration:none}
 footer a:hover{color:#fff!important}
 .foot-base{border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+
+/* Crest header footer layout */
+footer .foot{display:grid!important;grid-template-columns:2fr 1fr 1fr 1fr!important;gap:36px}
+.foot-links a{display:block;padding:6px 0}
+@media(max-width:900px){footer .foot{grid-template-columns:1fr 1fr!important}}
+@media(max-width:560px){footer .foot{grid-template-columns:1fr!important}}

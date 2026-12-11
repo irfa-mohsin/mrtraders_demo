@@ -263,7 +263,9 @@ function renderChrome(route){
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
   +'<div><h3>MR Traders</h3><p>LED lighting for homes, offices, factories and streets. Clear specs, open guide prices, and bulk quotes without the runaround.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
-  +'<nav class="foot-links" aria-label="Quick Links"><h4>Quick Links</h4><a href="#/products">Products</a><a href="#/about">About</a><a href="#/contact">Contact Us</a></nav>'
+  +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About Us</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
+  +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
+  +'<nav class="foot-links" aria-label="Support"><h4>Support</h4><a href="#/specifications">Specifications</a><a href="#/contact">Get a Quote</a><a href="https://wa.me/923282100028" target="_blank" rel="noopener">WhatsApp Us</a></nav>'
   +'</div><div class="foot-base"><span>© MR Traders — LED Lighting</span><span>LED Bulbs · Ice Panels · SMD · Flood Lights · Fan Rods</span></div></div>';
 }
 
