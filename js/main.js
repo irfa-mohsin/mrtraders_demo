@@ -248,10 +248,7 @@ function renderChrome(route){
   +'<a class="quote-btn" href="#/contact">Get a quote <span aria-hidden="true">→</span><span class="count" id="navCount">'+quoteCount()+'</span></a>'
   +'<button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div>';
  el("mobileMenu").innerHTML='<label class="mobile-search">⌕ <input id="mobileSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
-  +'<h4>Products</h4><a href="#/products">All Products</a>'
-  +CATS.map(function(c){return '<a href="#/products/'+c[0]+'">'+c[1]+'</a>';}).join("")
-  +'<h4>Menu</h4><a href="#/">Home</a><a href="#/about">About Us</a><a href="#/products">Our Products</a><a href="#/specifications">Specifications</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a>'
-  +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/contact">Contact</a>';
+  +'<a href="#/">Home</a><a href="#/about">About Us</a><a href="#/products">Our Products</a><a href="#/specifications">Specifications</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a>';
  el("burger").addEventListener("click",function(){
   var m=el("mobileMenu"),open=m.classList.toggle("open");
   this.setAttribute("aria-expanded",open);this.textContent=open?"✕":"☰";});
