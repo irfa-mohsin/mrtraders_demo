@@ -253,7 +253,7 @@ function renderChrome(route){
   this.setAttribute("aria-expanded",open);this.textContent=open?"✕":"☰";});
  el("mobileMenu").addEventListener("click",function(e){if(e.target.tagName==="A"){el("mobileMenu").classList.remove("open");}});
  var hs=el("headSearch");
- hs.addEventListener("keydown",function(e){if(e.key==="Enter"){state.search=hs.value.trim().toLowerCase();location.hash="#/products";}});
+ if(hs)hs.addEventListener("keydown",function(e){if(e.key==="Enter"){state.search=hs.value.trim().toLowerCase();location.hash="#/products";}});
  var ms=el("mobileSearch");
  if(ms)ms.addEventListener("keydown",function(e){if(e.key==="Enter"){
   state.search=ms.value.trim().toLowerCase();el("mobileMenu").classList.remove("open");
