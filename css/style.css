@@ -1118,3 +1118,6 @@ section+section{margin-top:0}
 /* single indicator, theme button */
 .nav-item.active a{border-bottom:none!important;text-decoration:none!important;box-shadow:none!important}
 .theme-toggle{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;cursor:pointer}
+
+/* kill old indicator, keep one */
+.nav-item.active>a::after{content:none!important;display:none!important}
