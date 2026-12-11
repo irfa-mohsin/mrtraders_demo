@@ -1004,3 +1004,15 @@ p,.lead,.sub{text-wrap:pretty}
 .nav-links a{text-decoration:none!important;white-space:nowrap;padding:10px 12px!important}
 .hero,.hero h1,.hero p,.hero .sub,.page-hero,.page-hero h1,.page-hero p{color:#fff!important}
 .hero .kicker{color:#9fd3f2!important}
+
+/* chatbot left, whatsapp right, categories responsive 3 */
+.chat-float{left:22px!important;right:auto!important}
+.chat-panel{left:22px!important;right:auto!important}
+.wa-float{right:22px!important;left:auto!important}
+.cat-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:22px}
+.cat-tile .ph{height:240px!important}
+@media(max-width:900px){.cat-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr!important}}
+header,.site-head{position:sticky;top:0;z-index:50}
+footer .foot{display:grid;grid-template-columns:2fr 1fr;gap:28px}
+@media(max-width:700px){footer .foot{grid-template-columns:1fr}}

@@ -1131,7 +1131,7 @@ function pageCompare(){
 /* ================= router & interactions ================= */
 var ROUTES={
  "":pageHome,"products":pageProducts,"applications":pageApplications,
- "about":pageAbout,"clients":pageClients,"oem":pageOEM,"certifications":pageCertifications,
+ "about":pageAbout,"specifications":pageSpecifications,"why-us":pageWhyUs,"clients":pageClients,"oem":pageOEM,"certifications":pageCertifications,
  "careers":pageCareers,"go-green":pageGoGreen,"projects":pageProjects,"catalogs":pageCatalogs,
  "blog":pageBlog,"press":pagePress,"contact":pageContact,"compare":pageCompare};
 var TOPMAP={"products":"products","product":"products","applications":"applications","warranty":"warranty",
@@ -1393,7 +1393,7 @@ document.addEventListener("click",function(e){
 /* ---------- chat assistant ---------- */
 (function(){
  var ANSWERS=[
-  ["Prices","Guide prices are written on every product. Fan rods range from Rs 200 (15 inch) to Rs 1,530 (120 inch), fan hook Rs 150. Final bulk prices are confirmed in the quote."],
+  ["Prices","Prices are confirmed on WhatsApp. Please message Malik M. Riaz on 0328-2100028 for the latest price."],
   ["Delivery","Prices are ex-godown Lahore. Confirm your order on WhatsApp for delivery details: Malik M. Riaz 0328-2100028."],
   ["Warranty","There are three warranty tiers: Standard 1 year, Plus 2 years, Pro 3 years. Warranty is written on every product."],
   ["Bulk / dealer order","Add products to the quote list, set quantities, then send the quote on WhatsApp from the Contact page. For dealer rates: Malik M. Shehbaz 0321-4887973."],
