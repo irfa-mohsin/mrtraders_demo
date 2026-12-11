@@ -1083,3 +1083,11 @@ html[data-theme="dark"] header .brand-name,html[data-theme="dark"] header .logo-
 html[data-theme="dark"] header .brand-sub,html[data-theme="dark"] header small{color:#9fd3f2!important}
 .why-card h3,.real-card h3{color:inherit}
 html[data-theme="light"] body{background:#f7fafc}
+
+/* senior clean professional typography */
+body{font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1{font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.05}
+h2.sec{font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.15}
+.lead{font-size:1.08rem;line-height:1.7}
+section{padding-block:clamp(56px,7vw,96px)}
+.wrap{max-width:1240px;margin-inline:auto}
