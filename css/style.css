@@ -1099,3 +1099,11 @@ html[data-theme="dark"] body{background:#071522}
 .real-card,.why-card,.cat-tile{border-radius:20px;transition:.3s}
 .real-card:hover,.why-card:hover{transform:translateY(-6px)}
 .eyebrow2{color:#35a3dd!important}
+
+/* performance quality gaps */
+img{content-visibility:auto}
+.real-card img,.cat-tile img{aspect-ratio:4/3;object-fit:cover;width:100%}
+section+section{margin-top:0}
+.why-grid,.real-grid,.cat-grid{align-items:stretch}
+.why-card,.real-card{height:100%}
+@media(max-width:700px){section{padding-block:44px}.btn{width:100%;text-align:center}}
