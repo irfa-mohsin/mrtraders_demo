@@ -356,7 +356,7 @@ function pageHome(){
  +'</div></div></div></div>'
  +'<section><div class="wrap"><p class="eyebrow2">Our products</p>'
  +'<h2 class="sec">MR Traders real products.</h2>'
- +'<p class="lead" style="margin-bottom:40px">The client's real range with real pictures. '
+ +'<p class="lead" style="margin-bottom:40px">The real range with real pictures. '
  +'Inquire on WhatsApp for price.</p>'
  +'<div class="grid4 real-grid">'
  +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — 3000K aur 6500K dono mein available."],
