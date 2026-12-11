@@ -1048,3 +1048,11 @@ body{overflow-x:hidden}
 .contact-cards .why-card{background:#fff!important}
 .contact-cards .why-card h3{color:#0b1c2c!important}
 .contact-cards .why-card p{color:#33475b!important;font-weight:600}
+
+/* contact cards both themes */
+html[data-theme="dark"] .contact-cards .why-card,body:not([data-theme="light"]) .contact-cards .why-card{background:#10283d!important}
+.contact-cards .why-card h3{color:#fff!important}
+.contact-cards .why-card p{color:#cfe6f5!important}
+html[data-theme="light"] .contact-cards .why-card{background:#fff!important}
+html[data-theme="light"] .contact-cards .why-card h3{color:#0b1c2c!important}
+html[data-theme="light"] .contact-cards .why-card p{color:#33475b!important}
