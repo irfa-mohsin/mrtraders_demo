@@ -1056,3 +1056,11 @@ html[data-theme="dark"] .contact-cards .why-card,body:not([data-theme="light"]) 
 html[data-theme="light"] .contact-cards .why-card{background:#fff!important}
 html[data-theme="light"] .contact-cards .why-card h3{color:#0b1c2c!important}
 html[data-theme="light"] .contact-cards .why-card p{color:#33475b!important}
+
+/* hero moving light video effect with brand */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"MR TRADERS";position:absolute;inset:auto -2% 4% auto;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(3rem,9vw,8rem);letter-spacing:.04em;color:rgba(255,255,255,.06);pointer-events:none;animation:brandFloat 9s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 25% 35%,rgba(53,163,221,.35),transparent 28%),radial-gradient(circle at 78% 22%,rgba(255,255,255,.18),transparent 24%),linear-gradient(115deg,transparent 35%,rgba(53,163,221,.22) 50%,transparent 65%);animation:lightSweep 7s linear infinite;pointer-events:none}
+@keyframes lightSweep{from{transform:translateX(-18%) rotate(0deg)}to{transform:translateX(18%) rotate(3deg)}}
+@keyframes brandFloat{from{transform:translateY(8px)}to{transform:translateY(-10px)}}
+.hero .wrap{position:relative;z-index:2}
