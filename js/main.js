@@ -392,50 +392,6 @@ function pageHome(){
  +'<div class="cat-tiles" id="catTiles" style="text-align:left">'+catTilesHTML("category")+'</div>'
  +'<p style="margin:52px 0 0"><a class="btn btn-amber" href="#/products">Explore the full catalog →</a></p>'
  +'</div></section>'
- +'<section style="padding-top:0"><div class="wrap"><div class="split"><div>'
- +'<p class="eyebrow2">Our approach</p><h2 class="sec">Pakistan-based LED supplier.</h2>'
- +'<p class="lead">MR Traders brings industrial-grade LED lighting to Pakistani sites — specified for local conditions, '
- +'local voltage and local budgets, with specs and guide prices shown up front.</p>'
- +'<p class="lead" style="margin-top:18px">We help you pick fixtures that perform in challenging environments, fit your existing '
- +'infrastructure, and pay back quickly on the electricity bill. Because the result matters.</p>'
- +'<p style="margin:32px 0 0"><a class="btn btn-amber" href="#/about">Get to know us →</a></p></div>'
- +'<div class="ph"><img src="'+IMG.hero+'" alt="Warehouse interior lit by rows of LED high-bay lights"></div>'
- +'</div></div></section>'
- +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Why choose MR Lights</p>'
- +'<h2 class="sec">Direct contact, clear prices.</h2>'
- +'<div class="why-grid">'
- +[["Real price list, nothing hidden","The full fan rod price list is on the site with sizes, carton quantities and per-piece prices."],
-   ["Quote straight on WhatsApp","Choose products, set quantities and send your quote to Malik M. Riaz on WhatsApp in one click."],
-   ["Supply from Lahore","Prices are ex-godown Lahore. All fan rod sizes are also available on demand."],
-   ["Warranty claims on WhatsApp","Warranty is written on every product and claims are sent on WhatsApp, no office visits needed."],
-   ["Dealer and bulk rates","For shop and project orders, confirm dealer rates with Malik M. Shehbaz: 0321-4887973."],
-   ["Specialized manufacturer","Full focus on LED bulb production. Every bulb is tested before dispatch, with a 25,000+ hour lifespan."]]
-  .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
- +'</div></div></section>'
- +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Delivery & ordering</p>'
- +'<h2 class="sec">Ordering is easy.</h2>'
- +'<div class="why-grid">'
- +[["1. Send your quote","Choose products or tell us the fan rod size and send your quote to Malik M. Riaz on WhatsApp: 0328-2100028."],
-   ["2. Price confirmation","Final price and availability will be confirmed on WhatsApp. Prices are ex-godown Lahore."],
-   ["3. Pickup / dispatch","Pick up from Lahore or confirm dispatch details for your city at the time of order."]]
-  .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
- +'</div><p class="lead" style="margin-top:22px">Please confirm delivery details on WhatsApp at the time of order.</p>'
- +'</div></section>'
- +'<section style="padding-top:0"><div class="wrap"><div class="split" style="align-items:start"><div>'
- +'<p class="eyebrow2">MR Lights price list</p><h2 class="sec">Fan rods, all sizes.</h2>'
- +'<p class="lead">Fan rods from 15 inch to 120 inch, plus fan hooks — prices ex-godown Lahore. '
- +'All sizes available on demand. Prices are subject to change without notice.</p>'
- +'<p style="margin:28px 0 0"><a class="btn btn-wa" target="_blank" rel="noopener" '
- +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need fan rod price and order details.")+'">Order on WhatsApp</a></p>'
- +'<p class="lead" style="margin-top:22px;font-size:.98rem">Malik M. Riaz · 0328-2100028<br>Malik M. Shehbaz · 0321-4887973</p></div>'
- +'<div class="compare-wrap"><table class="compare-table price-table"><tr><td>Size</td><td>Qty / Ctn</td><td>Price / Piece</td></tr>'
- +[["Fan Rod 15 Inch","50 Pcs",200],["Fan Rod 18 Inch","50 Pcs",230],["Fan Rod 24 Inch","50 Pcs",300],
-   ["Fan Rod 30 Inch","25 Pcs",380],["Fan Rod 36 Inch","25 Pcs",460],["Fan Rod 42 Inch","25 Pcs",530],
-   ["Fan Rod 48 Inch","25 Pcs",600],["Fan Rod 60 Inch","25 Pcs",750],["Fan Rod 72 Inch","25 Pcs",920],
-   ["Fan Rod 84 Inch","25 Pcs",1070],["Fan Rod 96 Inch","25 Pcs",1220],["Fan Rod 108 Inch","25 Pcs",1380],
-   ["Fan Rod 120 Inch","25 Pcs",1530],["Fan Hook","100 Pcs",150]]
-  .map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><b>Rs '+r[2].toLocaleString()+'</b></td></tr>';}).join("")
- +'</table></div></div></div></section>'
  +sustainHTML()
  +'<section><div class="wrap"><p class="eyebrow2">FAQ</p><h2 class="sec">Frequently asked questions</h2>'
  +faqHTML([
