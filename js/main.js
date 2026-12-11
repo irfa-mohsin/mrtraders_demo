@@ -3,9 +3,9 @@
    whatsapp: international format, digits only, e.g. "923001234567".
    While it is empty, the WhatsApp button opens WhatsApp's share picker
    so the customer can still send the quote to any number. */
-var SITE={whatsapp:"923214068093",phone:"0321-4068093 / 0321-4887973",email:"info@mrtraders.com",
+var SITE={whatsapp:"923282100028",phone:"0328-2100028 / 0321-4887973",email:"info@mrtraders.com",
 address:"Lahore (Ex-Godown)",ga4:"",metaPixel:"",
-contacts:[["Malik M. Riaz","0321-4068093"],["Malik M. Shehbaz","0321-4887973"]]};
+contacts:[["Malik M. Riaz","0328-2100028"],["Malik M. Shehbaz","0321-4887973"]]};
 /* Analytics load only when real IDs are filled in above. */
 (function(){try{
  if(SITE.ga4){var g=document.createElement("script");g.async=true;
@@ -236,10 +236,19 @@ function renderChrome(route){
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
-  +'<div><a href="#/contact">Contact</a></div>'
-  +'<div'+act("products")+'><a href="#/products">Products</a><div class="drop cols">'
+  +'<div'+act("products")+'><a href="#/products">Products <span class="car">▾</span></a><div class="drop cols">'
     +dropCats(["indoor","industrial","smart","outdoor"])
     +'<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px"><a href="#/products" style="color:var(--amber)">View All Products →</a></div></div></div>'
+  +'<div'+act("applications")+'><a href="#/applications">Applications <span class="car">▾</span></a><div class="drop cols2">'
+    +APPS.map(function(a){return '<a href="#/applications/'+a[0]+'">'+a[1]+'<small>'+a[2]+'</small></a>';}).join("")
+    +'<a href="#/applications" style="color:var(--amber)">All Applications →</a></div></div>'
+  +'<div'+act("warranty")+'><a href="#/warranty/2">Warranty <span class="car">▾</span></a><div class="drop" style="min-width:340px">'
+    +TIERS.map(function(t){return '<a href="#/warranty/'+t.y+'">'+t.y+' yrs — '+t.tag+' · '+t.name+'<small>'+t.desc+'</small></a>';}).join("")+'</div></div>'
+  +'<div'+act("resources")+'><a href="#/projects">Resources <span class="car">▾</span></a><div class="drop" style="min-width:280px">'
+    +'<a href="#/projects">Projects</a><a href="#/catalogs">Catalogs</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a></div></div>'
+  +'<div'+act("company")+'><a href="#/about">Company <span class="car">▾</span></a><div class="drop" style="min-width:300px">'
+    +'<a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a>'
+    +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact</a></div></div>'
   +'</nav>'
    +'<div class="head-tools"><button class="theme-toggle" type="button" id="themeToggle" '
  +'aria-label="Toggle light and dark mode" title="Light / dark mode">'
@@ -269,7 +278,7 @@ function renderChrome(route){
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
   +'<div><h3>MR Traders</h3><p>LED lighting for homes, offices, factories and streets. Clear specs, open guide prices, and bulk quotes without the runaround.</p>'
-  +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0321-4068093</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
+  +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Explore"><h4>Explore</h4><a href="#/products">Products</a><a href="#/applications">Applications</a><a href="#/warranty/2">Warranty</a><a href="#/catalogs">Catalogs</a></nav>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/about">About</a><a href="#/clients">Our Clients</a><a href="#/oem">OEM Partnership</a><a href="#/certifications">Certifications</a><a href="#/careers">Careers</a></nav>'
   +'<nav class="foot-links" aria-label="Resources"><h4>Resources</h4><a href="#/projects">Projects</a><a href="#/blog">Blogs</a><a href="#/press">Press Releases</a><a href="#/go-green">Go Green, Go Smart</a><a href="#/contact">Contact Us →</a></nav>'
@@ -334,7 +343,7 @@ function sustainHTML(){
 function ctaHTML(title,sub){
  return '<section style="padding:84px 0"><div class="wrap center"><p class="eyebrow2">Start a conversation</p>'
  +'<h2 class="sec" style="margin-inline:auto">'+title+'</h2><p class="lead" style="margin-inline:auto">'+sub+'</p>'
- +'<p style="margin:34px 0 0"><a class="btn btn-amber" href="#/contact">WhatsApp par price poochein</a></p></div></section>';
+ +'<p style="margin:34px 0 0"><a class="btn btn-amber" href="#/contact">Get a quote →</a></p></div></section>';
 }
 function faqHTML(items){
  return '<div class="faq">'+items.map(function(f){
@@ -345,11 +354,11 @@ function faqHTML(items){
 function pageHome(){
  var featured=CATS.slice(0,12);
  return '<div class="hero"><img class="hero-bg" src="'+IMG.hero+'" alt="" aria-hidden="true"><div class="wrap hero-grid">'
- +'<div class="hero-copy"><p class="kicker">MR Traders — LED Bulb Manufacturer, Lahore</p>'
- +'<h1>Roshni jo<br><span class="hero-accent">saalon chale.</span></h1>'
- +'<p class="sub">Hum LED bulbs, ice panels, SMD aur flood lights banate hain. Har bulb dispatch se pehle test hota hai, 25,000+ hours chalta hai. Price ke liye WhatsApp par message karein, jawab foran milega.</p>'
- +'<div class="hero-ctas"><a class="btn btn-amber" href="#/products">Products dekhein</a><a class="btn btn-ghost" href="#/contact">WhatsApp par price poochein</a></div>'
- +'<div class="hero-points"><span><b>25,000+</b> hours lifespan</span><span><b>85~265V</b> voltage range</span><span><b>Tested</b> har bulb dispatch se pehle</span></div></div>'
+ +'<div class="hero-copy"><p class="kicker">LED lights in Pakistan for homes and industry</p>'
+ +'<h1>Every Site.<br><span class="hero-accent">Lit Right.</span></h1>'
+ +'<p class="sub">MR Traders is a specialized LED bulb manufacturer — durable, energy-efficient bulbs and flood lights in multiple voltage ranges for homes, shops and industry across Pakistan.</p>'
+ +'<div class="hero-ctas"><a class="btn btn-amber" href="#/products">Explore products →</a><a class="btn btn-ghost" href="#/contact">Get a quote →</a></div>'
+ +'<div class="hero-points"><span><b>140</b> lm/W efficacy</span><span><b>IP66</b> sealed outdoor</span><span><b>3-yr</b> Pro warranty</span></div></div>'
  +'<div class="stage hero-stage"><div class="stage-top"><span class="live-dot">View in 3D</span><span>Drag to rotate · scroll to explore</span></div>'
  +'<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="'+IMG.hero+'" alt="Warehouse lit by LED high-bay lights"></div>'
  +'<div class="hero-spec"><div class="hero-spec-main"><b id="heroModelName">MR Flood Light</b>'
@@ -362,7 +371,7 @@ function pageHome(){
  +'</div></div></div></div>'
  +'<div class="trust-strip"><div class="wrap trust-row">'
  +[["Lahore based","Ex-godown Lahore se supply"],
-   ["WhatsApp par quote","Malik M. Riaz · 0321-4068093"],
+   ["WhatsApp par quote","Malik M. Riaz · 0328-2100028"],
    ["Fan rod tamam sizes","15 inch se 120 inch, price list site par"],
    ["Warranty tiers","Standard 1 saal · Plus 2 · Pro 3 saal"],
    ["Bulk / dealer orders","Dealer rates ke liye rabta karein"]]
@@ -432,7 +441,7 @@ function pageHome(){
  +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Delivery & ordering</p>'
  +'<h2 class="sec">Order karna asaan hai.</h2>'
  +'<div class="why-grid">'
- +[["1 · Quote bhejein","Products chunein ya fan rod size batayein, quote WhatsApp par Malik M. Riaz ko bhejein: 0321-4068093."],
+ +[["1 · Quote bhejein","Products chunein ya fan rod size batayein, quote WhatsApp par Malik M. Riaz ko bhejein: 0328-2100028."],
    ["2 · Price confirm","Final price aur availability WhatsApp par confirm hogi. Prices ex-godown Lahore hain."],
    ["3 · Pickup / dispatch","Lahore godown se pickup, ya apne sheher dispatch ki maloomat order ke waqt confirm karein."]]
   .map(function(w){return '<div class="why-card"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>';}).join("")
@@ -444,7 +453,7 @@ function pageHome(){
  +'All sizes available on demand. Prices are subject to change without notice.</p>'
  +'<p style="margin:28px 0 0"><a class="btn btn-wa" target="_blank" rel="noopener" '
  +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Assalam o Alaikum, mujhe fan rod ki price / order ki maloomat chahiyein.")+'">Order on WhatsApp</a></p>'
- +'<p class="lead" style="margin-top:22px;font-size:.98rem">Malik M. Riaz · 0321-4068093<br>Malik M. Shehbaz · 0321-4887973</p></div>'
+ +'<p class="lead" style="margin-top:22px;font-size:.98rem">Malik M. Riaz · 0328-2100028<br>Malik M. Shehbaz · 0321-4887973</p></div>'
  +'<div class="compare-wrap"><table class="compare-table price-table"><tr><td>Size</td><td>Qty / Ctn</td><td>Price / Piece</td></tr>'
  +[["Fan Rod 15 Inch","50 Pcs",200],["Fan Rod 18 Inch","50 Pcs",230],["Fan Rod 24 Inch","50 Pcs",300],
    ["Fan Rod 30 Inch","25 Pcs",380],["Fan Rod 36 Inch","25 Pcs",460],["Fan Rod 42 Inch","25 Pcs",530],
@@ -463,7 +472,7 @@ function pageHome(){
   ["What street and flood lights are available?","Street lights are IP66 from 30W to 350W; flood lights are IP65/IP66 from 20W to 400W, including 50W, 100W, 150W and 200W models."],
   ["How much energy can I save by switching to LED?","Typically around half the lighting load versus the legacy fittings replaced — use the calculator on the Go Green page with your own tariff."],
   ["What warranty do the lights carry?","Three tiers: Standard 1 year, Plus 2 years and Pro 3 years, shown on every product. Claims can be sent on WhatsApp from the Warranty page."],
-  ["How do I buy or get a price?","Add products to the quote list and send it on WhatsApp to Malik M. Riaz (0321-4068093), or call Malik M. Shehbaz (0321-4887973) for dealer rates. Prices are ex-godown Lahore."],
+  ["How do I buy or get a price?","Add products to the quote list and send it on WhatsApp to Malik M. Riaz (0328-2100028), or call Malik M. Shehbaz (0321-4887973) for dealer rates. Prices are ex-godown Lahore."],
   ["Do you sell fan rods?","Yes — fan rods from 15 inch to 120 inch plus fan hooks, with the full price list on the home page. All sizes are available on demand."],
   ["Do you offer custom or OEM lighting?","Yes — see the OEM Partnership page for private-label and custom programmes."]])
  +'</div></section>';
@@ -672,7 +681,7 @@ function pageProduct(id){
  +'<p class="watt-label">Choose wattage</p>'+wattPills(p,"watt-pills-lg")
  +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">'
  +'<button class="btn btn-amber" type="button" data-add="'+p.id+'" data-watt="'+p.watt+'">Add to quote</button>'
- +'<a class="btn btn-outline" href="#/contact">WhatsApp par price poochein</a>'
+ +'<a class="btn btn-outline" href="#/contact">Get a quote →</a>'
  +'<button class="btn btn-outline" type="button" data-compare="'+p.id+'" aria-pressed="'
  +(state.compare.indexOf(p.id)>-1)+'">'+(state.compare.indexOf(p.id)>-1?"✓ Comparing":"Compare")+'</button>'
  +'<a class="btn btn-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='
@@ -1047,12 +1056,12 @@ function pageContact(){
  +'Build your quote list below, then copy or download the request to send to MR Traders.</p>'
  +'<div class="meta-row"><span>Call us: '+(SITE.phone||"to be added")+'</span><span>Visit us: '+(SITE.address||"address to be added")+'</span><span>Email us: '+(SITE.email||"to be added")+'</span></div>'
  +'<div class="why-grid contact-cards">'
- +[["Malik M. Riaz","0321-4068093 — quote aur order ke liye WhatsApp karein"],
+ +[["Malik M. Riaz","0328-2100028 — quote aur order ke liye WhatsApp karein"],
    ["Malik M. Shehbaz","0321-4887973 — dealer aur bulk rates ke liye"],
    ["Address","Lahore (Ex-Godown)"],
    ["Timing","WhatsApp par rabta karein"],
    ["Email","info@mrtraders.com"],
-   ["WhatsApp","0321-4068093"]]
+   ["WhatsApp","0328-2100028"]]
   .map(function(c){return '<div class="why-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';}).join("")
  +'</div>'
  +'</div></div>'
@@ -1391,11 +1400,11 @@ document.addEventListener("click",function(e){
 (function(){
  var ANSWERS=[
   ["Prices","Guide prices har product par likhi hain. Fan rod Rs 200 (15 inch) se Rs 1,530 (120 inch) tak hai, fan hook Rs 150. Bulk order par final price quote mein confirm hoti hai."],
-  ["Delivery","Prices ex-godown Lahore hain. Delivery ki maloomat ke liye WhatsApp par order confirm karein: Malik M. Riaz 0321-4068093."],
+  ["Delivery","Prices ex-godown Lahore hain. Delivery ki maloomat ke liye WhatsApp par order confirm karein: Malik M. Riaz 0328-2100028."],
   ["Warranty","Teen warranty tiers hain: Standard 1 saal, Plus 2 saal, Pro 3 saal. Har product par uski warranty likhi hoti hai."],
   ["Bulk / dealer order","Products ko quote list mein add karein, quantity set karein, phir Contact page se quote WhatsApp par bhej dein. Dealer rates ke liye Malik M. Shehbaz: 0321-4887973."],
   ["Fan rod sizes","Fan rod 15 inch se 120 inch tak tamam sizes available hain, demand par bhi mil jate hain. Home page par poori price list di gayi hai."],
-  ["Contact","Malik M. Riaz: 0321-4068093\nMalik M. Shehbaz: 0321-4887973\nAddress: Lahore (Ex-Godown)"]];
+  ["Contact","Malik M. Riaz: 0328-2100028\nMalik M. Shehbaz: 0321-4887973\nAddress: Lahore (Ex-Godown)"]];
  function bubble(text,me){var b=document.createElement("div");
   b.className="chat-msg"+(me?" me":"");b.textContent=text;
   el("chatBody").appendChild(b);el("chatBody").scrollTop=el("chatBody").scrollHeight;}
@@ -1416,7 +1425,7 @@ document.addEventListener("click",function(e){
   for(var i=0;i<keys.length;i++){if(low.indexOf(keys[i][0])>-1){
    found=ANSWERS.filter(function(a){return a[0]===keys[i][1];})[0];break;}}
   setTimeout(function(){bubble(found?found[1]:
-   "Is sawal ka jawab main WhatsApp par confirm kar dunga — neeche WhatsApp button se Malik M. Riaz (0321-4068093) ko message karein.");},250);}
+   "Is sawal ka jawab main WhatsApp par confirm kar dunga — neeche WhatsApp button se Malik M. Riaz (0328-2100028) ko message karein.");},250);}
  document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="chatText")sendChat();});
  document.addEventListener("click",function(e){
