@@ -1027,3 +1027,14 @@ footer .foot{display:grid;grid-template-columns:2fr 1fr;gap:28px}
 .foot-icons a{background:#123a56;color:#fff!important;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:800;border:1px solid #35a3dd}
 @media(max-width:700px){.wrap{padding-inline:16px}.hero h1{font-size:2.6rem}.real-grid,.why-grid,.prod-grid{grid-template-columns:1fr!important}.quote-btn{display:none}}
 @media(min-width:701px) and (max-width:1024px){.real-grid,.prod-grid{grid-template-columns:repeat(2,1fr)!important}}
+
+/* catalog 4 per row, no text cut */
+.cat-grid{grid-template-columns:repeat(4,1fr)!important}
+.cat-tile{overflow:visible!important}
+.cat-tile .meta,.cat-tile p,.cat-tile .n{overflow:visible!important;white-space:normal!important}
+.cat-tile .ph{height:200px!important;overflow:hidden;border-radius:16px}
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:800px){.cat-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:520px){.cat-grid{grid-template-columns:1fr!important}}
+img{max-width:100%}
+body{overflow-x:hidden}
