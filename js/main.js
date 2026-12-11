@@ -236,10 +236,11 @@ function renderChrome(route){
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
-  +'<div'+act("products")+'><a href="#/products">Products <span class="car">▾</span></a><div class="drop cols">'
-    +dropCats(["indoor","industrial","smart","outdoor"])
-    +'<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px"><a href="#/products" style="color:var(--amber)">View All Products →</a></div></div></div>'
-  +'<div><a href="#/about">About Us</a></div><div><a href="#/specifications">Specifications</a></div><div><a href="#/why-us">Why Us</a></div><div><a href="#/contact">Contact</a></div></nav>'
+  +'<div><a href="#/about">About Us</a></div>'
+  +'<div'+act("products")+'><a href="#/products">Our Products</a></div>'
+  +'<div><a href="#/specifications">Specifications</a></div>'
+  +'<div><a href="#/why-us">Why Us</a></div>'
+  +'<div><a href="#/contact">Contact</a></div></nav>'
    +'<div class="head-tools"><button class="theme-toggle" type="button" id="themeToggle" '
  +'aria-label="Toggle light and dark mode" title="Light / dark mode">'
  +((document.documentElement&&document.documentElement.getAttribute("data-theme"))==="light"?"☾":"☀")+'</button>'
@@ -249,7 +250,7 @@ function renderChrome(route){
  el("mobileMenu").innerHTML='<label class="mobile-search">⌕ <input id="mobileSearch" type="search" placeholder="Search products" aria-label="Search products"></label>'
   +'<h4>Products</h4><a href="#/products">All Products</a>'
   +CATS.map(function(c){return '<a href="#/products/'+c[0]+'">'+c[1]+'</a>';}).join("")
-  +'<h4>Menu</h4><a href="#/about">About</a><a href="#/contact">Contact</a>'
+  +'<h4>Menu</h4><a href="#/">Home</a><a href="#/about">About Us</a><a href="#/products">Our Products</a><a href="#/specifications">Specifications</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a>'
   +'<a href="#/certifications">Certifications</a><a href="#/careers">Careers</a><a href="#/contact">Contact</a>';
  el("burger").addEventListener("click",function(){
   var m=el("mobileMenu"),open=m.classList.toggle("open");
