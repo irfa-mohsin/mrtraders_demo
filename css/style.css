@@ -1073,3 +1073,13 @@ footer .foot{display:grid!important;grid-template-columns:2fr 1fr 1fr 1fr!import
 .foot-links a{display:block;padding:6px 0}
 @media(max-width:900px){footer .foot{grid-template-columns:1fr 1fr!important}}
 @media(max-width:560px){footer .foot{grid-template-columns:1fr!important}}
+
+/* header readable both themes professional QA */
+header,.site-head{background:#fff!important}
+header .brand-name,header .logo-text,header b,header strong{color:#0b1c2c!important}
+header .brand-sub,header small{color:#5a7186!important}
+html[data-theme="dark"] header,html[data-theme="dark"] .site-head{background:#0b1c2c!important;border-bottom-color:#1d3a52}
+html[data-theme="dark"] header .brand-name,html[data-theme="dark"] header .logo-text,html[data-theme="dark"] header b,html[data-theme="dark"] header strong,html[data-theme="dark"] .nav-links a{color:#fff!important}
+html[data-theme="dark"] header .brand-sub,html[data-theme="dark"] header small{color:#9fd3f2!important}
+.why-card h3,.real-card h3{color:inherit}
+html[data-theme="light"] body{background:#f7fafc}
