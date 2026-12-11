@@ -236,11 +236,11 @@ function renderChrome(route){
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
-  +'<div><a href="#/about">About Us</a></div>'
+  +'<div'+act("about")+'><a href="#/about">About Us</a></div>'
   +'<div'+act("products")+'><a href="#/products">Our Products</a></div>'
-  +'<div><a href="#/specifications">Specifications</a></div>'
-  +'<div><a href="#/why-us">Why Us</a></div>'
-  +'<div><a href="#/contact">Contact</a></div></nav>'
+  +'<div'+act("specifications")+'><a href="#/specifications">Specifications</a></div>'
+  +'<div'+act("why-us")+'><a href="#/why-us">Why Us</a></div>'
+  +'<div'+act("contact")+'><a href="#/contact">Contact</a></div></nav>'
    +'<div class="head-tools"><button class="theme-toggle" type="button" id="themeToggle" '
  +'aria-label="Toggle light and dark mode" title="Light / dark mode">'
  +((document.documentElement&&document.documentElement.getAttribute("data-theme"))==="light"?"☾":"☀")+'</button>'
@@ -1090,8 +1090,8 @@ var ROUTES={
  "blog":pageBlog,"press":pagePress,"contact":pageContact,"compare":pageCompare};
 var TOPMAP={"products":"products","product":"products","applications":"applications","warranty":"warranty",
  "projects":"resources","catalogs":"resources","blog":"resources","press":"resources",
- "about":"company","clients":"company","oem":"company","certifications":"company","careers":"company",
- "go-green":"company","contact":"company","":"home"};
+ "about":"about","specifications":"specifications","why-us":"why-us","clients":"company","oem":"company","certifications":"company","careers":"company",
+ "contact":"contact","":"home"};
 var PAGE_META={"":{t:"MR Traders — LED Lighting for Homes & Industry"},
 "products":{t:"Products — MR Traders LED Lighting"},
 "applications":{t:"Applications — MR Traders LED Lighting"},
