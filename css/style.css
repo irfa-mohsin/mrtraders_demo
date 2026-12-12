@@ -1289,3 +1289,5 @@ html[data-theme="light"] .stage-tab[aria-pressed="true"],html[data-theme="light"
 .wa-float:hover,.chat-float:hover{width:230px!important;justify-content:flex-start!important;padding:0 22px 0 14px!important}
 .wa-float:hover span:not(.ai-badge),.chat-float:hover span:not(.ai-badge){opacity:1;max-width:160px;margin-left:12px}
 @media(max-width:560px){.wa-float,.chat-float{width:52px!important;height:52px!important;right:16px!important}.wa-float{bottom:20px!important}.chat-float{bottom:84px!important}.wa-float:hover,.chat-float:hover{width:210px!important}}
+
+.ai-badge{transform:translateY(2px)!important}
