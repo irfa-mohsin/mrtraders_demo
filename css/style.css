@@ -1254,3 +1254,7 @@ header .theme-toggle,header .burger{background:#f2f7fb!important;border:1px soli
 /* Inquire on WhatsApp buttons Steel Blue (12 Dec 2026) */
 .real-inquire{background:linear-gradient(135deg,#5a97c4,#4682b4 55%,#356a94)!important;color:#ffffff!important;border:1px solid rgba(70,130,180,.65)!important;box-shadow:0 10px 24px rgba(70,130,180,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
 .real-inquire:hover{background:linear-gradient(135deg,#6aa5d1,#528fc0 55%,#3d76a3)!important;color:#ffffff!important;filter:none;transform:translateY(-1px)}
+
+/* Steel Blue inquire specificity fix */
+.prod .actions .add.real-inquire{background:linear-gradient(135deg,#5a97c4,#4682b4 55%,#356a94)!important;color:#ffffff!important}
+.prod .actions .add.real-inquire:hover{background:linear-gradient(135deg,#6aa5d1,#528fc0 55%,#3d76a3)!important;color:#ffffff!important}
