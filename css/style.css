@@ -1138,3 +1138,7 @@ section+section{margin-top:0}
 .ai-badge{flex:0 0 36px}
 .wa-float svg{flex:0 0 28px}
 @media(max-width:560px){.wa-float,.chat-float{width:210px!important;height:52px!important}}
+
+/* yellow get a quote */
+.quote-btn{background:#ffc72c!important;color:#111!important;font-weight:800;border-radius:999px!important}
+.quote-btn .count{background:#111!important;color:#ffc72c!important}
