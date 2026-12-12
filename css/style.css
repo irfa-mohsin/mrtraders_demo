@@ -1223,3 +1223,9 @@ header .theme-toggle,header .burger{background:rgba(255,255,255,.12)!important;b
 .mobile-menu{background:#064a66!important;border-color:rgba(125,211,252,.4)!important}
 .mobile-menu a{color:#fff!important;border-bottom-color:rgba(255,255,255,.15)!important}
 @media(max-width:560px){.logo-img{height:48px;max-width:90px}}
+
+/* teal header both themes (specificity fix) */
+html[data-theme="dark"] header,html[data-theme="light"] header,html[data-theme="dark"] .site-head,html[data-theme="light"] .site-head{background:linear-gradient(90deg,#04344a 0%,#064a66 45%,#075a7a 100%)!important}
+html[data-theme="dark"] header .logo b,html[data-theme="light"] header .logo b,html[data-theme="dark"] header .nav-links a,html[data-theme="light"] header .nav-links a{color:#fff!important}
+html[data-theme="dark"] header .logo small,html[data-theme="light"] header .logo small{color:#bfe3f5!important}
+header .logo-img,header .footer-logo,.footer-logo{border-radius:0!important;background:transparent!important;box-shadow:none!important}
