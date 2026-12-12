@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-24" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-25" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-24" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-25" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -357,18 +357,18 @@ function pageHome(){
  +'<p class="lead" style="margin-bottom:40px">The real range with real pictures. '
  +'Chat on WhatsApp for price.</p>'
  +'<div class="grid4 real-grid">'
- +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — 3000K aur 6500K dono mein available."],
+ +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — available in both 3000K and 6500K."],
    ["LED Bulb","40W","In Stock","assets/client/bulb-40.jpg","40W LED bulb — for large rooms and shops."],
-   ["LED Bulb","30W","In Stock","assets/client/bulb-30.jpg","30W LED bulb — tez roshni, kam bill."],
+   ["LED Bulb","30W","In Stock","assets/client/bulb-30.jpg","30W LED bulb — bright light, lower electricity bill."],
    ["LED Bulb","20W","In Stock","assets/client/bulb-20.jpg","20W LED bulb — for home and office."],
    ["LED Bulb","13W","In Stock","assets/client/bulb-13.jpg","13W LED bulb — for everyday use."],
    ["Ice Panel","24W","In Stock","assets/client/ice-24.jpg","24W Ice Panel — clean, even light for ceilings."],
-   ["Ice Panel","18W","In Stock","assets/client/ice-18.jpg","18W Ice Panel — slim aur energy saving."],
+   ["Ice Panel","18W","In Stock","assets/client/ice-18.jpg","18W Ice Panel — slim and energy saving."],
    ["Ice Panel","12W","In Stock","assets/client/ice-12.jpg","12W Ice Panel — for small rooms."],
    ["Glow SMD","7W","In Stock","assets/client/glow-7.jpg","Glow 7W SMD — ultra-slim ceiling light."],
    ["Signature SMD","7W","In Stock","assets/client/signature-7.jpg","Signature 7W SMD — premium ceiling light."],
    ["Flood Light","200W","In Stock","assets/client/flood-200.jpg","200W flood light — for factories, parking and security."],
-   ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — outdoor aur commercial use."],
+   ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — for outdoor and commercial use."],
    ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — for gates and courtyards."],
    ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — for homes and shop fronts."],
    ["Fan Rod","15\"–120\"","Price list","assets/client/fan-rod.jpg","Fan rods in all sizes. Price list is given below."]]
@@ -614,8 +614,8 @@ function pageProduct(id){
  +'<a class="btn btn-outline" href="#/contact">Get a quote →</a>'
  +'<button class="btn btn-outline" type="button" data-compare="'+p.id+'" aria-pressed="'
  +(state.compare.indexOf(p.id)>-1)+'">'+(state.compare.indexOf(p.id)>-1?"✓ Comparing":"Compare")+'</button>'
- +'<a class="btn btn-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text='
- +encodeURIComponent(p.name+" "+p.watts.join("/")+"W · "+p.lumens+" · "+fmt(p.price)+" — MR Traders")+'">Share on WhatsApp</a></div>'
+ +'<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+SITE.whatsapp+'?text='
+ +encodeURIComponent("Hello, I need details about "+p.name+" "+p.watts.join("/")+"W.")+'">Chat on WhatsApp</a></div>'
  +'<ul class="checks"><li>Specs and guide price shown up front</li>'
  +'<li>Bulk pricing confirmed in the quote reply</li><li>Warranty terms stated on your quote</li></ul>'
  +'</div></div>'
