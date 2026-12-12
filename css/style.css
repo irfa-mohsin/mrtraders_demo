@@ -1205,3 +1205,21 @@ html[data-theme="light"] .hero{background:radial-gradient(900px 500px at 80% 10%
 .real-card img,.cat-tile img{filter:saturate(1.08) contrast(1.05)}
 .btn{font-weight:800}
 .eyebrow2{font-size:.78rem;letter-spacing:.22em}
+
+/* transparent logo + teal header (logo teal, 12 Dec 2026) */
+header,.site-head{background:linear-gradient(90deg,#04344a 0%,#064a66 45%,#075a7a 100%)!important;border-bottom:1px solid rgba(125,211,252,.35)!important;box-shadow:0 10px 30px rgba(4,52,74,.35)!important}
+.logo-img{height:56px;width:auto;max-width:104px;border-radius:0;object-fit:contain;background:transparent;display:block}
+.footer-logo{height:76px;width:auto;max-width:150px;border-radius:0;object-fit:contain;background:transparent}
+header .logo b,header .brand-name,header .logo-text,header strong{color:#fff!important}
+header .logo small,header .brand-sub{color:#bfe3f5!important}
+header .logo-sep{background:rgba(255,255,255,.35)}
+header .logo-tag{color:#e6f4fb}
+header .logo-tag span{color:#7dd3fc}
+header .nav-links a{color:#fff!important}
+header .nav-links a:hover{color:#7dd3fc!important}
+header .nav-item.active a{color:#7dd3fc!important}
+header .nav-item.active::after{background:#38bdf8}
+header .theme-toggle,header .burger{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important}
+.mobile-menu{background:#064a66!important;border-color:rgba(125,211,252,.4)!important}
+.mobile-menu a{color:#fff!important;border-bottom-color:rgba(255,255,255,.15)!important}
+@media(max-width:560px){.logo-img{height:48px;max-width:90px}}
