@@ -1275,3 +1275,6 @@ html[data-theme="light"] .stage-tab[aria-pressed="true"],html[data-theme="light"
 
 /* category range vertical center (12 Dec 2026) */
 .cat-tile p{display:flex!important;align-items:center;justify-content:center;min-height:52px;margin:12px 0 0!important;padding:14px 8px!important;box-sizing:border-box;line-height:1.4}
+
+/* category range exact vertical center fix */
+.cat-tile p{height:54px;min-height:54px;padding:0 8px!important;margin:10px 0 0!important;display:flex!important;align-items:center!important;justify-content:center!important}
