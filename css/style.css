@@ -1258,3 +1258,11 @@ header .theme-toggle,header .burger{background:#f2f7fb!important;border:1px soli
 /* Steel Blue inquire specificity fix */
 .prod .actions .add.real-inquire{background:linear-gradient(135deg,#5a97c4,#4682b4 55%,#356a94)!important;color:#ffffff!important}
 .prod .actions .add.real-inquire:hover{background:linear-gradient(135deg,#6aa5d1,#528fc0 55%,#3d76a3)!important;color:#ffffff!important}
+
+/* Chat on WhatsApp + category center + Steel Blue buttons (12 Dec 2026) */
+.cat-tile{text-align:center}
+.cat-tile h3{justify-content:center;text-align:center;gap:10px}
+.cat-tile p{text-align:center}
+.btn-amber,.prod .actions .add,.pagination button.active,.stage-tab[aria-pressed="true"],.watt-pill[aria-pressed="true"]{background:linear-gradient(135deg,#5a97c4,#4682b4 55%,#356a94)!important;color:#ffffff!important;border-color:rgba(70,130,180,.65)!important}
+.btn-amber:hover,.prod .actions .add:hover,.stage-tab[aria-pressed="true"]:hover,.watt-pill[aria-pressed="true"]:hover{background:linear-gradient(135deg,#6aa5d1,#528fc0 55%,#3d76a3)!important;color:#ffffff!important}
+html[data-theme="light"] .stage-tab[aria-pressed="true"],html[data-theme="light"] .watt-pill[aria-pressed="true"]{background:linear-gradient(135deg,#5a97c4,#4682b4 55%,#356a94)!important;color:#ffffff!important}
