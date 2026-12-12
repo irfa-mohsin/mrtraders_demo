@@ -1130,3 +1130,11 @@ section+section{margin-top:0}
 .ai-badge{background:rgba(255,255,255,.22);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:.9rem}
 .chat-panel{left:auto!important;right:22px!important;bottom:160px!important}
 @media(max-width:560px){.wa-float,.chat-float{height:50px!important;padding:0 18px 0 14px;font-size:.95rem}}
+
+/* pill buttons final fix no clip no ring */
+.wa-float,.chat-float{width:230px!important;max-width:calc(100vw - 32px);height:58px!important;box-sizing:border-box;overflow:visible!important;justify-content:flex-start;white-space:nowrap;outline:none!important;animation:none!important}
+.wa-float::before,.wa-float::after,.chat-float::before,.chat-float::after{content:none!important;display:none!important}
+.wa-float span,.chat-float span{flex:0 0 auto}
+.ai-badge{flex:0 0 36px}
+.wa-float svg{flex:0 0 28px}
+@media(max-width:560px){.wa-float,.chat-float{width:210px!important;height:52px!important}}
