@@ -1229,3 +1229,20 @@ html[data-theme="dark"] header,html[data-theme="light"] header,html[data-theme="
 html[data-theme="dark"] header .logo b,html[data-theme="light"] header .logo b,html[data-theme="dark"] header .nav-links a,html[data-theme="light"] header .nav-links a{color:#fff!important}
 html[data-theme="dark"] header .logo small,html[data-theme="light"] header .logo small{color:#bfe3f5!important}
 header .logo-img,header .footer-logo,.footer-logo{border-radius:0!important;background:transparent!important;box-shadow:none!important}
+
+/* white header + new silver logo (12 Dec 2026, back to previous style) */
+html[data-theme="dark"] header,html[data-theme="light"] header,html[data-theme="dark"] .site-head,html[data-theme="light"] .site-head{background:#ffffff!important;border-bottom:1px solid #e6edf3!important;box-shadow:0 2px 18px rgba(11,28,44,.08)!important}
+html[data-theme="dark"] header .logo b,html[data-theme="light"] header .logo b,html[data-theme="dark"] header .nav-links a,html[data-theme="light"] header .nav-links a{color:#0b1c2c!important}
+header .nav-links a:hover{color:#1e88c7!important}
+header .nav-item.active a{color:#1e88c7!important}
+header .nav-item.active::after{background:#1e88c7}
+html[data-theme="dark"] header .logo small,html[data-theme="light"] header .logo small{color:#5a7186!important}
+header .logo-sep{background:#d7e3ec}
+header .logo-tag{color:#0b1c2c}
+header .logo-tag span{color:#1e88c7}
+header .theme-toggle,header .burger{background:#f2f7fb!important;border:1px solid #d7e3ec!important;color:#0b1c2c!important}
+.mobile-menu{background:#ffffff!important;border-color:#e6edf3!important}
+.mobile-menu a{color:#0b1c2c!important;border-bottom-color:#eef3f7!important}
+.logo-img{height:56px;width:auto;max-width:100px;object-fit:contain;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+.footer-logo{height:76px;width:auto;max-width:140px;object-fit:contain;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+@media(max-width:560px){.logo-img{height:48px;max-width:88px}}
