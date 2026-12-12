@@ -1190,3 +1190,10 @@ section+section{margin-top:0}
 .wa-float svg,.ai-badge{margin:0!important;transform:translateX(2px)}
 .chat-float{border:2px solid rgba(192,214,228,.7)!important}
 .wa-float{border:2px solid rgba(255,255,255,.85)!important;background:#22c55e!important}
+
+/* premium quality polish */
+*{text-rendering:optimizeLegibility}
+.btn,.quote-btn{letter-spacing:.01em}
+.real-card,.why-card,.cat-tile{box-shadow:0 18px 40px rgba(0,0,0,.18)}
+html[data-theme="light"] .real-card,html[data-theme="light"] .why-card{box-shadow:0 14px 34px rgba(11,28,44,.10)}
+h1,h2,h3{letter-spacing:-.025em}
