@@ -1147,3 +1147,8 @@ section+section{margin-top:0}
 .logo-img{height:52px;width:auto;max-width:96px;border-radius:9px;object-fit:cover;display:block}
 .footer-logo{height:72px;width:auto;max-width:150px;border-radius:10px;object-fit:cover;display:block;margin-bottom:14px}
 @media(max-width:560px){.logo-img{height:46px;max-width:84px}}
+
+/* pill hover expand alignment */
+.wa-float,.chat-float{transition:width .35s ease,transform .35s ease,box-shadow .35s ease!important}
+.wa-float:hover,.chat-float:hover{width:252px!important;transform:translateX(-4px)}
+@media(max-width:560px){.wa-float:hover,.chat-float:hover{width:228px!important}}
