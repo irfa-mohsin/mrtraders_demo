@@ -1266,3 +1266,9 @@ header .theme-toggle,header .burger{background:#f2f7fb!important;border:1px soli
 .btn-amber,.prod .actions .add,.pagination button.active,.stage-tab[aria-pressed="true"],.watt-pill[aria-pressed="true"]{background:linear-gradient(135deg,#5a97c4,#4682b4 55%,#356a94)!important;color:#ffffff!important;border-color:rgba(70,130,180,.65)!important}
 .btn-amber:hover,.prod .actions .add:hover,.stage-tab[aria-pressed="true"]:hover,.watt-pill[aria-pressed="true"]:hover{background:linear-gradient(135deg,#6aa5d1,#528fc0 55%,#3d76a3)!important;color:#ffffff!important}
 html[data-theme="light"] .stage-tab[aria-pressed="true"],html[data-theme="light"] .watt-pill[aria-pressed="true"]{background:linear-gradient(135deg,#5a97c4,#4682b4 55%,#356a94)!important;color:#ffffff!important}
+
+/* category cards exact center (12 Dec 2026) */
+.cat-tile{text-align:center!important}
+.cat-tile h3{position:relative;display:flex;justify-content:center!important;align-items:center;text-align:center!important;width:100%}
+.cat-tile h3::after{position:absolute;right:2px;top:50%;transform:translateY(-50%)}
+.cat-tile p{display:block;width:100%;text-align:center!important;text-indent:.14em}
