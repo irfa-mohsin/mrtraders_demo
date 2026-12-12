@@ -1152,3 +1152,10 @@ section+section{margin-top:0}
 .wa-float,.chat-float{transition:width .35s ease,transform .35s ease,box-shadow .35s ease!important}
 .wa-float:hover,.chat-float:hover{width:252px!important;transform:translateX(-4px)}
 @media(max-width:560px){.wa-float:hover,.chat-float:hover{width:228px!important}}
+
+/* icon only, expand on hover */
+.wa-float,.chat-float{width:58px!important;height:58px!important;padding:0!important;justify-content:center!important;overflow:hidden!important;transition:width .35s ease!important}
+.wa-float span:not(.ai-badge),.chat-float span:not(.ai-badge){opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transition:.3s}
+.wa-float:hover,.chat-float:hover{width:230px!important;justify-content:flex-start!important;padding:0 22px 0 16px!important;transform:none!important}
+.wa-float:hover span:not(.ai-badge),.chat-float:hover span:not(.ai-badge){opacity:1;max-width:160px;margin-left:10px}
+@media(max-width:560px){.wa-float:hover,.chat-float:hover{width:210px!important}}
