@@ -1246,3 +1246,7 @@ header .theme-toggle,header .burger{background:#f2f7fb!important;border:1px soli
 .logo-img{height:56px;width:auto;max-width:100px;object-fit:contain;background:transparent!important;border-radius:0!important;box-shadow:none!important}
 .footer-logo{height:76px;width:auto;max-width:140px;object-fit:contain;background:transparent!important;border-radius:0!important;box-shadow:none!important}
 @media(max-width:560px){.logo-img{height:48px;max-width:88px}}
+
+/* teal active tab text white (12 Dec 2026) */
+.stage-tab[aria-pressed="true"],html[data-theme="light"] .stage-tab[aria-pressed="true"],html[data-theme="dark"] .stage-tab[aria-pressed="true"]{color:#ffffff!important}
+.watt-pill[aria-pressed="true"],html[data-theme="light"] .watt-pill[aria-pressed="true"]{color:#ffffff!important}
