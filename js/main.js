@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-30" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-31" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-30" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-31" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -997,7 +997,7 @@ function pageWhyUs(){
  +'</div></div></section>';
 }
 function pageContact(){
- var addr="Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore";
+ var addr="Canal Road, Naya Pul, Tajpura, Opp PSO Pump, Lahore";
  return '<section class="contact-simple"><div class="wrap">'
  +'<p class="eyebrow2">Contact Us</p><h1 class="contact-title">Send us a message</h1>'
  +'<p class="lead" style="margin-bottom:36px">Fill the form and send it on WhatsApp to <b>0328-2100028</b>. Opening hours: 9:00 AM to 5:00 PM.</p>'
@@ -1009,12 +1009,11 @@ function pageContact(){
  +'<div class="full"><label for="fNotes">Message</label><textarea id="fNotes" rows="5" placeholder="Write your message — product, quantity, delivery city…"></textarea></div></div>'
  +'<input type="hidden" id="fType" value="General enquiry">'
  +'<div id="quoteItems" style="display:none"></div><b id="quoteTotal" style="display:none"></b>'
- +'<div class="form-actions"><button class="btn btn-wa" type="button" id="waQuote">Send on WhatsApp</button>'
- +'<button class="btn btn-amber" type="button" id="copyQuote">Copy message</button></div>'
+ +'<div class="form-actions"><button class="btn btn-wa" type="button" id="waQuote">Send on WhatsApp</button></div>'
  +'<div class="status" id="quoteStatus" aria-live="polite"></div></form></div>'
  +'<div class="contact-map-card"><h3>Our Location</h3><p>'+addr+'</p>'
  +'<iframe class="contact-map" title="MR Traders location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q='+encodeURIComponent(addr)+'&output=embed"></iframe>'
- +'<a class="btn btn-amber" style="margin-top:16px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr)+'">Open in Google Maps</a></div>'
+ +'</div>'
  +'</div></div></section>';
 }
 function quoteText(){
