@@ -3,9 +3,9 @@
    whatsapp: international format, digits only, e.g. "923001234567".
    While it is empty, the WhatsApp button opens WhatsApp's share picker
    so the customer can still send the quote to any number. */
-var SITE={whatsapp:"923282100028",phone:"0328-2100028 / 0321-4887973",email:"info@mrtraders.com",
+var SITE={whatsapp:"923282100028",phone:"0328-2100028",email:"info@mrtraders.com",
 address:"Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore",ga4:"",metaPixel:"",
-contacts:[["Malik M. Riaz","0328-2100028"],["Malik M. Shehbaz","0321-4887973"]]};
+contacts:[["Malik M. Riaz","0328-2100028"]]};
 /* Analytics load only when real IDs are filled in above. */
 (function(){try{
  if(SITE.ga4){var g=document.createElement("script");g.async=true;
@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-27" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-28" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,8 +260,8 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-27" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
-  +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Malik M. Shehbaz: <b style="color:#fff">0321-4887973</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-28" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
   +'<nav class="foot-links" aria-label="Support"><h4>Support</h4><a href="#/specifications">Features</a><a href="#/contact">Get a Quote</a><a href="https://wa.me/923282100028" target="_blank" rel="noopener">WhatsApp Us</a></nav>'
@@ -402,7 +402,7 @@ function pageHome(){
   ["What street and flood lights are available?","Street lights are IP66 from 30W to 350W; flood lights are IP65/IP66 from 20W to 400W, including 50W, 100W, 150W and 200W models."],
   ["How much energy can I save by switching to LED?","Typically around half the lighting load versus the legacy fittings replaced — use the calculator on the Go Green page with your own tariff."],
   ["What warranty do the lights carry?","Three tiers: Standard 1 year, Plus 2 years and Pro 3 years, shown on every product. Claims can be sent on WhatsApp from the Warranty page."],
-  ["How do I buy or get a price?","Add products to the quote list and send it on WhatsApp to Malik M. Riaz (0328-2100028), or call Malik M. Shehbaz (0321-4887973) for dealer rates. Prices are ex-godown Lahore."],
+  ["How do I buy or get a price?","Add products to the quote list and send it on WhatsApp to Malik M. Riaz (0328-2100028). For dealer rates, message the same WhatsApp number. Prices are ex-godown Lahore."],
   ["Do you sell fan rods?","Yes — fan rods from 15 inch to 120 inch plus fan hooks, with the full price list on the home page. All sizes are available on demand."],
   ["Do you offer custom or OEM lighting?","Yes — see the OEM Partnership page for private-label and custom programmes."]])
  +'</div></section>';
@@ -1004,7 +1004,7 @@ function pageContact(){
  +'<div class="meta-row"><span>Call us: '+(SITE.phone||"to be added")+'</span><span>Visit us: '+(SITE.address||"address to be added")+'</span><span>Email us: '+(SITE.email||"to be added")+'</span></div>'
  +'<div class="why-grid contact-cards">'
  +[["Malik M. Riaz","0328-2100028 — WhatsApp for quotes and orders"],
-   ["Malik M. Shehbaz","0321-4887973 — for dealer and bulk rates"],
+   ["Dealer & Bulk Rates","0328-2100028 — WhatsApp for dealer and bulk rates"],
    ["Address","Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore"],
    ["Opening Hours","9:00 AM to 5:00 PM"],
    ["Email","info@mrtraders.com"],
@@ -1349,9 +1349,9 @@ document.addEventListener("click",function(e){
   ["Prices","Prices are confirmed on WhatsApp. Please message Malik M. Riaz on 0328-2100028 for the latest price."],
   ["Delivery","Prices are ex-godown Lahore. Confirm your order on WhatsApp for delivery details: Malik M. Riaz 0328-2100028."],
   ["Warranty","There are three warranty tiers: Standard 1 year, Plus 2 years, Pro 3 years. Warranty is written on every product."],
-  ["Bulk / dealer order","Add products to the quote list, set quantities, then send the quote on WhatsApp from the Contact page. For dealer rates: Malik M. Shehbaz 0321-4887973."],
+  ["Bulk / dealer order","Add products to the quote list, set quantities, then send the quote on WhatsApp from the Contact page. For dealer rates, message us on WhatsApp: 0328-2100028."],
   ["Fan rod sizes","Fan rods are available in all sizes from 15 to 120 inches, also on demand. The full price list is on the home page."],
-  ["Contact","Malik M. Riaz: 0328-2100028\nMalik M. Shehbaz: 0321-4887973\nAddress: Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore"]];
+  ["Contact","Malik M. Riaz: 0328-2100028\nAddress: Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore"]];
  function bubble(text,me){var b=document.createElement("div");
   b.className="chat-msg"+(me?" me":"");b.textContent=text;
   el("chatBody").appendChild(b);el("chatBody").scrollTop=el("chatBody").scrollHeight;}
