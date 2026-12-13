@@ -1313,3 +1313,13 @@ html[data-theme="light"] .contact-card-new{background:#fff;box-shadow:0 14px 34p
 .contact-panel{border-radius:22px!important}
 @media(max-width:900px){.contact-hero-grid{grid-template-columns:1fr}.contact-cards-new{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.contact-hero{padding:56px 0 48px}.contact-cards-new{grid-template-columns:1fr}.contact-cta .btn{width:100%;text-align:center}}
+
+/* contact form + map only */
+.contact-simple{padding:72px 0 84px}
+.contact-title{font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1.05;margin:10px 0 16px}
+.contact-form-map{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.contact-map-card{border-radius:22px;padding:26px;border:1px solid rgba(70,130,180,.3);background:linear-gradient(160deg,rgba(70,130,180,.14),rgba(255,255,255,.03));box-shadow:0 16px 40px rgba(0,0,0,.16)}
+html[data-theme="light"] .contact-map-card{background:#fff;box-shadow:0 14px 34px rgba(11,28,44,.1)}
+.contact-map-card h3{margin:0 0 8px}.contact-map-card p{margin:0 0 18px;opacity:.85;line-height:1.55}
+.contact-map{width:100%;height:380px;border:0;border-radius:16px;display:block}
+@media(max-width:900px){.contact-form-map{grid-template-columns:1fr}.contact-map{height:320px}}
