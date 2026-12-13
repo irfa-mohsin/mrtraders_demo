@@ -1323,3 +1323,10 @@ html[data-theme="light"] .contact-map-card{background:#fff;box-shadow:0 14px 34p
 .contact-map-card h3{margin:0 0 8px}.contact-map-card p{margin:0 0 18px;opacity:.85;line-height:1.55}
 .contact-map{width:100%;height:380px;border:0;border-radius:16px;display:block}
 @media(max-width:900px){.contact-form-map{grid-template-columns:1fr}.contact-map{height:320px}}
+
+/* speed + responsive hardening (design unchanged) */
+html,body{overflow-x:hidden}
+img{max-width:100%;height:auto}
+.prod .ph img,.cat-tile img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(max-width:700px){.hero h1{font-size:2.15rem!important;line-height:1.08}.contact-title{font-size:2rem!important}h2.sec{font-size:1.7rem!important}.wrap{padding-inline:16px!important}}
+@media(max-width:380px){.hero h1{font-size:1.9rem!important}.btn{padding-inline:14px!important}}
