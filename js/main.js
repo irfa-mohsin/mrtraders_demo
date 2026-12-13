@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-28" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-29" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-28" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-29" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -997,39 +997,41 @@ function pageWhyUs(){
  +'</div></div></section>';
 }
 function pageContact(){
- return '<div class="page-hero"><div class="wrap"><p class="eyebrow2">Contact</p>'
- +'<h1>Let\'s light your facility.</h1>'
- +'<p class="lead">Order a sample, request a quote, or ask about a specific luminaire. '
- +'Build your quote list below, then copy or download the request to send to MR Traders.</p>'
- +'<div class="meta-row"><span>Call us: '+(SITE.phone||"to be added")+'</span><span>Visit us: '+(SITE.address||"address to be added")+'</span><span>Email us: '+(SITE.email||"to be added")+'</span></div>'
- +'<div class="why-grid contact-cards">'
- +[["Malik M. Riaz","0328-2100028 — WhatsApp for quotes and orders"],
-   ["Dealer & Bulk Rates","0328-2100028 — WhatsApp for dealer and bulk rates"],
-   ["Address","Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore"],
-   ["Opening Hours","9:00 AM to 5:00 PM"],
-   ["Email","info@mrtraders.com"],
-   ["WhatsApp","0328-2100028"]]
-  .map(function(c){return '<div class="why-card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';}).join("")
+ return '<section class="contact-hero"><div class="wrap contact-hero-grid">'
+ +'<div><p class="eyebrow2">Contact MR Traders</p><h1>Let\'s light your home, shop or factory.</h1>'
+ +'<p class="lead">Message us on WhatsApp for prices, dealer rates and bulk orders. We reply during opening hours, 9:00 AM to 5:00 PM.</p>'
+ +'<div class="contact-cta"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need MR Traders product details.")+'">Chat on WhatsApp</a>'
+ +'<a class="btn btn-amber" href="#/products">Explore products</a></div></div>'
+ +'<div class="contact-info-card"><h3>MR Traders</h3>'
+ +'<p><span>WhatsApp / Call</span><b>0328-2100028</b></p>'
+ +'<p><span>Contact Person</span><b>Malik M. Riaz</b></p>'
+ +'<p><span>Address</span><b>Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore</b></p>'
+ +'<p><span>Opening Hours</span><b>9:00 AM to 5:00 PM</b></p>'
+ +'<p><span>Email</span><b>info@mrtraders.com</b></p></div>'
+ +'</div></section>'
+ +'<section class="contact-main"><div class="wrap">'
+ +'<div class="contact-cards-new">'
+ +[["WhatsApp Us","0328-2100028","Fastest reply for prices and orders."],
+   ["Visit Us","Lahore (Ex-Godown)","Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore."],
+   ["Opening Hours","9:00 AM to 5:00 PM","Message anytime, replies in opening hours."],
+   ["Dealer & Bulk","0328-2100028","WhatsApp for dealer and bulk rates."]]
+  .map(function(c){return '<div class="contact-card-new"><span>'+c[0]+'</span><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div>';}).join("")
  +'</div>'
- +'</div></div>'
- +'<section><div class="wrap"><p class="eyebrow2">Talk to us</p><h2 class="sec">Contact Us Form</h2>'
- +'<p class="lead" style="margin-bottom:44px">Fill this form and send it on WhatsApp. We reply during opening hours, 9:00 AM to 5:00 PM.</p>'
- +'<div class="quote-grid"><div class="panel"><h3>Selected products</h3><div id="quoteItems">'+quoteItemsHTML()+'</div>'
+ +'<p class="eyebrow2" style="margin-top:64px">Send a message</p><h2 class="sec">Contact Us Form</h2>'
+ +'<p class="lead" style="margin-bottom:36px">Fill your name, phone, city and message. Your message opens in WhatsApp, ready to send to 0328-2100028.</p>'
+ +'<div class="quote-grid"><div class="panel contact-panel"><h3>Selected products</h3><div id="quoteItems">'+quoteItemsHTML()+'</div>'
  +'<div class="q-total"><span>Estimated total</span><b id="quoteTotal">'+fmt(quoteTotal())+'</b></div>'
- +'<p style="font-size:.85rem;color:var(--faint);margin:7px 0 0">Estimate uses guide prices. Final bulk pricing is confirmed in the quote reply.</p></div>'
- +'<div class="panel"><h3>Your details</h3><form id="quoteForm" novalidate><div class="form-grid">'
+ +'<p style="font-size:.85rem;color:var(--faint);margin:7px 0 0">Prices are confirmed on WhatsApp. Add products from the catalog, or just send a message.</p></div>'
+ +'<div class="panel contact-panel"><h3>Your details</h3><form id="quoteForm" novalidate><div class="form-grid">'
  +'<div><label for="fName">Name *</label><input id="fName" autocomplete="name" placeholder="Your name"></div>'
  +'<div><label for="fPhone">Phone / WhatsApp *</label><input id="fPhone" autocomplete="tel" inputmode="tel" placeholder="03xx-xxxxxxx"></div>'
  +'<div><label for="fCity">City</label><input id="fCity" autocomplete="address-level2" placeholder="e.g. Lahore"></div>'
- +'<div><label for="fType">Project type</label><select id="fType"><option>Home</option><option>Office / Shop</option>'
- +'<option>Factory / Warehouse</option><option>Outdoor / Street</option><option>Reseller / Bulk trade</option>'
- +'<option>OEM / Private label</option><option>Careers</option><option>Press / Media</option></select></div>'
- +'<div class="full"><label for="fNotes">Notes</label><textarea id="fNotes" rows="3" '
- +'placeholder="Anything we should know — site size, ceiling height, deadline, delivery city…"></textarea></div></div>'
- +'<div class="form-actions"><button class="btn btn-wa" type="button" id="waQuote">Send quote on WhatsApp</button>'
- +'<button class="btn btn-amber" type="button" id="copyQuote">Copy quote request</button>'
- +'<button class="btn btn-outline" type="button" id="downloadQuote">Download (.txt)</button>'
- +'<button class="btn btn-outline" type="button" id="printQuote">Print / Save PDF</button></div>'
+ +'<div><label for="fType">I am asking for</label><select id="fType"><option>Home</option><option>Office / Shop</option>'
+ +'<option>Factory / Warehouse</option><option>Outdoor / Street</option><option>Reseller / Bulk trade</option></select></div>'
+ +'<div class="full"><label for="fNotes">Message</label><textarea id="fNotes" rows="4" '
+ +'placeholder="Write your message — product, quantity, delivery city…"></textarea></div></div>'
+ +'<div class="form-actions"><button class="btn btn-wa" type="button" id="waQuote">Send on WhatsApp</button>'
+ +'<button class="btn btn-amber" type="button" id="copyQuote">Copy message</button></div>'
  +'<div class="status" id="quoteStatus" aria-live="polite"></div></form></div></div>'
  +'</div></section>';
 }
