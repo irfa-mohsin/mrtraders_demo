@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-34" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-35" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-34" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-35" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -508,13 +508,33 @@ function render(resetPage){
  render();
 }
 function pageProducts(){
- return shopShell("Shop by Category",
-  "Start with the kind of luminaire you need. Open a category for its full page, or <a href=\"#/applications\">shop by application</a> instead. Refine by wattage and warranty with the filters.",
-  "")
- +'<section style="padding-top:0"><div class="wrap"><p class="eyebrow2">Categories</p><h2 class="sec">All categories</h2>'
- +'<div class="cat-tiles">'+catTilesHTML("category")+'</div>'
- +'<div class="chips" style="margin-top:36px">'+[["LED Bulbs",5],["Ice Panels",3],["SMD Lights",2],["Flood Lights",4],["Fan Rods",1]].map(function(c){
-   return '<a href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need details about MR Traders "+c[0]+"")+'" target="_blank" rel="noopener" style="text-decoration:none"><span>'+c[0]+' ('+c[1]+')</span></a>';}).join("")+'</div>'
+ var items=[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — available in both 3000K and 6500K."],
+   ["LED Bulb","40W","In Stock","assets/client/bulb-40.jpg","40W LED bulb — for large rooms and shops."],
+   ["LED Bulb","30W","In Stock","assets/client/bulb-30.jpg","30W LED bulb — bright light, lower electricity bill."],
+   ["LED Bulb","20W","In Stock","assets/client/bulb-20.jpg","20W LED bulb — for home and office."],
+   ["LED Bulb","13W","In Stock","assets/client/bulb-13.jpg","13W LED bulb — for everyday use."],
+   ["Ice Panel","24W","In Stock","assets/client/ice-24.jpg","24W Ice Panel — clean, even light for ceilings."],
+   ["Ice Panel","18W","In Stock","assets/client/ice-18.jpg","18W Ice Panel — slim and energy saving."],
+   ["Ice Panel","12W","In Stock","assets/client/ice-12.jpg","12W Ice Panel — for small rooms."],
+   ["Glow SMD","7W","In Stock","assets/client/glow-7.jpg","Glow 7W SMD — ultra-slim ceiling light."],
+   ["Signature SMD","7W","In Stock","assets/client/signature-7.jpg","Signature 7W SMD — premium ceiling light."],
+   ["Flood Light","200W","In Stock","assets/client/flood-200.jpg","200W flood light — for factories, parking and security."],
+   ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — for outdoor and commercial use."],
+   ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — for gates and courtyards."],
+   ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — for homes and shop fronts."],
+   ["Fan Rod","15\"–120\"","Price list","assets/client/fan-rod.jpg","Fan rods in all sizes. Price list is given below."]];
+ var groups=[["LED Bulbs",0,5],["Ice Panels",5,8],["SMD Lights",8,10],["Flood Lights",10,14],["Fan Rods",14,15]];
+ return '<section class="contact-simple"><div class="wrap"><p class="eyebrow2">Our products</p>'
+ +'<h1 class="contact-title">MR Traders real products.</h1>'
+ +'<p class="lead" style="margin-bottom:12px">All 15 products in 5 categories. Chat on WhatsApp for price: <b>0328-2100028</b>.</p>'
+ +groups.map(function(g){
+   return '<h2 class="sec" style="margin-top:52px">'+g[0]+'</h2><div class="grid4 real-grid">'
+   +items.slice(g[1],g[2]).map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
+   +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
+   +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
+   +'<div class="actions"><a class="add real-inquire" target="_blank" rel="noopener" '
+   +'href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need the price of "+p[0]+" "+p[1]+".")+'">Chat on WhatsApp</a></div>'
+   +'</div></article>';}).join("")+'</div>';}).join("")
  +'</div></section>';
 }
 function pageCategory(id){
@@ -1107,7 +1127,7 @@ function render(){
  else if(parts[0]==="product"&&parts[1])html=pageProduct(parts[1]);
  else if(parts[0]==="projects"&&parts[1])html=pageProject(parts[1]);
  else if(parts[0]==="blog"&&parts[1])html=pagePost(parts[1]);
- else if(ROUTES[route]){html=ROUTES[route]();if(route==="products")baseList=PRODUCTS;}
+ else if(ROUTES[route]){html=ROUTES[route]();}
  else html=pageHome();
  setPageMeta(parts);
  renderChrome(TOPMAP[parts[0]||""]||"home");
