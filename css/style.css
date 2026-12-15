@@ -1345,3 +1345,9 @@ h1,h2.sec{text-wrap:balance}
 .real-card .ph.flip .flip-back{transform:rotateY(180deg)}
 .real-card:hover .ph.flip .flip-front{transform:rotateY(-180deg)}
 .real-card:hover .ph.flip .flip-back{transform:rotateY(0deg)}
+
+/* flip fix strong */
+.prod.real-card .ph.flip{aspect-ratio:1/1!important;background:#fff!important}
+.prod.real-card .ph.flip img{aspect-ratio:auto!important;object-fit:contain!important;background:#fff}
+.prod.real-card:hover .ph.flip img.flip-front{transform:rotateY(-180deg)!important}
+.prod.real-card:hover .ph.flip img.flip-back{transform:rotateY(0deg)!important}
