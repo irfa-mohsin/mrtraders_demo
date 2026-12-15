@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-36" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-37" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-36" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-37" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -314,7 +314,7 @@ function catTilesHTML(mode){
 function sustainHTML(){
  return '<section class="sustain center"><div class="wrap"><span class="tagpill">● Sustainability</span>'
  +'<h2>Brighter sites,<br>lighter bills.</h2>'
- +'<p class="lead">Efficient LED fixtures with clear specs and honest guide prices — cut the energy, keep the light. '
+ +'<p class="lead">Efficient LED fixtures with clear specs — cut the energy, keep the light. '
  +'That is the MR Traders approach for homes, offices, factories and streets.</p>'
  +'<p style="margin:36px 0 0"><a class="btn btn-white" href="#/go-green">Contact Us</a></p>'
  +'<div class="sus-cards">'
@@ -371,7 +371,7 @@ function pageHome(){
    ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — for outdoor and commercial use."],
    ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — for gates and courtyards."],
    ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — for homes and shop fronts."],
-   ["Fan Rod","15\"–120\"","Price list","assets/client/fan-rod.jpg","Fan rods in all sizes. Price list is given below."]]
+   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.jpg","Fan rods in all sizes, 15 inch to 120 inch."]]
   .map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
    +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
    +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
@@ -522,7 +522,7 @@ function pageProducts(){
    ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — for outdoor and commercial use."],
    ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — for gates and courtyards."],
    ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — for homes and shop fronts."],
-   ["Fan Rod","15\"–120\"","Price list","assets/client/fan-rod.jpg","Fan rods in all sizes. Price list is given below."]];
+   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.jpg","Fan rods in all sizes, 15 inch to 120 inch."]];
  var groups=[["LED Bulbs",0,5],["Ice Panels",5,8],["SMD Lights",8,10],["Flood Lights",10,14],["Fan Rods",14,15]];
  return '<section class="contact-simple"><div class="wrap"><p class="eyebrow2">Our products</p>'
  +'<h1 class="contact-title">MR Traders real products.</h1>'
@@ -651,7 +651,7 @@ function pageAbout(){
  +' &nbsp; LED LIGHTING · SHOWCASE + QUOTE · PAKISTAN</p>'
  +'<h1>Industrial LED Lighting, Specified Properly.</h1>'
  +'<p class="lead" style="margin-inline:auto">MR Traders supplies LED lighting for homes, offices, factories and streets across Pakistan — '
- +'with clear specs, open guide prices and bulk quotes without the runaround.</p>'
+ +'with clear specs and bulk quotes without the runaround.</p>'
  +'<div style="max-width:560px;margin:44px auto 0;text-align:left">'
  +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog","15 products · 5 categories"],
    ["Applications","Homes, shops and industry"],["Status","Live with real products"]]
@@ -664,12 +664,12 @@ function pageAbout(){
  +'<p style="color:var(--amber);font-weight:800">// Showcase + quote →</p></div>'
  +'<div><p class="eyebrow2">Who we are</p>'
  +'<p class="lead">MR Traders was set up with one conviction: buying LED lighting should start with <b style="color:var(--amber)">clear information</b>, '
- +'not sales pressure. Wattage, lumens, IP rating, warranty and a guide price on every product — compare properly before you spend a rupee.</p>'
+ +'not sales pressure. Wattage, lumens, IP rating, warranty and a price confirmed on WhatsApp — compare properly before you spend a rupee.</p>'
  +'<p class="lead" style="margin-top:18px">From a single shop to a full warehouse project, the same catalog serves homes, offices, '
  +'factories and streets — sized to the site, quoted in the open.</p></div></div>'
  +'<div class="grid4" style="margin-top:64px">'
- +[["Catalog","15","Asal products, premium pictures ke sath"],["Categories","5","LED Bulbs se Fan Rods tak"],
-   ["Warranty","3 yrs","Pro Series industrial cover"],["Pricing","Rs","Guide price on every product"]]
+ +[["Catalog","15","Real products with premium pictures"],["Categories","5","From LED Bulbs to Fan Rods"],
+   ["Warranty","3 yrs","Pro Series industrial cover"],["Pricing","Rs","Price confirmed on WhatsApp"]]
   .map(function(s){return '<div class="num-card"><p class="eyebrow2" style="margin-bottom:10px">'+s[0]+'</p>'
    +'<div class="big-num" style="font-size:2.6rem;font-weight:800;color:var(--amber)">'+s[1]+'</div><p style="margin-top:10px">'+s[2]+'</p></div>';}).join("")
  +'</div></div></section>'
@@ -678,7 +678,7 @@ function pageAbout(){
  +'<p class="lead" style="margin-bottom:44px">Clear information first, pressure never. That is the whole idea — and it shapes every page of this site.</p>'
  +'<div class="grid3">'
  +[["Specs before sales talk","Wattage, lumens, IP rating and warranty shown on every product — compare properly before you buy."],
-   ["Indicative prices, openly","Every item carries a guide price so a home buyer and a factory buyer both know the range before requesting a quote."],
+   ["Prices on WhatsApp","Message us on WhatsApp for the latest price, dealer rates and bulk orders."],
    ["Bulk quotes in minutes","Add products, set quantities, and send one clean quote request — for a single shop or a full warehouse."]]
   .map(function(x,i){return '<div class="num-card"><span class="no">0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>';}).join("")
  +'</div></div></section>'

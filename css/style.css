@@ -1330,3 +1330,11 @@ img{max-width:100%;height:auto}
 .prod .ph img,.cat-tile img{aspect-ratio:4/3;object-fit:cover;width:100%}
 @media(max-width:700px){.hero h1{font-size:2.15rem!important;line-height:1.08}.contact-title{font-size:2rem!important}h2.sec{font-size:1.7rem!important}.wrap{padding-inline:16px!important}}
 @media(max-width:380px){.hero h1{font-size:1.9rem!important}.btn{padding-inline:14px!important}}
+
+/* professional polish, confirmed images unchanged */
+.real-card{transition:transform .3s ease,box-shadow .3s ease}
+.real-card:hover{transform:translateY(-6px)}
+.real-card .ph img{transition:transform .45s ease}
+.real-card:hover .ph img{transform:scale(1.05)}
+.why-card{border-top:3px solid #4682b4}
+h1,h2.sec{text-wrap:balance}
