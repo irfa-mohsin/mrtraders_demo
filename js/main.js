@@ -17,8 +17,8 @@ contacts:[["Malik M. Riaz","0328-2100028"]]};
   window.fbq=function(){fbq.queue.push(arguments);};fbq.queue=[];
   fbq("init",SITE.metaPixel);fbq("track","PageView");}
 }catch(e){}})();
-var IMG={bulb:"assets/client/bulb-20.jpg",panel:"assets/client/ice-24.jpg",down:"assets/client/signature-7.jpg",tube:"assets/client/glow-7.jpg",
-flood:"assets/client/flood-200.jpg",street:"assets/client/flood-150.jpg",hero:"assets/client/flood-200.jpg"};
+var IMG={bulb:"assets/client/bulb-20.svg",panel:"assets/client/ice-24.svg",down:"assets/client/signature-7.svg",tube:"assets/client/glow-7.svg",
+flood:"assets/client/flood-200.svg",street:"assets/client/flood-150.svg",hero:"assets/client/flood-200.svg"};
 var GROUPS=[
  {id:"indoor",name:"Indoor Lighting",img:IMG.down,subs:"Panels · Pendants · Downlights · Track"},
  {id:"industrial",name:"Industrial Indoor",img:IMG.hero,subs:"High-Bay · Tri-Proof · Linear"},
@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-37" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-38" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-37" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-38" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -307,7 +307,7 @@ function catTilesHTML(mode){
   +'<h3>'+t.y+'-Year Warranty — '+t.name+'</h3><p>'+t.tag+' · '+t.desc+'</p></a>';}).join("")
   +'<a class="cat-tile" href="#/catalogs"><div class="ph"><img src="'+IMG.panel+'" alt="Catalogs" loading="lazy"></div>'
   +'<h3>Catalogs &amp; Spec Sheets</h3><p>Download the range brochures</p></a>';
- return [["LED Bulbs",5,"assets/client/bulb-50.jpg","13W – 50W"],["Ice Panels",3,"assets/client/ice-24.jpg","12W – 24W"],["SMD Lights",2,"assets/client/signature-7.jpg","Glow & Signature 7W"],["Flood Lights",4,"assets/client/flood-200.jpg","50W – 200W"],["Fan Rods",1,"assets/client/fan-rod.jpg","15 inch – 120 inch"]].map(function(g){
+ return [["LED Bulbs",5,"assets/client/bulb-50.svg","13W – 50W"],["Ice Panels",3,"assets/client/ice-24.svg","12W – 24W"],["SMD Lights",3,"assets/client/signature-7.svg","Glow & Signature 7W"],["Flood Lights",4,"assets/client/flood-200.svg","50W – 200W"],["Fan Rods",1,"assets/client/fan-rod.svg","15 inch – 120 inch"]].map(function(g){
   return '<a class="cat-tile" href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need details about MR Traders "+g[0]+"")+'" target="_blank" rel="noopener"><div class="ph"><img src="'+g[2]+'" alt="'+g[0]+'" loading="lazy"><span class="n">'+g[1]+'</span></div>'
   +'<h3>'+g[0]+'</h3><p>'+g[3]+'</p></a>';}).join("");
 }
@@ -357,21 +357,22 @@ function pageHome(){
  +'<p class="lead" style="margin-bottom:40px">The real range with real pictures. '
  +'Chat on WhatsApp for price.</p>'
  +'<div class="grid4 real-grid">'
- +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — available in both 3000K and 6500K."],
-   ["LED Bulb","40W","In Stock","assets/client/bulb-40.jpg","40W LED bulb — for large rooms and shops."],
-   ["LED Bulb","30W","In Stock","assets/client/bulb-30.jpg","30W LED bulb — bright light, lower electricity bill."],
-   ["LED Bulb","20W","In Stock","assets/client/bulb-20.jpg","20W LED bulb — for home and office."],
-   ["LED Bulb","13W","In Stock","assets/client/bulb-13.jpg","13W LED bulb — for everyday use."],
-   ["Ice Panel","24W","In Stock","assets/client/ice-24.jpg","24W Ice Panel — clean, even light for ceilings."],
-   ["Ice Panel","18W","In Stock","assets/client/ice-18.jpg","18W Ice Panel — slim and energy saving."],
-   ["Ice Panel","12W","In Stock","assets/client/ice-12.jpg","12W Ice Panel — for small rooms."],
-   ["Glow SMD","7W","In Stock","assets/client/glow-7.jpg","Glow 7W SMD — ultra-slim ceiling light."],
-   ["Signature SMD","7W","In Stock","assets/client/signature-7.jpg","Signature 7W SMD — premium ceiling light."],
-   ["Flood Light","200W","In Stock","assets/client/flood-200.jpg","200W flood light — for factories, parking and security."],
-   ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — for outdoor and commercial use."],
-   ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — for gates and courtyards."],
-   ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — for homes and shop fronts."],
-   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.jpg","Fan rods in all sizes, 15 inch to 120 inch."]]
+ +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.svg","50W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","40W","In Stock","assets/client/bulb-40.svg","40W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","30W","In Stock","assets/client/bulb-30.svg","30W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","20W","In Stock","assets/client/bulb-20.svg","20W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","13W","In Stock","assets/client/bulb-13.svg","13W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["Ice Panel","24W","In Stock","assets/client/ice-24.svg","SMD Moon Light Ice Panel 24W, 3000K/6500K, slim flush body, 1-year warranty."],
+   ["Ice Panel","18W","In Stock","assets/client/ice-18.svg","SMD Moon Light Ice Panel 18W, 3000K/6500K, slim flush body, 1-year warranty."],
+   ["Ice Panel","12W","In Stock","assets/client/ice-12.svg","SMD Moon Light Ice Panel 12W, 3000K/6500K, 3-inch cutout, slim flush body, 1-year warranty."],
+   ["Glow SMD","7W","In Stock","assets/client/glow-7.svg","MR Glow 7W slim downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 1-year warranty."],
+   ["Signature SMD","7W","In Stock","assets/client/signature-7.svg","MR Signature 7W deep downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 2-year warranty."],
+   ["COB Light","5W","New","assets/client/cob-5.svg","MR COB Light 5W, 480 lumens, 6500K, 2-inch cutout, slim flush body, 1-year warranty."],
+   ["Flood Light","200W","In Stock","assets/client/flood-200.svg","200W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Flood Light","150W","In Stock","assets/client/flood-150.svg","150W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Flood Light","100W","In Stock","assets/client/flood-100.svg","100W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Flood Light","50W","In Stock","assets/client/flood-50.svg","50W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.svg","Fan rods in all sizes, 15 inch to 120 inch."]]
   .map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
    +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
    +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
@@ -380,7 +381,7 @@ function pageHome(){
    +'</div></article>';}).join("")
  +'</div></div></section>'
  +'<div class="wrap"><div class="stats-strip">'
- +'<div class="stat"><b>15</b><span>Products listed</span></div>'
+ +'<div class="stat"><b>16</b><span>Products listed</span></div>'
  +'<div class="stat"><b>5</b><span>Product categories</span></div>'
  +'<div class="stat"><b>25,000+</b><span>Hours lifespan</span></div>'
  +'<div class="stat"><b>85~265V</b><span>Voltage range</span></div>'
@@ -508,25 +509,26 @@ function render(resetPage){
  render();
 }
 function pageProducts(){
- var items=[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.jpg","50W LED bulb — available in both 3000K and 6500K."],
-   ["LED Bulb","40W","In Stock","assets/client/bulb-40.jpg","40W LED bulb — for large rooms and shops."],
-   ["LED Bulb","30W","In Stock","assets/client/bulb-30.jpg","30W LED bulb — bright light, lower electricity bill."],
-   ["LED Bulb","20W","In Stock","assets/client/bulb-20.jpg","20W LED bulb — for home and office."],
-   ["LED Bulb","13W","In Stock","assets/client/bulb-13.jpg","13W LED bulb — for everyday use."],
-   ["Ice Panel","24W","In Stock","assets/client/ice-24.jpg","24W Ice Panel — clean, even light for ceilings."],
-   ["Ice Panel","18W","In Stock","assets/client/ice-18.jpg","18W Ice Panel — slim and energy saving."],
-   ["Ice Panel","12W","In Stock","assets/client/ice-12.jpg","12W Ice Panel — for small rooms."],
-   ["Glow SMD","7W","In Stock","assets/client/glow-7.jpg","Glow 7W SMD — ultra-slim ceiling light."],
-   ["Signature SMD","7W","In Stock","assets/client/signature-7.jpg","Signature 7W SMD — premium ceiling light."],
-   ["Flood Light","200W","In Stock","assets/client/flood-200.jpg","200W flood light — for factories, parking and security."],
-   ["Flood Light","150W","In Stock","assets/client/flood-150.jpg","150W flood light — for outdoor and commercial use."],
-   ["Flood Light","100W","In Stock","assets/client/flood-100.jpg","100W flood light — for gates and courtyards."],
-   ["Flood Light","50W","In Stock","assets/client/flood-50.jpg","50W flood light — for homes and shop fronts."],
-   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.jpg","Fan rods in all sizes, 15 inch to 120 inch."]];
- var groups=[["LED Bulbs",0,5],["Ice Panels",5,8],["SMD Lights",8,10],["Flood Lights",10,14],["Fan Rods",14,15]];
+ var items=[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.svg","50W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","40W","In Stock","assets/client/bulb-40.svg","40W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","30W","In Stock","assets/client/bulb-30.svg","30W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","20W","In Stock","assets/client/bulb-20.svg","20W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["LED Bulb","13W","In Stock","assets/client/bulb-13.svg","13W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
+   ["Ice Panel","24W","In Stock","assets/client/ice-24.svg","SMD Moon Light Ice Panel 24W, 3000K/6500K, slim flush body, 1-year warranty."],
+   ["Ice Panel","18W","In Stock","assets/client/ice-18.svg","SMD Moon Light Ice Panel 18W, 3000K/6500K, slim flush body, 1-year warranty."],
+   ["Ice Panel","12W","In Stock","assets/client/ice-12.svg","SMD Moon Light Ice Panel 12W, 3000K/6500K, 3-inch cutout, slim flush body, 1-year warranty."],
+   ["Glow SMD","7W","In Stock","assets/client/glow-7.svg","MR Glow 7W slim downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 1-year warranty."],
+   ["Signature SMD","7W","In Stock","assets/client/signature-7.svg","MR Signature 7W deep downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 2-year warranty."],
+   ["COB Light","5W","New","assets/client/cob-5.svg","MR COB Light 5W, 480 lumens, 6500K, 2-inch cutout, slim flush body, 1-year warranty."],
+   ["Flood Light","200W","In Stock","assets/client/flood-200.svg","200W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Flood Light","150W","In Stock","assets/client/flood-150.svg","150W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Flood Light","100W","In Stock","assets/client/flood-100.svg","100W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Flood Light","50W","In Stock","assets/client/flood-50.svg","50W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
+   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.svg","Fan rods in all sizes, 15 inch to 120 inch."]];
+ var groups=[["LED Bulbs",0,5],["Ice Panels",5,8],["SMD Lights",8,11],["Flood Lights",11,15],["Fan Rods",15,16]];
  return '<section class="contact-simple"><div class="wrap"><p class="eyebrow2">Our products</p>'
  +'<h1 class="contact-title">MR Traders real products.</h1>'
- +'<p class="lead" style="margin-bottom:12px">All 15 products in 5 categories. Chat on WhatsApp for price: <b>0328-2100028</b>.</p>'
+ +'<p class="lead" style="margin-bottom:12px">All 16 products in 5 categories. Chat on WhatsApp for price: <b>0328-2100028</b>.</p>'
  +groups.map(function(g){
    return '<h2 class="sec" style="margin-top:52px">'+g[0]+'</h2><div class="grid4 real-grid">'
    +items.slice(g[1],g[2]).map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
@@ -653,7 +655,7 @@ function pageAbout(){
  +'<p class="lead" style="margin-inline:auto">MR Traders supplies LED lighting for homes, offices, factories and streets across Pakistan — '
  +'with clear specs and bulk quotes without the runaround.</p>'
  +'<div style="max-width:560px;margin:44px auto 0;text-align:left">'
- +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog","15 products · 5 categories"],
+ +[["Focus","LED lighting — indoor, industrial, outdoor"],["Catalog","16 products · 5 categories"],
    ["Applications","Homes, shops and industry"],["Status","Live with real products"]]
   .map(function(r){return '<div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)">'
    +'<span style="font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join("")
