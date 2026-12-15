@@ -232,7 +232,7 @@ function renderChrome(route){
  var top=route.split("/")[0]||"home";
  function act(name){return top===name?' class="nav-item active"':' class="nav-item"';}
  el("siteNav").innerHTML=
-  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-38" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
+  '<a class="logo" href="#/" aria-label="MR Traders home"><img class="logo-img" src="assets/client/logo.svg?v=20261212-39" alt="MR Traders logo"><span><b>MR Traders</b><small>LED Lighting</small></span></a>'
   +'<span class="logo-sep"></span><span class="logo-tag"><span>Light Smart</span><br>Save More</span>'
   +'<nav class="nav-links" aria-label="Main">'
   +'<div'+act("home")+'><a href="#/">Home</a></div>'
@@ -260,7 +260,7 @@ function renderChrome(route){
   if(location.hash==="#/products")render();else location.hash="#/products";}});
  syncQuoteBadge();syncCompareBar();
  el("siteFooter").innerHTML='<div class="wrap"><div class="foot">'
-  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-38" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
+  +'<div><img class="footer-logo" src="assets/client/logo.svg?v=20261212-39" alt="MR Traders logo"><h3>MR Traders</h3><p>LED lights for homes, shops and factories. Simple details, honest guidance and quick quotes on WhatsApp.</p>'
   +'<p style="margin-top:18px">Malik M. Riaz: <b style="color:#fff">0328-2100028</b><br>Email: <b style="color:#fff">'+(SITE.email||"to be added")+'</b><br>Address: <b style="color:#fff">'+(SITE.address||"to be added")+'</b></p></div>'
   +'<nav class="foot-links" aria-label="Company"><h4>Company</h4><a href="#/">Home</a><a href="#/about">About</a><a href="#/why-us">Why Us</a><a href="#/contact">Contact</a></nav>'
   +'<nav class="foot-links" aria-label="Products"><h4>Our Products</h4><a href="#/products">LED Bulbs</a><a href="#/products">Ice Panels</a><a href="#/products">SMD Lights</a><a href="#/products">Flood Lights</a><a href="#/products">Fan Rods</a></nav>'
@@ -307,7 +307,7 @@ function catTilesHTML(mode){
   +'<h3>'+t.y+'-Year Warranty — '+t.name+'</h3><p>'+t.tag+' · '+t.desc+'</p></a>';}).join("")
   +'<a class="cat-tile" href="#/catalogs"><div class="ph"><img src="'+IMG.panel+'" alt="Catalogs" loading="lazy"></div>'
   +'<h3>Catalogs &amp; Spec Sheets</h3><p>Download the range brochures</p></a>';
- return [["LED Bulbs",5,"assets/client/bulb-50.svg","13W – 50W"],["Ice Panels",3,"assets/client/ice-24.svg","12W – 24W"],["SMD Lights",3,"assets/client/signature-7.svg","Glow & Signature 7W"],["Flood Lights",4,"assets/client/flood-200.svg","50W – 200W"],["Fan Rods",1,"assets/client/fan-rod.svg","15 inch – 120 inch"]].map(function(g){
+ return [["LED Bulbs",5,"assets/client/bulb-50.svg","13W – 50W","assets/client/bulb-50-box.svg"],["Ice Panels",3,"assets/client/ice-24.svg","12W – 24W"],["SMD Lights",3,"assets/client/signature-7.svg","Glow & Signature 7W","assets/client/signature-7-box.svg"],["Flood Lights",4,"assets/client/flood-200.svg","50W – 200W","assets/client/flood-200-box.svg"],["Fan Rods",1,"assets/client/fan-rod.svg","15 inch – 120 inch","assets/client/fan-rod.svg"]].map(function(g){
   return '<a class="cat-tile" href="https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent("Hello, I need details about MR Traders "+g[0]+"")+'" target="_blank" rel="noopener"><div class="ph"><img src="'+g[2]+'" alt="'+g[0]+'" loading="lazy"><span class="n">'+g[1]+'</span></div>'
   +'<h3>'+g[0]+'</h3><p>'+g[3]+'</p></a>';}).join("");
 }
@@ -357,23 +357,23 @@ function pageHome(){
  +'<p class="lead" style="margin-bottom:40px">The real range with real pictures. '
  +'Chat on WhatsApp for price.</p>'
  +'<div class="grid4 real-grid">'
- +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.svg","50W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","40W","In Stock","assets/client/bulb-40.svg","40W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","30W","In Stock","assets/client/bulb-30.svg","30W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","20W","In Stock","assets/client/bulb-20.svg","20W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","13W","In Stock","assets/client/bulb-13.svg","13W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["Ice Panel","24W","In Stock","assets/client/ice-24.svg","SMD Moon Light Ice Panel 24W, 3000K/6500K, slim flush body, 1-year warranty."],
-   ["Ice Panel","18W","In Stock","assets/client/ice-18.svg","SMD Moon Light Ice Panel 18W, 3000K/6500K, slim flush body, 1-year warranty."],
-   ["Ice Panel","12W","In Stock","assets/client/ice-12.svg","SMD Moon Light Ice Panel 12W, 3000K/6500K, 3-inch cutout, slim flush body, 1-year warranty."],
-   ["Glow SMD","7W","In Stock","assets/client/glow-7.svg","MR Glow 7W slim downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 1-year warranty."],
-   ["Signature SMD","7W","In Stock","assets/client/signature-7.svg","MR Signature 7W deep downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 2-year warranty."],
-   ["COB Light","5W","New","assets/client/cob-5.svg","MR COB Light 5W, 480 lumens, 6500K, 2-inch cutout, slim flush body, 1-year warranty."],
-   ["Flood Light","200W","In Stock","assets/client/flood-200.svg","200W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Flood Light","150W","In Stock","assets/client/flood-150.svg","150W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Flood Light","100W","In Stock","assets/client/flood-100.svg","100W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Flood Light","50W","In Stock","assets/client/flood-50.svg","50W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.svg","Fan rods in all sizes, 15 inch to 120 inch."]]
-  .map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
+ +[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.svg","50W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-50-box.svg"],
+   ["LED Bulb","40W","In Stock","assets/client/bulb-40.svg","40W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-40-box.svg"],
+   ["LED Bulb","30W","In Stock","assets/client/bulb-30.svg","30W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-30-box.svg"],
+   ["LED Bulb","20W","In Stock","assets/client/bulb-20.svg","20W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-20-box.svg"],
+   ["LED Bulb","13W","In Stock","assets/client/bulb-13.svg","13W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-13-box.svg"],
+   ["Ice Panel","24W","In Stock","assets/client/ice-24-simple.svg","SMD Moon Light Ice Panel 24W, 3000K/6500K, slim flush body, 1-year warranty.","assets/client/ice-24.svg"],
+   ["Ice Panel","18W","In Stock","assets/client/ice-18-simple.svg","SMD Moon Light Ice Panel 18W, 3000K/6500K, slim flush body, 1-year warranty.","assets/client/ice-18.svg"],
+   ["Ice Panel","12W","In Stock","assets/client/ice-12-simple.svg","SMD Moon Light Ice Panel 12W, 3000K/6500K, 3-inch cutout, slim flush body, 1-year warranty.","assets/client/ice-12.svg"],
+   ["Glow SMD","7W","In Stock","assets/client/glow-7.svg","MR Glow 7W slim downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 1-year warranty.","assets/client/glow-7-box.svg"],
+   ["Signature SMD","7W","In Stock","assets/client/signature-7.svg","MR Signature 7W deep downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 2-year warranty.","assets/client/signature-7-box.svg"],
+   ["COB Light","5W","New","assets/client/cob-5.svg","MR COB Light 5W, 480 lumens, 6500K, 2-inch cutout, slim flush body, 1-year warranty.","assets/client/cob-5-box.svg"],
+   ["Flood Light","200W","In Stock","assets/client/flood-200.svg","200W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-200-box.svg"],
+   ["Flood Light","150W","In Stock","assets/client/flood-150.svg","150W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-150-box.svg"],
+   ["Flood Light","100W","In Stock","assets/client/flood-100.svg","100W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-100-box.svg"],
+   ["Flood Light","50W","In Stock","assets/client/flood-50.svg","50W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-50-box.svg"],
+   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.svg","Fan rods in all sizes, 15 inch to 120 inch.","assets/client/fan-rod.svg"]]
+  .map(function(p){return '<article class="prod real-card"><div class="ph flip"><img class="flip-front" src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async"><img class="flip-back" src="'+(p[5]||p[3])+'" alt="'+p[0]+' '+p[1]+' box" loading="lazy" decoding="async">'
    +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
    +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
    +'<div class="actions"><a class="add real-inquire" target="_blank" rel="noopener" '
@@ -509,29 +509,29 @@ function render(resetPage){
  render();
 }
 function pageProducts(){
- var items=[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.svg","50W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","40W","In Stock","assets/client/bulb-40.svg","40W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","30W","In Stock","assets/client/bulb-30.svg","30W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","20W","In Stock","assets/client/bulb-20.svg","20W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["LED Bulb","13W","In Stock","assets/client/bulb-13.svg","13W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty."],
-   ["Ice Panel","24W","In Stock","assets/client/ice-24.svg","SMD Moon Light Ice Panel 24W, 3000K/6500K, slim flush body, 1-year warranty."],
-   ["Ice Panel","18W","In Stock","assets/client/ice-18.svg","SMD Moon Light Ice Panel 18W, 3000K/6500K, slim flush body, 1-year warranty."],
-   ["Ice Panel","12W","In Stock","assets/client/ice-12.svg","SMD Moon Light Ice Panel 12W, 3000K/6500K, 3-inch cutout, slim flush body, 1-year warranty."],
-   ["Glow SMD","7W","In Stock","assets/client/glow-7.svg","MR Glow 7W slim downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 1-year warranty."],
-   ["Signature SMD","7W","In Stock","assets/client/signature-7.svg","MR Signature 7W deep downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 2-year warranty."],
-   ["COB Light","5W","New","assets/client/cob-5.svg","MR COB Light 5W, 480 lumens, 6500K, 2-inch cutout, slim flush body, 1-year warranty."],
-   ["Flood Light","200W","In Stock","assets/client/flood-200.svg","200W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Flood Light","150W","In Stock","assets/client/flood-150.svg","150W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Flood Light","100W","In Stock","assets/client/flood-100.svg","100W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Flood Light","50W","In Stock","assets/client/flood-50.svg","50W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS."],
-   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.svg","Fan rods in all sizes, 15 inch to 120 inch."]];
+ var items=[["LED Bulb","50W","3000K / 6500K","assets/client/bulb-50.svg","50W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-50-box.svg"],
+   ["LED Bulb","40W","In Stock","assets/client/bulb-40.svg","40W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-40-box.svg"],
+   ["LED Bulb","30W","In Stock","assets/client/bulb-30.svg","30W High-Lumen LED Bulb, E27 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-30-box.svg"],
+   ["LED Bulb","20W","In Stock","assets/client/bulb-20.svg","20W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-20-box.svg"],
+   ["LED Bulb","13W","In Stock","assets/client/bulb-13.svg","13W LED Bulb, E27/B22 base, 3000K/6500K, aluminium heat sink, PF >0.90, 1-year warranty.","assets/client/bulb-13-box.svg"],
+   ["Ice Panel","24W","In Stock","assets/client/ice-24-simple.svg","SMD Moon Light Ice Panel 24W, 3000K/6500K, slim flush body, 1-year warranty.","assets/client/ice-24.svg"],
+   ["Ice Panel","18W","In Stock","assets/client/ice-18-simple.svg","SMD Moon Light Ice Panel 18W, 3000K/6500K, slim flush body, 1-year warranty.","assets/client/ice-18.svg"],
+   ["Ice Panel","12W","In Stock","assets/client/ice-12-simple.svg","SMD Moon Light Ice Panel 12W, 3000K/6500K, 3-inch cutout, slim flush body, 1-year warranty.","assets/client/ice-12.svg"],
+   ["Glow SMD","7W","In Stock","assets/client/glow-7.svg","MR Glow 7W slim downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 1-year warranty.","assets/client/glow-7-box.svg"],
+   ["Signature SMD","7W","In Stock","assets/client/signature-7.svg","MR Signature 7W deep downlight, 595 lumens, 3000K/4000K/6500K, 3-inch cutout, 2-year warranty.","assets/client/signature-7-box.svg"],
+   ["COB Light","5W","New","assets/client/cob-5.svg","MR COB Light 5W, 480 lumens, 6500K, 2-inch cutout, slim flush body, 1-year warranty.","assets/client/cob-5-box.svg"],
+   ["Flood Light","200W","In Stock","assets/client/flood-200.svg","200W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-200-box.svg"],
+   ["Flood Light","150W","In Stock","assets/client/flood-150.svg","150W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-150-box.svg"],
+   ["Flood Light","100W","In Stock","assets/client/flood-100.svg","100W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-100-box.svg"],
+   ["Flood Light","50W","In Stock","assets/client/flood-50.svg","50W Heavy Duty Flood Light, IP66, die-cast aluminium, toughened glass, surge protection, CE/RoHS.","assets/client/flood-50-box.svg"],
+   ["Fan Rod","15\"–120\"","In Stock","assets/client/fan-rod.svg","Fan rods in all sizes, 15 inch to 120 inch.","assets/client/fan-rod.svg"]];
  var groups=[["LED Bulbs",0,5],["Ice Panels",5,8],["SMD Lights",8,11],["Flood Lights",11,15],["Fan Rods",15,16]];
  return '<section class="contact-simple"><div class="wrap"><p class="eyebrow2">Our products</p>'
  +'<h1 class="contact-title">MR Traders real products.</h1>'
  +'<p class="lead" style="margin-bottom:12px">All 16 products in 5 categories. Chat on WhatsApp for price: <b>0328-2100028</b>.</p>'
  +groups.map(function(g){
    return '<h2 class="sec" style="margin-top:52px">'+g[0]+'</h2><div class="grid4 real-grid">'
-   +items.slice(g[1],g[2]).map(function(p){return '<article class="prod real-card"><div class="ph"><img src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async">'
+   +items.slice(g[1],g[2]).map(function(p){return '<article class="prod real-card"><div class="ph flip"><img class="flip-front" src="'+p[3]+'" alt="'+p[0]+' '+p[1]+'" loading="lazy" decoding="async"><img class="flip-back" src="'+(p[5]||p[3])+'" alt="'+p[0]+' '+p[1]+' box" loading="lazy" decoding="async">'
    +'<span class="best-badge">'+p[2]+'</span></div><div class="body"><span class="cat">85~265V · '+p[1]+'</span>'
    +'<h3>'+p[0]+'</h3><p class="real-desc">'+p[4]+'</p>'
    +'<div class="actions"><a class="add real-inquire" target="_blank" rel="noopener" '
