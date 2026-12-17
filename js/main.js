@@ -6,6 +6,10 @@ var SITE = {
   address: "Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore",
   hours: "9:00 AM to 5:00 PM",
   contactName: "Malik M. Riaz",
+  contacts: [
+    { name: "Malik M. Riaz", phone: "0321-4068093", wa: "923214068093" },
+    { name: "Malik M. Shahbaz", phone: "0321-4887973", wa: "923214887973" }
+  ],
   ga4: "", metaPixel: ""
 };
 /* Analytics load only when real IDs are filled in above. */
@@ -277,7 +281,10 @@ function renderChrome(top) {
     + catLinks(["flood-lights", "fan-rods"])
     + '<a href="#/catalogue">E-Catalogue 2026</a><a href="#/faq">FAQ</a></nav>'
     + '<div class="foot-contact"><h4>Contact Us</h4>'
-    + "<div>" + esc(SITE.contactName) + ": <b>" + SITE.phone + "</b></div>"
+    + SITE.contacts.map(function (c) {
+        return "<div>" + esc(c.name) + ': <b><a href="https://wa.me/' + c.wa
+          + '" target="_blank" rel="noopener">' + c.phone + "</a></b></div>";
+      }).join("")
     + '<div>Email: <b><a href="mailto:' + SITE.email + '">' + SITE.email + "</a></b></div>"
     + "<div>Address: <b>" + esc(SITE.address) + "</b></div>"
     + "<div>Hours: <b>" + SITE.hours + "</b></div></div>"
@@ -649,8 +656,11 @@ function pageContact() {
     + '<div class="panel"><h3>Visit or Call Us</h3>'
     + '<p class="sub">Factory and wholesale enquiries are welcome during opening hours.</p>'
     + '<div class="contact-lines">'
-    + "<div><span class=\"ic\">" + ICONS.phone + "</span><div><b>" + esc(SITE.contactName)
-    + "</b><span>" + SITE.phone + " (call and WhatsApp)</span></div></div>"
+    + SITE.contacts.map(function (c) {
+        return "<div><span class=\"ic\">" + ICONS.phone + "</span><div><b>" + esc(c.name)
+          + '</b><span><a href="https://wa.me/' + c.wa + '" target="_blank" rel="noopener">'
+          + c.phone + "</a> (call and WhatsApp)</span></div></div>";
+      }).join("")
     + "<div><span class=\"ic\">" + ICONS.mail + "</span><div><b>Email</b><span>"
     + '<a href="mailto:' + SITE.email + '">' + SITE.email + "</a></span></div></div>"
     + "<div><span class=\"ic\">" + ICONS.pin + "</span><div><b>Address</b><span>"
