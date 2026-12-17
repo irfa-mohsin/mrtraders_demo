@@ -3,19 +3,13 @@
 ## Layout
 
 ```
-mrtraders_demo/
-├── index.html              # Page shell only: head, fonts, nav, app root, footer
+├── index.html              # Page shell: head/meta, header, app root, footer, floating buttons
 ├── css/
-│   └── style.css           # All site styles (43 KB)
+│   └── style.css           # All site styles (clean light theme)
 ├── js/
-│   ├── main.js             # App logic: catalog data, pages, filters, quote builder, calculator, 3D stage
-│   └── vendor/
-│       └── three.min.js    # Three.js library for the 3D product stage
+│   └── main.js             # Catalogue data (16 real products), pages, shop filter, router, chat assistant
 ├── assets/
-│   └── images/             # Product and hero images (no data URIs in code)
-│       ├── bulb.webp, panel.webp, down.jpeg, tube.webp, flood.jpeg, street.webp, hero.webp
-│       ├── mr-01.webp … mr-20.jpeg   # Site images, incl. 13 real MR product photos
-│       └── WhatsApp Image … .jpeg    # Original user-supplied photos (17 unique, 6 duplicates)
+│   └── client/             # Logo, product photo pairs (simple + box), catalogue cover
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
@@ -25,39 +19,35 @@ mrtraders_demo/
     └── DEPLOYMENT.md
 ```
 
-One concern per folder, like a professional project: HTML in the root, styles in
-`css/`, scripts in `js/` (third-party code in `js/vendor/`), images in
-`assets/images/`, and documentation in `docs/`. Nothing is inlined into
-`index.html` any more — it only links `css/style.css`, `js/vendor/three.min.js`
-and `js/main.js`.
+One concern per folder: HTML in the root, styles in `css/`, scripts in
+`js/`, client images in `assets/client/`, documentation in `docs/`.
+Product images are base64-wrapped SVG files so they can be pushed as text.
 
 ## Page map
 
-All pages are hash-routed from `js/main.js`, in the MR Traders dark / amber theme.
+All pages are hash-routed from `js/main.js`.
 
-| Page | Purpose |
+| Route | Page |
 | --- | --- |
-| Home | Hero with 3D stage, stats, sectors, catalog tabs, origin, results, featured categories, sustainability, FAQ |
-| Products | Shop with filters, search and sort (31 sample products) |
-| Product detail | Specs, guide price, 3D viewer, Add to Quote |
-| Applications | 16 application pages (home, office, factory, warehouse, street, etc.) |
-| Warranty | 3 warranty-tier pages |
-| About | Brand story and origin |
-| Our Clients | Client showcase |
-| OEM Partnership | OEM / private-label programme |
-| Certifications | Standards and certifications |
-| Careers | Open roles |
-| Go Green Go Smart | Sustainability + savings calculator |
-| Projects | Projects + case pages |
-| Catalogs | Downloadable catalogs |
-| Blog | Articles |
-| Press | Press releases |
-| Contact | Quote builder + enquiry form |
+| `#/` | Home: split hero, e-catalogue band, categories, advantages, colour guide, benefits, solutions, full product grid, detailed categories, quality stats, FAQ preview |
+| `#/shop` | Shop: all 16 products with category filter |
+| `#/shop/<category>` | Shop filtered to one category (led-bulbs, ice-panels, smd-lights, flood-lights, fan-rods) |
+| `#/product/<id>` | Product detail: flip photo, spec table, WhatsApp quote button, related products |
+| `#/about` | About MR Traders, advantages, quality stats |
+| `#/catalogue` | E-Catalogue 2026 cover, WhatsApp request, category lineup |
+| `#/faq` | Frequently asked questions |
+| `#/contact` | Quote steps, WhatsApp contact form, contact details, map |
+
+Older routes from the previous design (products, specifications, why-us,
+catalogs, etc.) redirect to the matching new page.
 
 ## Key components
 
-- **3D stage** — hero product viewer, drag to rotate, tab switching syncs specs / price
-- **Catalog** — segmented filters, live result count, labeled spec grid (Power / Brightness / Warranty), In-quote badge
-- **Quote builder** — sticky quote bar, quantity controls, copy / download quote
-- **Calculator** — savings estimate from old lighting vs LED
-- **Comparison slider** — before / after lighting
+- **Hover-flip cards** — simple product photo normally, packaging photo on
+  hover/focus; ice panels show the plain white panel first
+- **WhatsApp quoting** — no prices on site; every product, the header quote
+  button, the catalogue band and the contact form open WhatsApp to
+  0328-2100028 with a prefilled message
+- **Ask MR Traders assistant** — small chat panel above the WhatsApp button
+  with quick answers on products, warranty, catalogue and bulk orders
+- **Floating buttons** — WhatsApp bottom-right, back-to-top bottom-left

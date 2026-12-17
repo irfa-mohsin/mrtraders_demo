@@ -8,7 +8,7 @@ python3 -m http.server 8000
 ```
 
 Opening `index.html` directly also works, but serving locally is recommended
-so Google Fonts and the 3D stage load reliably.
+so Google Fonts and the product images load reliably.
 
 ## GitHub Pages
 
@@ -24,10 +24,9 @@ Works on Netlify, Vercel, Cloudflare Pages and ordinary shared hosting.
 
 ## Before launch checklist
 
-- [ ] Replace the 31 sample products with real products, specs and prices
-- [ ] Replace the placeholder phone, email and address
-- [ ] Set the real warranty tiers (3 / 5 / 10 years)
-- [ ] Add real client logos, projects and case studies
-- [ ] Add favicon, meta description and social sharing image
-- [ ] Test the quote copy / download buttons and the contact form end to end
-- [ ] Test the 3D drag-to-rotate on desktop and mobile
+- [ ] Confirm the 16 catalogue products, specs and warranty details are current
+- [ ] Confirm phone (0328-2100028), email and address shown on the site
+- [ ] Confirm no prices appear anywhere on the site (quotes are on WhatsApp)
+- [ ] Check favicon, meta description and social sharing image
+- [ ] Test every WhatsApp button and the contact form end to end
+- [ ] Test hover-flip cards and the mobile menu on desktop and mobile

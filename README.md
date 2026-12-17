@@ -1,59 +1,59 @@
-# MR Traders — Premium LED Lighting in Pakistan
+# MR Traders — LED Lights in Lahore, Pakistan
 
-> Showcase + Quote demo website for MR Traders, a Pakistan LED lighting brand.
-> Better than the reference sites in design, clarity and speed — with an interactive 3D product stage.
+Clean light storefront for MR Traders: the real 16-product catalogue range
+(LED bulbs, SMD Moon Light ice panels, Signature/Glow SMD downlights, COB
+light, IP66 flood lights and fan rods), with quotes handled on WhatsApp.
 
-**Live demo:** open `index.html` in a browser, or serve the repo root with any static host / GitHub Pages.
+**Live site:** https://irfa-mohsin.github.io/mrtraders_demo/
+(or open `index.html` / serve the repo root with any static host.)
 
 ## Features
 
-- **Interactive 3D product stage** — drag to rotate High-Bay, Flood, Bulb and Panel; specs, price and Add to Quote sync from the stage
-- **Product shop** — 31 sample products with filters, search and sort by category, application, wattage, price and warranty
-- **Product detail pages** — specs, guide price, 3D viewer and Add to Quote
-- **Quote builder** — add items, set quantities, copy or download the quote, then send it from the Contact page
-- **Savings calculator** — old lighting vs LED, yearly saving estimate
-- **Before / after light comparison slider**
-- **Full site structure** — Home, Products, Applications, Warranty, About, Clients, OEM Partnership, Certifications, Careers, Go Green Go Smart, Projects, Catalogs, Blog, Press and Contact
+- **Home** — split hero, e-catalogue band, main categories, advantages,
+  3000K/4000K/6500K colour guide, benefits, Residential / Commercial /
+  Industrial solutions, full product grid, quality stats and FAQ preview
+- **Hover-flip product cards** — simple product photo normally, packaging
+  photo on hover (ice panels show the plain white panel first)
+- **Shop** — all 16 products with category filter; product detail pages with
+  full specs and a WhatsApp quote button (no prices published; pricing
+  depends on quantity and project)
+- **Catalogue page** — MR Traders E-Catalogue 2026 cover with a WhatsApp
+  request button for the full file
+- **About, FAQ, Contact** — contact form opens WhatsApp; map pins
+  Canal Road, Naya Pull, Tajpura, Lahore
+- **Floating buttons** — WhatsApp chat, Ask MR Traders assistant, back-to-top
 - **Responsive** — desktop and mobile, no horizontal overflow
-- **Fonts** — Sora (headings), Manrope (body), IBM Plex Mono (specs / labels)
 
 ## Tech stack
 
-- HTML5, CSS3, JavaScript (no build step, no backend)
-- 3D product stage (WebGL / canvas)
-- Google Fonts: Sora, Manrope, IBM Plex Mono
+- HTML5, CSS3, JavaScript (no build step, no backend, hash-routed SPA)
+- Google Fonts: Archivo (headings), Manrope (body)
+- Product images in `assets/client/` as base64-wrapped SVG files
 
 ## Project structure
 
 ```
-mrtraders_demo/
-├── index.html              # Page shell only
+├── index.html              # Page shell: head/meta, header, app root, footer, floating buttons
 ├── css/
-│   └── style.css           # All site styles
+│   └── style.css           # All site styles (light theme)
 ├── js/
-│   ├── main.js             # App logic, catalog, pages, quote builder, 3D stage
-│   └── vendor/
-│       └── three.min.js    # Three.js for the 3D product stage
+│   └── main.js             # Catalogue data, pages, shop filter, router, chat assistant
 ├── assets/
-│   └── images/             # hero, bulb, panel, down, tube, flood, street
-├── README.md               # This file
-├── LICENSE                 # MIT License
-├── CONTRIBUTING.md         # How to contribute
+│   └── client/             # Logo, product photo pairs, catalogue cover
+├── README.md
+├── LICENSE
+├── CONTRIBUTING.md
 ├── .gitignore
 └── docs/
     ├── STRUCTURE.md        # Repo layout and page map
     └── DEPLOYMENT.md       # How to run and deploy
 ```
 
-See [docs/STRUCTURE.md](docs/STRUCTURE.md) for the full page map.
+See [docs/STRUCTURE.md](docs/STRUCTURE.md) for the page map.
 
 ## Quick start
 
 ```bash
-# Option 1: open directly
-open index.html
-
-# Option 2: serve locally (recommended, for fonts and 3D)
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
@@ -61,14 +61,14 @@ python3 -m http.server 8000
 ## Deployment
 
 - **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / `/ (root)`
-- **Any static host:** upload `index.html` to the web root (Netlify, Vercel, Cloudflare Pages, shared hosting)
+- **Any static host:** upload the repo root (Netlify, Vercel, Cloudflare Pages)
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Status
+## Contact shown on site
 
-Sample demo. Products, guide prices, phone and address are placeholders.
-Replace them with real MR Traders products, prices and contact details before launch.
+Malik M. Riaz: 0328-2100028 · info@mrtraders.com ·
+Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore · 9:00 AM to 5:00 PM
 
 ## License
 
