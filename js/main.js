@@ -452,8 +452,16 @@ function pageHome() {
     + "<span><b>PF &gt; 0.90</b> drivers</span>"
     + "<span><b>25,000+</b> hours lifespan</span>"
     + "</div></div>"
-    + '<div class="hero-visual"><img src="' + hero.img + '" alt="'
-    + esc(hero.name) + '"></div>'
+    + '<div class="hero-visual" aria-label="' + esc(hero.name) + ' rotating 3D view">'
+    + '<span class="hero-beam"></span><span class="hero-ring"></span>'
+    + '<div class="hero-3d">'
+    + '<div class="hero-face hero-front"><img src="' + hero.img + '" alt="' + esc(hero.name) + ' box"></div>'
+    + '<div class="hero-face hero-back"><img src="' + hero.box + '" alt="' + esc(hero.name) + ' panel"></div>'
+    + '</div>'
+    + '<span class="hero-chip chip-a">24W</span>'
+    + '<span class="hero-chip chip-b">1 Year Warranty</span>'
+    + '<span class="hero-chip chip-c">PF &gt; 0.90</span>'
+    + '<span class="hero-floor"></span></div>'
     + "</div></div>"
     + catalogueSection()
     + categoriesSection(false)

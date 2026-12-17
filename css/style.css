@@ -62,10 +62,49 @@ section{padding:74px 0}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
 .hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;color:var(--muted);font-weight:700;font-size:14.5px}
 .hero-points b{color:var(--ink);font-family:"Archivo",sans-serif;font-size:19px}
-.hero-visual{background:radial-gradient(120% 120% at 50% 0%,#fdfdfd 0%,#e9edf3 78%);
-  border-radius:28px;padding:34px;display:flex;align-items:center;justify-content:center;min-height:440px}
-.hero-visual img{width:min(430px,100%);height:auto;object-fit:contain;
-  filter:drop-shadow(0 26px 34px rgba(11,18,32,.18))}
+/* 3D rotating hero stage */
+.hero-visual{position:relative;overflow:hidden;border-radius:28px;min-height:480px;
+  display:flex;align-items:center;justify-content:center;perspective:1300px;
+  background:radial-gradient(90% 70% at 50% 18%,rgba(159,211,232,.55) 0%,rgba(26,105,157,.28) 42%,rgba(11,18,32,0) 72%),
+  linear-gradient(160deg,#123a52 0%,#0b2233 55%,#081826 100%);
+  box-shadow:0 30px 60px rgba(11,34,51,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero-beam{position:absolute;top:-12%;left:50%;width:340px;height:78%;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(255,246,200,.50),rgba(255,246,200,0));
+  clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(14px);pointer-events:none}
+.hero-ring{position:absolute;width:430px;height:430px;border-radius:50%;left:50%;top:50%;
+  transform:translate(-50%,-54%);border:2px dashed rgba(159,211,232,.45);
+  box-shadow:0 0 70px rgba(33,128,184,.45),inset 0 0 70px rgba(33,128,184,.25);
+  animation:ringspin 26s linear infinite;pointer-events:none}
+@keyframes ringspin{to{transform:translate(-50%,-54%) rotate(360deg)}}
+.hero-3d{position:relative;width:min(340px,72%);aspect-ratio:1;transform-style:preserve-3d;
+  animation:heroSpin 16s ease-in-out infinite;z-index:2}
+.hero-visual:hover .hero-3d{animation-play-state:paused}
+@keyframes heroSpin{
+  0%,18%{transform:rotateY(-16deg) rotateX(4deg) translateY(0)}
+  32%,50%{transform:rotateY(164deg) rotateX(4deg) translateY(-12px)}
+  64%,82%{transform:rotateY(344deg) rotateX(4deg) translateY(0)}
+  100%{transform:rotateY(344deg) rotateX(4deg) translateY(0)}}
+.hero-face{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#fff;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:3px solid rgba(220,232,240,.9);
+  box-shadow:0 34px 54px rgba(0,0,0,.45),0 0 44px rgba(159,211,232,.35)}
+.hero-face img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-back{transform:rotateY(180deg)}
+.hero-back img{object-fit:contain;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#dcebf4 78%)}
+.hero-floor{position:absolute;bottom:44px;left:50%;width:300px;height:44px;border-radius:50%;
+  transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);
+  filter:blur(6px);animation:floorPulse 4s ease-in-out infinite;pointer-events:none}
+@keyframes floorPulse{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.85}
+  50%{transform:translateX(-50%) scaleX(.82);opacity:.55}}
+.hero-chip{position:absolute;z-index:3;padding:9px 16px;border-radius:999px;font-weight:800;font-size:14px;
+  color:#fff;background:rgba(26,105,157,.72);border:1px solid rgba(159,211,232,.75);
+  backdrop-filter:blur(6px);box-shadow:0 12px 26px rgba(0,0,0,.35);animation:chipFloat 4.5s ease-in-out infinite}
+.chip-a{top:42px;left:30px}
+.chip-b{top:96px;right:26px;animation-delay:1.2s}
+.chip-c{bottom:96px;left:26px;animation-delay:2.1s}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@media (prefers-reduced-motion:reduce){
+  .hero-3d,.hero-ring,.hero-chip,.hero-floor{animation:none}}
 
 /* ---------- e-catalogue ---------- */
 .catalogue-band{background:var(--ink);color:#fff}
@@ -338,7 +377,7 @@ footer{background:var(--ink);color:#c4cfdf;padding:66px 0 0;margin-top:0}
   .logo-text{display:block}
   .hero{padding:44px 0 54px}
   .hero-grid,.about-grid,.pd-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
-  .hero-visual{min-height:320px;padding:24px}
+  .hero-visual{min-height:420px}.hero-chip{font-size:12px;padding:7px 12px}.chip-b{top:76px}.hero-ring{width:320px;height:320px}
   .catalogue-grid{grid-template-columns:1fr;gap:36px}
   .catalogue-cover{max-width:280px;margin:0 auto}
   .adv-grid,.glow-grid,.sol-grid,.steps{grid-template-columns:1fr}
