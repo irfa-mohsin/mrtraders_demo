@@ -195,7 +195,7 @@ function prodCard(p) {
     + '<p class="desc">' + esc(p.desc) + "</p>"
     + specPills(p)
     + '<div class="actions">'
-    + '<a class="btn btn-purple" href="#/product/' + p.id + '">View Details</a>'
+    + '<a class="btn btn-teal" href="#/product/' + p.id + '">View Details</a>'
     + '<a class="btn btn-green" target="_blank" rel="noopener" href="'
     + waLink("Hello, I need the price of " + p.name + ".") + '">Chat on WhatsApp</a>'
     + "</div>"
@@ -241,7 +241,7 @@ function renderChrome(top) {
     + '<img class="logo-img" src="assets/client/logo.svg?v=20261217-45" alt="MR Traders logo">'
     + '<span class="logo-text"><b>MR Traders</b><small>LED Lighting</small></span></a>'
     + '<nav class="nav-links" aria-label="Main">' + links + "</nav>"
-    + '<a class="btn btn-purple quote-btn" target="_blank" rel="noopener" href="'
+    + '<a class="btn btn-teal quote-btn" target="_blank" rel="noopener" href="'
     + waLink("Hello, I need a quote from MR Traders.") + '">Get a Quote</a>'
     + '<button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>';
   el("mobileMenu").innerHTML = links
@@ -443,7 +443,7 @@ function pageHome() {
     + '<p class="sub">Soft, even ceiling light in 12W, 18W and 24W, from MR Traders, '
     + "Lahore's LED lighting supplier for homes, shops and outdoor spaces.</p>"
     + '<div class="hero-ctas">'
-    + '<a class="btn btn-purple" href="#/product/' + hero.id + '">View Details</a>'
+    + '<a class="btn btn-teal" href="#/product/' + hero.id + '">View Details</a>'
     + '<a class="btn btn-green" target="_blank" rel="noopener" href="'
     + waLink("Hello, I need the price of SMD Moon Light Ice Panel.") + '">'
     + WA_ICON + "Chat on WhatsApp</a></div>"
@@ -566,7 +566,7 @@ function pageAbout() {
     + "<li><span class=\"tick\">✓</span>Warranty on every light, up to 2 years on Signature SMD</li>"
     + "<li><span class=\"tick\">✓</span>Factory and wholesale enquiries welcome</li>"
     + "</ul>"
-    + '<p style="margin-top:32px"><a class="btn btn-purple" href="#/shop">Explore the Range</a></p>'
+    + '<p style="margin-top:32px"><a class="btn btn-teal" href="#/shop">Explore the Range</a></p>'
     + "</div>"
     + '<div class="about-visual"><img src="assets/client/flood-200.svg" '
     + 'alt="MR Traders heavy duty flood light" loading="lazy"></div>'
