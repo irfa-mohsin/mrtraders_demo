@@ -88,17 +88,17 @@ var PRODUCTS = [
       ["Voltage", "85~265V"], ["Power Factor", "PF above 0.90"],
       ["Body", "Aluminium heat sink"], ["Warranty", "1 year"]] },
   { id: "ice-24", name: "SMD Moon Light Ice Panel 24W", cat: "ice-panels", badge: "In Stock",
-    img: "assets/client/ice-24-simple.svg", box: "assets/client/ice-24.svg",
+    img: "assets/client/ice-24.svg", box: "assets/client/ice-24-simple.svg",
     desc: "24W slim flush ceiling panel with soft, even light for living rooms and offices.",
     specs: [["Wattage", "24W"], ["Light Colour", "3000K / 6500K"], ["Voltage", "85~265V"],
       ["Body", "Slim flush body"], ["Warranty", "1 year"]] },
   { id: "ice-18", name: "SMD Moon Light Ice Panel 18W", cat: "ice-panels", badge: "In Stock",
-    img: "assets/client/ice-18-simple.svg", box: "assets/client/ice-18.svg",
+    img: "assets/client/ice-18.svg", box: "assets/client/ice-18-simple.svg",
     desc: "18W slim flush ceiling panel with soft, even light for bedrooms and shops.",
     specs: [["Wattage", "18W"], ["Light Colour", "3000K / 6500K"], ["Voltage", "85~265V"],
       ["Body", "Slim flush body"], ["Warranty", "1 year"]] },
   { id: "ice-12", name: "SMD Moon Light Ice Panel 12W", cat: "ice-panels", badge: "In Stock",
-    img: "assets/client/ice-12-simple.svg", box: "assets/client/ice-12.svg",
+    img: "assets/client/ice-12.svg", box: "assets/client/ice-12-simple.svg",
     desc: "12W slim flush ceiling panel with soft, even light for smaller rooms.",
     specs: [["Wattage", "12W"], ["Light Colour", "3000K / 6500K"], ["Voltage", "85~265V"],
       ["Cutout", "3 inch"], ["Body", "Slim flush body"], ["Warranty", "1 year"]] },
@@ -199,7 +199,7 @@ function prodCard(p) {
     + '<a class="btn btn-green" target="_blank" rel="noopener" href="'
     + waLink("Hello, I need the price of " + p.name + ".") + '">Chat on WhatsApp</a>'
     + "</div>"
-    + '<p class="flip-hint">Hover to see the box</p>'
+    + '<p class="flip-hint">Hover to flip the image</p>'
     + "</div></article>";
 }
 function faqHTML(items) {
@@ -452,7 +452,7 @@ function pageHome() {
     + "<span><b>PF &gt; 0.90</b> drivers</span>"
     + "<span><b>25,000+</b> hours lifespan</span>"
     + "</div></div>"
-    + '<div class="hero-visual"><img src="' + hero.box + '" alt="'
+    + '<div class="hero-visual"><img src="' + hero.img + '" alt="'
     + esc(hero.name) + '"></div>'
     + "</div></div>"
     + catalogueSection()
@@ -525,7 +525,7 @@ function pageProduct(id) {
     + '<img class="flip-front" src="' + p.img + '" alt="' + esc(p.name) + '">'
     + '<img class="flip-back" src="' + p.box + '" alt="' + esc(p.name) + ' packaging">'
     + "</div></div>"
-    + '<p class="flip-hint">Hover to see the box</p></div>'
+    + '<p class="flip-hint">Hover to flip the image</p></div>'
     + '<div class="pd-info"><p class="eyebrow">' + esc(cat.name) + "</p>"
     + "<h1>" + esc(p.name) + "</h1>"
     + '<p class="desc">' + esc(p.desc) + "</p>"
