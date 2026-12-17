@@ -36,7 +36,7 @@ var CATS = [
     blurb: "High-lumen bulbs for homes, study rooms, shops and halls.",
     range: "13W to 50W" },
   { id: "ice-panels", name: "Ice Panels", eyebrow: "SMD Moon Light",
-    img: "assets/client/ice-24.svg",
+    img: "assets/client/ice-premium-front.svg",
     blurb: "Slim flush ceiling panels with soft, even light for every room.",
     range: "12W, 18W and 24W" },
   { id: "smd-lights", name: "SMD Lights", eyebrow: "Ceiling Downlights",
@@ -54,95 +54,95 @@ var CATS = [
 ];
 
 /* ---------- real products (16) ----------
-   img = simple product photo, box = packaging photo shown on hover flip.
+   img = product photo without packaging, box = flip-side photo (also without packaging).
    Specs are the client-confirmed catalogue details. No prices on site. */
 var PRODUCTS = [
   { id: "bulb-50", name: "LED Bulb 50W", cat: "led-bulbs", badge: "In Stock",
-    img: "assets/client/bulb-50.svg", box: "assets/client/bulb-50-box.svg",
+    img: "assets/client/bulb-50.svg", box: "assets/client/bulb-50.svg",
     desc: "50W high-lumen LED bulb for large halls, commercial outlets and warehouses.",
     specs: [["Wattage", "50W"], ["Base", "E27"], ["Light Colour", "3000K / 6500K"],
       ["Voltage", "85~265V"], ["Power Factor", "PF above 0.90"],
       ["Body", "Aluminium heat sink"], ["Warranty", "1 year"]] },
   { id: "bulb-40", name: "LED Bulb 40W", cat: "led-bulbs", badge: "In Stock",
-    img: "assets/client/bulb-40.svg", box: "assets/client/bulb-40-box.svg",
+    img: "assets/client/bulb-40.svg", box: "assets/client/bulb-40.svg",
     desc: "40W high-lumen LED bulb for large halls, commercial outlets and warehouses.",
     specs: [["Wattage", "40W"], ["Base", "E27"], ["Light Colour", "3000K / 6500K"],
       ["Voltage", "85~265V"], ["Power Factor", "PF above 0.90"],
       ["Body", "Aluminium heat sink"], ["Warranty", "1 year"]] },
   { id: "bulb-30", name: "LED Bulb 30W", cat: "led-bulbs", badge: "In Stock",
-    img: "assets/client/bulb-30.svg", box: "assets/client/bulb-30-box.svg",
+    img: "assets/client/bulb-30.svg", box: "assets/client/bulb-30.svg",
     desc: "30W high-lumen LED bulb for homes, study rooms and small shops.",
     specs: [["Wattage", "30W"], ["Base", "E27"], ["Light Colour", "3000K / 6500K"],
       ["Voltage", "85~265V"], ["Power Factor", "PF above 0.90"],
       ["Body", "Aluminium heat sink"], ["Warranty", "1 year"]] },
   { id: "bulb-20", name: "LED Bulb 20W", cat: "led-bulbs", badge: "In Stock",
-    img: "assets/client/bulb-20.svg", box: "assets/client/bulb-20-box.svg",
+    img: "assets/client/bulb-20.svg", box: "assets/client/bulb-20.svg",
     desc: "20W LED bulb for homes, study rooms and small shops.",
     specs: [["Wattage", "20W"], ["Base", "E27 / B22"], ["Light Colour", "3000K / 6500K"],
       ["Voltage", "85~265V"], ["Power Factor", "PF above 0.90"],
       ["Body", "Aluminium heat sink"], ["Warranty", "1 year"]] },
   { id: "bulb-13", name: "LED Bulb 13W", cat: "led-bulbs", badge: "In Stock",
-    img: "assets/client/bulb-13.svg", box: "assets/client/bulb-13-box.svg",
+    img: "assets/client/bulb-13.svg", box: "assets/client/bulb-13.svg",
     desc: "13W LED bulb for homes, study rooms and small shops.",
     specs: [["Wattage", "13W"], ["Base", "E27 / B22"], ["Light Colour", "3000K / 6500K"],
       ["Voltage", "85~265V"], ["Power Factor", "PF above 0.90"],
       ["Body", "Aluminium heat sink"], ["Warranty", "1 year"]] },
   { id: "ice-24", name: "SMD Moon Light Ice Panel 24W", cat: "ice-panels", badge: "In Stock",
-    img: "assets/client/ice-24.svg", box: "assets/client/ice-24-simple.svg",
+    img: "assets/client/ice-premium-front.svg", box: "assets/client/ice-premium-back.svg",
     desc: "24W slim flush ceiling panel with soft, even light for living rooms and offices.",
     specs: [["Wattage", "24W"], ["Light Colour", "3000K / 6500K"], ["Voltage", "85~265V"],
       ["Body", "Slim flush body"], ["Warranty", "1 year"]] },
   { id: "ice-18", name: "SMD Moon Light Ice Panel 18W", cat: "ice-panels", badge: "In Stock",
-    img: "assets/client/ice-18.svg", box: "assets/client/ice-18-simple.svg",
+    img: "assets/client/ice-premium-front.svg", box: "assets/client/ice-premium-back.svg",
     desc: "18W slim flush ceiling panel with soft, even light for bedrooms and shops.",
     specs: [["Wattage", "18W"], ["Light Colour", "3000K / 6500K"], ["Voltage", "85~265V"],
       ["Body", "Slim flush body"], ["Warranty", "1 year"]] },
   { id: "ice-12", name: "SMD Moon Light Ice Panel 12W", cat: "ice-panels", badge: "In Stock",
-    img: "assets/client/ice-12.svg", box: "assets/client/ice-12-simple.svg",
+    img: "assets/client/ice-premium-front.svg", box: "assets/client/ice-premium-back.svg",
     desc: "12W slim flush ceiling panel with soft, even light for smaller rooms.",
     specs: [["Wattage", "12W"], ["Light Colour", "3000K / 6500K"], ["Voltage", "85~265V"],
       ["Cutout", "3 inch"], ["Body", "Slim flush body"], ["Warranty", "1 year"]] },
   { id: "signature-7", name: "MR Signature SMD 7W", cat: "smd-lights", badge: "2-Year Warranty",
-    img: "assets/client/signature-7.svg", box: "assets/client/signature-7-box.svg",
+    img: "assets/client/signature-7.svg", box: "assets/client/signature-7.svg",
     desc: "Deep body recessed downlight for living rooms and offices, backed by a 2-year warranty.",
     specs: [["Wattage", "7W"], ["Brightness", "595 lumens"],
       ["Light Colour", "3000K / 4000K / 6500K"], ["Voltage", "85~265V"],
       ["Cutout", "3 inch"], ["Warranty", "2 years"]] },
   { id: "glow-7", name: "MR Glow SMD 7W", cat: "smd-lights", badge: "In Stock",
-    img: "assets/client/glow-7.svg", box: "assets/client/glow-7-box.svg",
+    img: "assets/client/glow-7.svg", box: "assets/client/glow-7.svg",
     desc: "Slim SMD downlight for false ceilings, tight spaces and shops.",
     specs: [["Wattage", "7W"], ["Brightness", "595 lumens"],
       ["Light Colour", "3000K / 4000K / 6500K"], ["Voltage", "85~265V"],
       ["Cutout", "3 inch"], ["Warranty", "1 year"]] },
   { id: "cob-5", name: "MR COB Light 5W", cat: "smd-lights", badge: "New",
-    img: "assets/client/cob-5.svg", box: "assets/client/cob-5-box.svg",
+    img: "assets/client/cob-5.svg", box: "assets/client/cob-5.svg",
     desc: "Focused COB spot light for showrooms, counters and display areas.",
     specs: [["Wattage", "5W"], ["Brightness", "480 lumens"], ["Light Colour", "6500K"],
       ["Voltage", "85~265V"], ["Cutout", "2 inch"], ["Body", "Slim flush body"],
       ["Warranty", "1 year"]] },
   { id: "flood-200", name: "Flood Light 200W", cat: "flood-lights", badge: "In Stock",
-    img: "assets/client/flood-200.svg", box: "assets/client/flood-200-box.svg",
+    img: "assets/client/flood-200.svg", box: "assets/client/flood-200.svg",
     desc: "200W heavy duty IP66 flood light for building facades, gardens and sports grounds.",
     specs: [["Wattage", "200W"], ["Protection", "IP66 sealed outdoor"], ["Voltage", "85~265V"],
       ["Body", "Die-cast aluminium"], ["Glass", "Toughened glass"],
       ["Protection Features", "Surge protection"], ["Certification", "CE / RoHS"],
       ["Warranty", "1 to 2 years, by model"]] },
   { id: "flood-150", name: "Flood Light 150W", cat: "flood-lights", badge: "In Stock",
-    img: "assets/client/flood-150.svg", box: "assets/client/flood-150-box.svg",
+    img: "assets/client/flood-150.svg", box: "assets/client/flood-150.svg",
     desc: "150W heavy duty IP66 flood light for building facades, gardens and sports grounds.",
     specs: [["Wattage", "150W"], ["Protection", "IP66 sealed outdoor"], ["Voltage", "85~265V"],
       ["Body", "Die-cast aluminium"], ["Glass", "Toughened glass"],
       ["Protection Features", "Surge protection"], ["Certification", "CE / RoHS"],
       ["Warranty", "1 to 2 years, by model"]] },
   { id: "flood-100", name: "Flood Light 100W", cat: "flood-lights", badge: "In Stock",
-    img: "assets/client/flood-100.svg", box: "assets/client/flood-100-box.svg",
+    img: "assets/client/flood-100.svg", box: "assets/client/flood-100.svg",
     desc: "100W heavy duty IP66 flood light for building facades, gardens and sports grounds.",
     specs: [["Wattage", "100W"], ["Protection", "IP66 sealed outdoor"], ["Voltage", "85~265V"],
       ["Body", "Die-cast aluminium"], ["Glass", "Toughened glass"],
       ["Protection Features", "Surge protection"], ["Certification", "CE / RoHS"],
       ["Warranty", "1 to 2 years, by model"]] },
   { id: "flood-50", name: "Flood Light 50W", cat: "flood-lights", badge: "In Stock",
-    img: "assets/client/flood-50.svg", box: "assets/client/flood-50-box.svg",
+    img: "assets/client/flood-50.svg", box: "assets/client/flood-50.svg",
     desc: "50W heavy duty IP66 flood light for building facades, gardens and sports grounds.",
     specs: [["Wattage", "50W"], ["Protection", "IP66 sealed outdoor"], ["Voltage", "85~265V"],
       ["Body", "Die-cast aluminium"], ["Glass", "Toughened glass"],
@@ -188,7 +188,7 @@ function prodCard(p) {
     + '<span class="badge' + (p.badge === "New" ? " green" : "") + '">' + esc(p.badge) + "</span>"
     + '<span class="flip-inner">'
     + '<img class="flip-front" src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">'
-    + '<img class="flip-back" src="' + p.box + '" alt="' + esc(p.name) + ' packaging" loading="lazy" decoding="async">'
+    + '<img class="flip-back" src="' + p.box + '" alt="' + esc(p.name) + ' back view" loading="lazy" decoding="async">'
     + "</span></a>"
     + '<div class="body"><span class="cat">' + esc(cat.name) + "</span>"
     + '<h3><a href="#/product/' + p.id + '">' + esc(p.name) + "</a></h3>"
@@ -392,7 +392,7 @@ function benefitsSection() {
 function solutionsSection() {
   var sols = [
     ["Residential", "Warm, even light for living rooms, bedrooms and kitchens.",
-     "assets/client/ice-24.svg", "#/shop/ice-panels"],
+     "assets/client/ice-premium-front.svg", "#/shop/ice-panels"],
     ["Commercial", "Bright, reliable lighting for shops, offices and showrooms.",
      "assets/client/signature-7.svg", "#/shop/smd-lights"],
     ["Industrial & Outdoor", "Heavy duty IP66 flood lighting for facades, yards and grounds.",
@@ -471,7 +471,7 @@ function pageHome() {
     + solutionsSection()
     + '<section style="padding-top:0"><div class="wrap center"><p class="eyebrow">Shop MR Traders</p>'
     + '<h2 class="sec">Explore the Full Range</h2>'
-    + '<p class="lead">Every product with its real photo. Hover any card to see the box, '
+    + '<p class="lead">Every product with its real photo. Hover any card to flip the image, '
     + "and chat on WhatsApp for your quote.</p>"
     + '<div class="prod-grid" style="text-align:left">'
     + PRODUCTS.map(prodCard).join("")
@@ -531,7 +531,7 @@ function pageProduct(id) {
     + '">' + esc(p.badge) + "</span>"
     + '<div class="ph"><div class="flip-inner">'
     + '<img class="flip-front" src="' + p.img + '" alt="' + esc(p.name) + '">'
-    + '<img class="flip-back" src="' + p.box + '" alt="' + esc(p.name) + ' packaging">'
+    + '<img class="flip-back" src="' + p.box + '" alt="' + esc(p.name) + ' back view">'
     + "</div></div>"
     + '<p class="flip-hint">Hover to flip the image</p></div>'
     + '<div class="pd-info"><p class="eyebrow">' + esc(cat.name) + "</p>"
