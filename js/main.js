@@ -36,7 +36,7 @@ var CATS = [
     blurb: "High-lumen bulbs for homes, study rooms, shops and halls.",
     range: "13W to 50W" },
   { id: "ice-panels", name: "Ice Panels", eyebrow: "SMD Moon Light",
-    img: "assets/client/ice-24-simple.svg",
+    img: "assets/client/ice-24.svg",
     blurb: "Slim flush ceiling panels with soft, even light for every room.",
     range: "12W, 18W and 24W" },
   { id: "smd-lights", name: "SMD Lights", eyebrow: "Ceiling Downlights",
@@ -392,7 +392,7 @@ function benefitsSection() {
 function solutionsSection() {
   var sols = [
     ["Residential", "Warm, even light for living rooms, bedrooms and kitchens.",
-     "assets/client/ice-24-simple.svg", "#/shop/ice-panels"],
+     "assets/client/ice-24.svg", "#/shop/ice-panels"],
     ["Commercial", "Bright, reliable lighting for shops, offices and showrooms.",
      "assets/client/signature-7.svg", "#/shop/smd-lights"],
     ["Industrial & Outdoor", "Heavy duty IP66 flood lighting for facades, yards and grounds.",
@@ -452,7 +452,7 @@ function pageHome() {
     + "<span><b>PF &gt; 0.90</b> drivers</span>"
     + "<span><b>25,000+</b> hours lifespan</span>"
     + "</div></div>"
-    + '<div class="hero-visual"><img src="' + hero.img + '" alt="'
+    + '<div class="hero-visual"><img src="' + hero.box + '" alt="'
     + esc(hero.name) + '"></div>'
     + "</div></div>"
     + catalogueSection()
