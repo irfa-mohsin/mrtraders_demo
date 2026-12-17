@@ -67,7 +67,7 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Contact shown on site
 
-Malik M. Riaz: 0328-2100028 · info@mrtraders.com ·
+Malik M. Riaz: 0328-2100028 · info@mrtraderslights.com ·
 Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore · 9:00 AM to 5:00 PM
 
 ## License

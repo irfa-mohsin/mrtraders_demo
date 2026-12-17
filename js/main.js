@@ -2,7 +2,7 @@
 var SITE = {
   whatsapp: "923282100028",
   phone: "0328-2100028",
-  email: "info@mrtraders.com",
+  email: "info@mrtraderslights.com",
   address: "Canal Road, Naya Pull, Tajpura, Opp PSO Pump, Lahore",
   hours: "9:00 AM to 5:00 PM",
   contactName: "Malik M. Riaz",
