@@ -492,30 +492,3 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(26,105,157,.45);outl
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
-
-/* ---------- logo-style heading font (Syncopate Bold, Eurostile-like) ---------- */
-/* Headings only: body, descriptions, buttons, nav and product card titles
-   keep Manrope/Archivo for readability. Syncopate is wide, so sizes are
-   reduced and letter-spacing tightened to avoid overflow. */
-h1,h2.sec,.sol-card h3,.cat-card h3,.adv-card h3,.glow-card h3,.panel h3,
-.step h3,.quote-note h3,.foot h3,.foot h4{
-  font-family:"Syncopate","Archivo","Manrope",sans-serif;font-weight:700;
-  letter-spacing:.01em;line-height:1.28}
-.hero h1{font-size:clamp(25px,3.3vw,41px)}
-.page-hero h1{font-size:clamp(24px,3.6vw,40px)}
-.pd-info h1{font-size:clamp(22px,3.2vw,34px)}
-h2.sec{font-size:clamp(19px,2.7vw,33px)}
-.sol-card h3{font-size:20px}
-.cat-card h3{font-size:15.5px;line-height:1.35}
-.adv-card h3{font-size:16.5px}
-.glow-card h3{font-size:16px}
-.panel h3{font-size:17px}
-.step h3{font-size:15px}
-.quote-note h3{font-size:16px}
-.foot h3{font-size:17px}
-.foot h4{font-size:12px;letter-spacing:.08em}
-@media (max-width:560px){
-  .hero h1{font-size:24px}
-  h2.sec{font-size:18px}
-  .sol-card h3{font-size:18px}
-}
