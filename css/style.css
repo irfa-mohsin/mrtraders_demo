@@ -809,3 +809,85 @@ h1 .w{display:inline-block;animation:wordIn .65s cubic-bezier(.2,.8,.25,1.15) bo
   *,*::before,*::after{transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- attractive middle sections: why / colour guide / promise ---------- */
+section:has(.adv-grid) .eyebrow,section:has(.glow-grid) .eyebrow,section:has(.benefits) .eyebrow{
+  display:inline-block;padding:7px 16px;border-radius:999px;background:var(--teal-soft);
+  border:1px solid var(--tint2)}
+section:has(.adv-grid) .sec::after,section:has(.glow-grid) .sec::after,
+section:has(.benefits) .sec::after{content:"";display:block;width:84px;height:5px;border-radius:99px;
+  margin:18px auto 0;background:linear-gradient(90deg,var(--teal),#57a8cf)}
+.adv-card,.glow-card,.benefit{height:100%}
+
+/* Why MR Traders */
+.adv-card{position:relative;overflow:hidden;padding:38px 30px 34px;border:1px solid var(--tint2);
+  background:linear-gradient(160deg,#ffffff 0%,var(--tint) 58%,#dceef6 100%);
+  box-shadow:0 16px 36px rgba(26,105,157,.10)}
+.adv-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;
+  background:linear-gradient(90deg,var(--teal),#57a8cf,var(--teal))}
+.adv-card::after{content:"";position:absolute;top:-70px;right:-70px;width:190px;height:190px;
+  border-radius:50%;background:radial-gradient(circle,rgba(87,168,207,.28),rgba(87,168,207,0) 68%);
+  pointer-events:none}
+.adv-card .ic{position:relative;z-index:1;width:66px;height:66px;border-radius:20px;color:#fff;
+  background:linear-gradient(145deg,var(--teal2),var(--teal) 60%,#124e73);
+  box-shadow:0 14px 26px rgba(26,105,157,.34),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.adv-card .ic svg{width:33px;height:33px}
+.adv-card h3{position:relative;z-index:1;font-size:22px}
+.adv-card p{position:relative;z-index:1;line-height:1.65}
+.adv-card:hover{box-shadow:0 26px 48px rgba(26,105,157,.22)}
+.adv-card:hover .ic{transform:scale(1.08) rotate(-4deg)}
+
+/* Light Colour Guide */
+.glow-band{background:linear-gradient(180deg,#f7fafc,var(--grey) 55%,#eef4f8)}
+.glow-card{position:relative;overflow:hidden;padding:38px 30px 34px;border:1px solid var(--line);
+  border-top:none;box-shadow:0 16px 36px rgba(11,18,32,.08)}
+.glow-card::before{content:"";position:absolute;inset:0 0 auto;height:10px}
+.glow-card::after{content:"";position:absolute;top:-56px;right:-56px;width:180px;height:180px;
+  border-radius:50%;pointer-events:none;transition:opacity .3s ease,transform .3s ease;opacity:.75}
+.glow-card.warm{background:linear-gradient(165deg,#fffaf2,#fff 62%)}
+.glow-card.warm::before{background:linear-gradient(90deg,#f2a93b,#ffc46b)}
+.glow-card.warm::after{background:radial-gradient(circle,rgba(255,183,77,.55),rgba(255,183,77,0) 68%)}
+.glow-card.neutral{background:linear-gradient(165deg,#fffdf4,#fff 62%)}
+.glow-card.neutral::before{background:linear-gradient(90deg,#e3c878,#f7e3a1)}
+.glow-card.neutral::after{background:radial-gradient(circle,rgba(247,227,161,.65),rgba(247,227,161,0) 68%)}
+.glow-card.day{background:linear-gradient(165deg,#f4f9ff,#fff 62%)}
+.glow-card.day::before{background:linear-gradient(90deg,#6ea8e8,#bcd7ff)}
+.glow-card.day::after{background:radial-gradient(circle,rgba(140,190,255,.55),rgba(140,190,255,0) 68%)}
+.glow-card .kelvin{position:relative;z-index:1;font-size:46px;letter-spacing:-.02em}
+.glow-card.warm .kelvin{color:#c47a12}
+.glow-card.neutral .kelvin{color:#9a7b1e}
+.glow-card.day .kelvin{color:#2f6fb4}
+.glow-card h3,.glow-card p{position:relative;z-index:1}
+.glow-card h3{font-size:21px}
+.glow-card p{line-height:1.6}
+.glow-card:hover::after{opacity:1;transform:scale(1.18)}
+.glow-card.warm:hover{box-shadow:0 26px 48px rgba(242,169,59,.30)}
+.glow-card.neutral:hover{box-shadow:0 26px 48px rgba(227,200,120,.34)}
+.glow-card.day:hover{box-shadow:0 26px 48px rgba(110,168,232,.30)}
+
+/* The MR Traders Promise */
+.benefit{position:relative;overflow:hidden;padding:34px 18px 30px;border:1px solid var(--tint2);
+  background:linear-gradient(170deg,#ffffff,var(--tint));
+  box-shadow:0 12px 28px rgba(26,105,157,.08)}
+.benefit::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.85}
+.benefit .ic{width:64px;height:64px;border-radius:50%;color:#fff;margin-bottom:16px;
+  background:linear-gradient(145deg,var(--teal2),var(--teal) 60%,#124e73);
+  box-shadow:0 12px 24px rgba(26,105,157,.30),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.benefit .ic svg{width:30px;height:30px}
+.benefit h3{font-size:17px;line-height:1.3}
+.benefit p{line-height:1.55}
+.benefit:hover{box-shadow:0 22px 40px rgba(26,105,157,.18)}
+.benefit:hover .ic{transform:scale(1.1) rotate(-5deg)}
+
+@media (max-width:560px){
+  .adv-card,.glow-card{padding:32px 24px 28px}
+  .glow-card .kelvin{font-size:40px}
+  .benefit{padding:28px 12px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .adv-card:hover,.glow-card:hover,.benefit:hover,
+  .adv-card:hover .ic,.benefit:hover .ic,.glow-card:hover::after{transform:none}
+}
