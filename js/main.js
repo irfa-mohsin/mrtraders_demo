@@ -459,17 +459,20 @@ function pageHome() {
     + "<span><b>PF &gt; 0.90</b> drivers</span>"
     + "<span><b>25,000+</b> hours lifespan</span>"
     + "</div></div>"
-    + '<div class="stage hero-stage"><div class="stage-top"><span class="live-dot">View in 3D</span><span>Drag to rotate</span></div>'
-    + '<div class="stage-canvas" id="stageCanvas"><img class="stage-fallback" id="stageFallback" src="' + hero.img + '" alt="' + esc(hero.name) + '"></div>'
+    + '<div class="hero-showcase" id="heroShowcase">'
+    + '<div class="showcase-top"><span class="showcase-badge">Real Products</span>'
+    + '<span class="showcase-brand">MR Lights Range</span></div>'
+    + '<div class="showcase-photo"><img id="heroPhoto" src="assets/client/flood-200.svg" '
+    + 'alt="MR Flood Light real product photo"><span class="showcase-stock" id="heroBadge">In Stock</span></div>'
     + '<div class="hero-spec"><div class="hero-spec-main"><b id="heroModelName">MR Flood Light</b>'
     + '<span id="heroModelSpec">50W / 100W / 150W / 200W · IP66 · In Stock</span></div>'
     + '<div class="hero-spec-buy"><span class="price">Price on WhatsApp</span>'
     + '<a class="btn btn-green hero-add" id="heroWa" target="_blank" rel="noopener" href="'
     + waLink("Hello, I need the price of MR Flood Light.") + '">Chat on WhatsApp</a></div></div>'
-    + '<div class="stage-tabs" role="group" aria-label="Choose a product to view in 3D">'
-    + [["flood-100", "MR Flood Light"], ["bulb-18", "MR LED Bulb"], ["panel-36", "Signature SMD"]].map(function (m) {
-        return '<button class="stage-tab" type="button" data-model="' + m[0]
-          + '" aria-pressed="' + (m[0] === "flood-100") + '">' + m[1] + "</button>";
+    + '<div class="showcase-tabs" role="group" aria-label="Choose a product to view">'
+    + [["0", "MR Flood Light"], ["1", "MR LED Bulb"], ["2", "Signature SMD"]].map(function (m) {
+        return '<button class="showcase-tab" type="button" data-hero="' + m[0]
+          + '" aria-pressed="' + (m[0] === "0") + '">' + m[1] + "</button>";
       }).join("")
     + "</div></div>"
     + "</div></div>"
@@ -737,41 +740,60 @@ function render() {
   } catch (e) {}
 }
 function initPage() {
-  /* 3D stage (home hero) — same interactive stage as the previous site */
-  var holder = el("stageCanvas");
-  if (holder) {
-    var startStage = function () {
-      if (!window.initMRStage) return;
-      window.initMRStage(holder, "flood-100");
-      var REAL3D = {
-        "flood-100": ["MR Flood Light", "50W / 100W / 150W / 200W · IP66 · In Stock"],
-        "bulb-18": ["MR LED Bulb", "13W / 20W / 30W / 40W / 50W · E27/B22 · In Stock"],
-        "panel-36": ["Signature SMD", "7W · 595 lumens · 2 Year Warranty"]
-      };
-      document.querySelectorAll("[data-model]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-model");
-          document.querySelectorAll("[data-model]").forEach(function (b) {
-            b.setAttribute("aria-pressed", "false");
-          });
-          btn.setAttribute("aria-pressed", "true");
-          if (window.MRStage) window.MRStage.show(id);
-          if (REAL3D[id] && el("heroModelName")) {
-            el("heroModelName").textContent = REAL3D[id][0];
-            el("heroModelSpec").textContent = REAL3D[id][1];
-            el("heroWa").href = waLink("Hello, I need the price of " + REAL3D[id][0] + ".");
-          }
-        });
+  /* real product showcase (home hero): tabs + gentle auto-rotate */
+  var showcase = el("heroShowcase");
+  if (showcase) {
+    var HERO_PRODUCTS = [
+      { name: "MR Flood Light", spec: "50W / 100W / 150W / 200W · IP66 · In Stock",
+        img: "assets/client/flood-200.svg", badge: "In Stock" },
+      { name: "MR LED Bulb", spec: "13W / 20W / 30W / 40W / 50W · E27/B22 · In Stock",
+        img: "assets/client/bulb-50.svg", badge: "In Stock" },
+      { name: "Signature SMD", spec: "7W · 595 lumens · 2 Year Warranty",
+        img: "assets/client/signature-7.svg", badge: "2-Year Warranty" }
+    ];
+    HERO_PRODUCTS.forEach(function (p) { var i = new Image(); i.src = p.img; });
+    var heroIdx = 0, heroTimer = null, heroPaused = false;
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var showHero = function (idx) {
+      heroIdx = idx;
+      var p = HERO_PRODUCTS[idx];
+      document.querySelectorAll("[data-hero]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-hero") === String(idx) ? "true" : "false");
       });
+      var photo = el("heroPhoto");
+      var swap = function () {
+        if (!photo || !photo.isConnected) return;
+        photo.src = p.img;
+        photo.alt = p.name + " real product photo";
+        el("heroModelName").textContent = p.name;
+        el("heroModelSpec").textContent = p.spec;
+        el("heroBadge").textContent = p.badge;
+        el("heroWa").href = waLink("Hello, I need the price of " + p.name + ".");
+        photo.classList.remove("switching");
+      };
+      if (reducedMotion || !photo) { swap(); return; }
+      photo.classList.add("switching");
+      setTimeout(swap, 220);
     };
-    if (window.THREE) startStage();
-    else {
-      var sc = document.createElement("script");
-      sc.src = "js/vendor/three.min.js";
-      sc.onload = startStage;
-      sc.onerror = function () { /* photo fallback stays visible */ };
-      document.head.appendChild(sc);
-    }
+    var startAuto = function () {
+      if (reducedMotion || heroTimer) return;
+      heroTimer = setInterval(function () {
+        if (!showcase.isConnected) { clearInterval(heroTimer); heroTimer = null; return; }
+        if (!heroPaused && !document.hidden) showHero((heroIdx + 1) % HERO_PRODUCTS.length);
+      }, 4200);
+    };
+    document.querySelectorAll("[data-hero]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        showHero(+btn.getAttribute("data-hero"));
+        if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+        startAuto();
+      });
+    });
+    showcase.addEventListener("mouseenter", function () { heroPaused = true; });
+    showcase.addEventListener("mouseleave", function () { heroPaused = false; });
+    showcase.addEventListener("focusin", function () { heroPaused = true; });
+    showcase.addEventListener("focusout", function () { heroPaused = false; });
+    startAuto();
   }
   /* shop category filter */
   document.querySelectorAll("[data-filter]").forEach(function (btn) {
@@ -914,337 +936,5 @@ window.addEventListener("hashchange", render);
     }
   });
 })();
-
-/* ---------- Interactive 3D product stage (three.js) ---------- */
-window.initMRStage=function(holder, initialId){
-  if(!holder || typeof THREE === "undefined") return;
-  /* defer heavy WebGL setup so the page itself loads first */
-  setTimeout(function(){ try{ initStage(); }catch(e){} }, 60);
-
-  function initStage(){
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    if(THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
-    holder.appendChild(renderer.domElement);
-
-    var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
-    camera.position.set(0, 0.75, 7.4);
-
-    /* no PMREM environment: keeps startup fast on low-end phones;
-       the light rig below carries the metal/glass look */
-
-    scene.add(new THREE.AmbientLight(0xdfe9f2, 0.55));
-    var key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4,6,6); scene.add(key);
-    var rim = new THREE.DirectionalLight(0x8fd8ff, 1.1); rim.position.set(-6,3,-4); scene.add(rim);
-    var glow = new THREE.PointLight(0xffc266, 26, 14, 1.8); glow.position.set(0,-0.3,2.4); scene.add(glow);
-
-    /* materials */
-    var graphite = new THREE.MeshStandardMaterial({color:0x33404d, roughness:0.38, metalness:0.85});
-    var alu      = new THREE.MeshStandardMaterial({color:0xb9c4cd, roughness:0.28, metalness:1.0});
-    var darkMetal= new THREE.MeshStandardMaterial({color:0x39434e, roughness:0.45, metalness:0.9});
-    var plastic  = new THREE.MeshStandardMaterial({color:0xf2f4f6, roughness:0.42, metalness:0.05});
-    var lensWarm = new THREE.MeshStandardMaterial({color:0xfff3d6, emissive:0xffd98a, emissiveIntensity:2.4, roughness:0.35});
-    var lensCool = new THREE.MeshStandardMaterial({color:0xf4fbff, emissive:0xd9f1ff, emissiveIntensity:1.9, roughness:0.35});
-    var amberRing= new THREE.MeshStandardMaterial({color:0x1e88c7, emissive:0x14719f, emissiveIntensity:1.1, roughness:0.4});
-
-    function mesh(geo, mat, x, y, z, rx, ry, rz){
-      var m = new THREE.Mesh(geo, mat);
-      m.position.set(x||0, y||0, z||0);
-      m.rotation.set(rx||0, ry||0, rz||0);
-      return m;
-    }
-    function lathe(points, mat){
-      var pts = points.map(function(p){ return new THREE.Vector2(p[0], p[1]); });
-      return new THREE.Mesh(new THREE.LatheGeometry(pts, 64), mat);
-    }
-    function lightCone(radius, height, opacity){
-      var m = new THREE.Mesh(
-        new THREE.ConeGeometry(radius, height, 48, 1, true),
-        new THREE.MeshBasicMaterial({color:0xffbe4d, transparent:true, opacity:opacity,
-          blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide})
-      );
-      m.renderOrder = 5;
-      return m;
-    }
-
-    /* --- High-Bay (UFO) --- */
-    function buildHighBay(){
-      var g = new THREE.Group();
-      g.add(mesh(new THREE.CylinderGeometry(0.035,0.035,1.15,16), darkMetal, 0,1.32,0));
-      g.add(mesh(new THREE.TorusGeometry(0.15,0.035,14,36), alu, 0,2.02,0));
-      g.add(mesh(new THREE.CylinderGeometry(0.3,0.36,0.24,40), graphite, 0,0.72,0));
-      g.add(lathe([[0.01,0.62],[0.32,0.6],[0.64,0.42],[0.96,0.12],[1.1,-0.08],[1.1,-0.2],[0.94,-0.27],[0.01,-0.27]], graphite));
-      [[0.8,0.3],[0.92,0.17],[1.02,0.04]].forEach(function(r){
-        g.add(mesh(new THREE.TorusGeometry(r[0],0.028,12,72), darkMetal, 0,r[1],0, Math.PI/2));
-      });
-      g.add(mesh(new THREE.TorusGeometry(1.1,0.032,12,80), amberRing, 0,-0.2,0, Math.PI/2));
-      g.add(mesh(new THREE.CylinderGeometry(0.9,0.9,0.06,56), lensWarm, 0,-0.28,0));
-      for(var i=0;i<18;i++){
-        var a = i/18*Math.PI*2;
-        g.add(mesh(new THREE.SphereGeometry(0.04,12,10), lensWarm, Math.cos(a)*0.56,-0.33,Math.sin(a)*0.56));
-      }
-      g.add(mesh(new THREE.SphereGeometry(0.05,12,10), lensWarm, 0,-0.33,0));
-      var cone = lightCone(1.65, 1.75, 0.14); cone.position.y = -1.18; g.add(cone);
-      return g;
-    }
-
-    /* --- Flood light --- */
-    function floodFaceTexture(){
-      var c = document.createElement("canvas"); c.width = 512; c.height = 320;
-      var x = c.getContext("2d");
-      x.fillStyle = "#141a20"; x.fillRect(0,0,512,320);
-      var grad = x.createLinearGradient(0,0,512,320);
-      grad.addColorStop(0,"#e8eef2"); grad.addColorStop(0.55,"#aebbc4"); grad.addColorStop(1,"#7e8d98");
-      x.fillStyle = grad;
-      x.beginPath(); x.moveTo(46,34); x.lineTo(466,34); x.lineTo(410,286); x.lineTo(102,286); x.closePath(); x.fill();
-      x.fillStyle = "#20262d"; x.fillRect(176,96,160,128);
-      for(var r=0;r<5;r++) for(var col=0;col<6;col++){
-        x.beginPath();
-        x.fillStyle = "#bfe3f5";
-        x.shadowColor = "#35a3dd"; x.shadowBlur = 14;
-        x.arc(198+col*23, 118+r*21, 7, 0, Math.PI*2); x.fill();
-      }
-      var t = new THREE.CanvasTexture(c);
-      if(THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
-      return t;
-    }
-    function buildFlood(){
-      var g = new THREE.Group();
-      var body = new THREE.Group(); body.rotation.x = -0.14; g.add(body);
-      body.add(mesh(new THREE.BoxGeometry(2.05,1.38,0.42), graphite, 0,0.25,0));
-      for(var i=0;i<7;i++)
-        body.add(mesh(new THREE.BoxGeometry(0.09,1.2,0.22), darkMetal, -0.84+i*0.28, 0.25, -0.3));
-      var faceTex = floodFaceTexture();
-      var face = new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.14),
-        new THREE.MeshStandardMaterial({map:faceTex, emissive:0xffffff, emissiveMap:faceTex, emissiveIntensity:0.85, roughness:0.3, metalness:0.4}));
-      face.position.set(0,0.25,0.215); body.add(face);
-      body.add(mesh(new THREE.BoxGeometry(2.05,0.1,0.06), alu, 0,0.92,0.22));
-      body.add(mesh(new THREE.BoxGeometry(2.05,0.1,0.06), alu, 0,-0.42,0.22));
-      body.add(mesh(new THREE.BoxGeometry(0.1,1.38,0.06), alu, -0.99,0.25,0.22));
-      body.add(mesh(new THREE.BoxGeometry(0.1,1.38,0.06), alu, 0.99,0.25,0.22));
-      [-1,1].forEach(function(s){
-        body.add(mesh(new THREE.CylinderGeometry(0.11,0.11,0.14,24), alu, s*1.08,0.25,0, 0,0,Math.PI/2));
-        var arm = mesh(new THREE.BoxGeometry(0.1,1.15,0.16), darkMetal, s*1.08,-0.55,-0.12);
-        arm.rotation.x = 0.28; g.add(arm);
-      });
-      g.add(mesh(new THREE.BoxGeometry(2.26,0.12,0.34), darkMetal, 0,-1.12,-0.28));
-      var cone = lightCone(1.5, 2.4, 0.055);
-      cone.rotation.x = Math.PI/2 + 0.22; cone.position.set(0,-0.05,1.45); g.add(cone);
-      return g;
-    }
-
-    /* --- Bulb --- */
-    function buildBulb(){
-      var g = new THREE.Group();
-      var diffuser = lathe([[0.01,1.62],[0.3,1.54],[0.56,1.3],[0.7,0.9],[0.68,0.48],[0.52,0.08],[0.35,-0.14]], lensCool);
-      g.add(diffuser);
-      g.add(lathe([[0.35,-0.14],[0.42,-0.46],[0.35,-0.86],[0.27,-1.06],[0.01,-1.08]], plastic));
-      g.add(mesh(new THREE.CylinderGeometry(0.27,0.27,0.44,36), alu, 0,-1.3,0));
-      for(var i=0;i<4;i++)
-        g.add(mesh(new THREE.TorusGeometry(0.275,0.03,10,40), alu, 0,-1.14-i*0.11,0, Math.PI/2));
-      var tip = mesh(new THREE.SphereGeometry(0.16,24,18), plastic, 0,-1.56,0);
-      tip.scale.y = 0.65; g.add(tip);
-      g.add(mesh(new THREE.TorusGeometry(0.36,0.025,10,48), amberRing, 0,-0.14,0, Math.PI/2));
-      return g;
-    }
-
-    /* --- Panel --- */
-    function buildPanel(){
-      var g = new THREE.Group();
-      var body = new THREE.Group(); body.rotation.x = -0.1; g.add(body);
-      body.add(mesh(new THREE.BoxGeometry(2.45,1.6,0.13), alu, 0,0,0));
-      body.add(mesh(new THREE.BoxGeometry(2.28,1.43,0.05), lensCool, 0,0,0.07));
-      body.add(mesh(new THREE.BoxGeometry(2.45,0.07,0.16), graphite, 0,0.8,0));
-      body.add(mesh(new THREE.BoxGeometry(2.45,0.07,0.16), graphite, 0,-0.8,0));
-      [-1,1].forEach(function(s){
-        body.add(mesh(new THREE.CylinderGeometry(0.016,0.016,1.15,8), darkMetal, s*1.0,1.38,0));
-      });
-      body.add(mesh(new THREE.BoxGeometry(2.3,0.09,0.24), graphite, 0,1.98,0));
-      var cone = lightCone(1.9, 1.5, 0.05);
-      cone.scale.z = 0.55; cone.position.y = -1.55; g.add(cone);
-      return g;
-    }
-
-
-    function buildTube(){var g=new THREE.Group();
-      g.add(mesh(new THREE.CylinderGeometry(0.16,0.16,3.4,32),plastic,0,0,0,0,0,Math.PI/2));
-      g.add(mesh(new THREE.CylinderGeometry(0.17,0.17,0.22,32),alu,-1.8,0,0,0,0,Math.PI/2));
-      g.add(mesh(new THREE.CylinderGeometry(0.17,0.17,0.22,32),alu,1.8,0,0,0,0,Math.PI/2));
-      g.add(mesh(new THREE.BoxGeometry(3.2,0.05,0.18),lensWarm,0,-0.15,0));
-      g.add(lightCone(1.6,1.6,0.10)).children;
-      var cone=lightCone(1.7,1.7,0.10);cone.position.y=-1.0;cone.scale.z=0.4;g.add(cone);
-      return g;}
-    function buildDown(){var g=new THREE.Group();
-      g.add(mesh(new THREE.CylinderGeometry(0.95,0.8,0.35,48),plastic,0,0.55,0));
-      g.add(mesh(new THREE.TorusGeometry(0.92,0.06,14,64),alu,0,0.38,0,Math.PI/2));
-      g.add(mesh(new THREE.CylinderGeometry(0.72,0.72,0.08,48),lensWarm,0,0.34,0));
-      var cone=lightCone(1.25,2.0,0.13);cone.position.y=-0.75;g.add(cone);
-      return g;}
-    function buildSpot(){var g=new THREE.Group();
-      g.add(mesh(new THREE.BoxGeometry(2.6,0.12,0.22),graphite,0,1.25,0));
-      [-0.85,0,0.85].forEach(function(x){
-        g.add(mesh(new THREE.CylinderGeometry(0.05,0.05,0.35,12),darkMetal,x,1.02,0));
-        var head=new THREE.Group();head.position.set(x,0.62,0);head.rotation.x=0.5;
-        head.add(mesh(new THREE.CylinderGeometry(0.3,0.38,0.75,32),graphite,0,0,0));
-        head.add(mesh(new THREE.CylinderGeometry(0.3,0.3,0.06,32),lensWarm,0,-0.4,0));
-        g.add(head);});
-      var cone=lightCone(1.5,2.0,0.10);cone.position.y=-0.7;g.add(cone);
-      return g;}
-    function buildStreet(){var g=new THREE.Group();
-      g.add(mesh(new THREE.CylinderGeometry(0.09,0.11,3.0,16),darkMetal,-1.15,-0.4,0));
-      g.add(mesh(new THREE.CylinderGeometry(0.06,0.06,1.5,12),darkMetal,-0.45,1.08,0,0,0,Math.PI/2.25));
-      var head=new THREE.Group();head.position.set(0.55,1.25,0);head.rotation.z=-0.08;
-      head.add(mesh(new THREE.BoxGeometry(1.7,0.18,0.62),graphite,0,0,0));
-      head.add(mesh(new THREE.BoxGeometry(1.45,0.05,0.45),lensCool,0.05,-0.12,0));
-      g.add(head);
-      var cone=lightCone(1.35,2.2,0.12);cone.position.set(0.6,-0.1,0);g.add(cone);
-      return g;}
-    function buildStrip(){var g=new THREE.Group();
-      var pts=[];for(var i=0;i<=60;i++){var t=i/60;
-        pts.push(new THREE.Vector3(-1.9+t*3.8,Math.sin(t*Math.PI*2.2)*0.55,Math.cos(t*Math.PI*2.2)*0.35));}
-      var curve=new THREE.CatmullRomCurve3(pts);
-      g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,120,0.055,10),
-        new THREE.MeshStandardMaterial({color:0xfff3d6,emissive:0x1e88c7,emissiveIntensity:2.2,roughness:0.4})));
-      g.add(mesh(new THREE.BoxGeometry(0.55,0.28,0.4),graphite,-2.05,-0.75,0));
-      return g;}
-
-    var models = {
-      "highbay-150": buildHighBay(),
-      "flood-100": buildFlood(),
-      "bulb-18": buildBulb(),
-      "panel-36": buildPanel(),
-      "tube": buildTube(),
-      "down": buildDown(),
-      "spot": buildSpot(),
-      "street": buildStreet(),
-      "strip": buildStrip()
-    };
-    var stage = new THREE.Group(); scene.add(stage);
-    if(!models[initialId]) initialId="flood-100";
-    Object.keys(models).forEach(function(id){
-      models[id].visible = (id === initialId);
-      stage.add(models[id]);
-    });
-    stage.position.y = 0.12;
-
-    /* floor + glow ring + dust */
-    var floor = mesh(new THREE.CircleGeometry(2.35,64),
-      new THREE.MeshStandardMaterial({color:0x141c25, roughness:0.35, metalness:0.6}),
-      0,-2.02,0, -Math.PI/2);
-    scene.add(floor);
-    scene.add(mesh(new THREE.TorusGeometry(1.75,0.016,10,90),
-      new THREE.MeshStandardMaterial({color:0x1e88c7, emissive:0x14719f, emissiveIntensity:0.45, roughness:0.5}),
-      0,-2.0,0, Math.PI/2));
-
-    var sprite = (function(){
-      var c = document.createElement("canvas"); c.width = c.height = 64;
-      var x = c.getContext("2d");
-      var g = x.createRadialGradient(32,32,0,32,32,32);
-      g.addColorStop(0,"rgba(255,230,180,1)"); g.addColorStop(0.4,"rgba(255,200,110,.55)"); g.addColorStop(1,"rgba(255,200,110,0)");
-      x.fillStyle = g; x.fillRect(0,0,64,64);
-      return new THREE.CanvasTexture(c);
-    })();
-    var count = 200, pos = new Float32Array(count*3);
-    for(var i=0;i<count;i++){
-      pos[i*3]   = (Math.random()-0.5)*7;
-      pos[i*3+1] = (Math.random()-0.5)*4.6;
-      pos[i*3+2] = (Math.random()-0.5)*3.5;
-    }
-    var pgeo = new THREE.BufferGeometry();
-    pgeo.setAttribute("position", new THREE.BufferAttribute(pos,3));
-    var dust = new THREE.Points(pgeo, new THREE.PointsMaterial({
-      size:0.07, map:sprite, transparent:true, opacity:0.6,
-      blending:THREE.AdditiveBlending, depthWrite:false}));
-    scene.add(dust);
-
-    /* interaction */
-    var targetRotY = -0.45, rotY = -0.45, targetTilt = 0.06, tilt = 0.06;
-    var dragging = false, lastX = 0, lastY = 0, popStart = 0;
-    var parX = 0, parY = 0, mouseX = 0, mouseY = 0;
-
-    holder.addEventListener("pointerdown", function(e){
-      dragging = true; lastX = e.clientX; lastY = e.clientY;
-      holder.setPointerCapture(e.pointerId);
-    });
-    holder.addEventListener("pointermove", function(e){
-      var r = holder.getBoundingClientRect();
-      mouseX = ((e.clientX - r.left)/r.width - 0.5)*2;
-      mouseY = ((e.clientY - r.top)/r.height - 0.5)*2;
-      if(!dragging) return;
-      targetRotY += (e.clientX - lastX)*0.011;
-      targetTilt = Math.max(-0.45, Math.min(0.5, targetTilt + (e.clientY - lastY)*0.005));
-      lastX = e.clientX; lastY = e.clientY;
-    });
-    ["pointerup","pointercancel"].forEach(function(ev){
-      holder.addEventListener(ev, function(){ dragging = false; });
-    });
-
-    window.MRStage = {
-      show: function(id){
-        if(!models[id]) return;
-        Object.keys(models).forEach(function(k){ models[k].visible = (k === id); });
-        popStart = performance.now();
-      }
-    };
-
-    function resize(){
-      var w = holder.clientWidth, h = holder.clientHeight;
-      if(!w || !h) return;
-      renderer.setSize(w, h);
-      camera.aspect = w/h;
-      camera.position.z = camera.aspect < 0.9 ? 9.2 : 7.4;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    var visible = true;
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(entries){ visible = entries[0].isIntersecting; })
-        .observe(holder);
-    }
-
-    var fallback = document.getElementById("stageFallback");
-    var firstFrame = true, startMs = performance.now(), lastMs = startMs;
-
-    function frame(){
-      if(!document.body.contains(holder)) return;
-      requestAnimationFrame(frame);
-      if(!visible && !firstFrame) return;
-      var now = performance.now();
-      var dt = Math.min((now - lastMs)/1000, 0.05);
-      lastMs = now;
-      var t = (now - startMs)/1000;
-
-      if(!dragging && !reduced) targetRotY += dt*0.35;
-      rotY += (targetRotY - rotY)*Math.min(1, dt*7);
-      tilt += (targetTilt - tilt)*Math.min(1, dt*7);
-      stage.rotation.y = rotY;
-      stage.rotation.x = tilt;
-      stage.position.y = 0.12 + (reduced ? 0 : Math.sin(t*1.15)*0.07);
-
-      var pop = popStart ? Math.min(1, (performance.now()-popStart)/380) : 1;
-      var s = 0.9 + 0.1*(1-Math.pow(1-pop,3));
-      stage.scale.set(s,s,s);
-
-      parX += (mouseX - parX)*Math.min(1, dt*3.5);
-      parY += (mouseY - parY)*Math.min(1, dt*3.5);
-      camera.position.x = parX*0.55;
-      camera.position.y = 0.75 - parY*0.35;
-      camera.lookAt(0, 0, 0);
-
-      dust.rotation.y = t*0.02;
-      glow.intensity = 24 + Math.sin(t*2.2)*3;
-
-      renderer.render(scene, camera);
-      if(firstFrame){ firstFrame = false; if(fallback) fallback.style.display = "none"; }
-    }
-    frame();
-  }
-};
 
 render();
