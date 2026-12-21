@@ -809,3 +809,6 @@ h1 .w{display:inline-block;animation:wordIn .65s cubic-bezier(.2,.8,.25,1.15) bo
   *,*::before,*::after{transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* Fan Rod client photo as-is: full tall frame, no blurred sides */
+.cat-card .ph img[src*="fan-rod-original"],.prod .ph img[src*="fan-rod-original"],.pd-visual img[src*="fan-rod-original"]{object-fit:contain;padding:0;background:#fff}
