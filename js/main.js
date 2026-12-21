@@ -52,7 +52,7 @@ var CATS = [
     blurb: "Heavy duty sealed flood lights for facades, gardens and grounds.",
     range: "50W to 200W" },
   { id: "fan-rods", name: "Fan Rods", eyebrow: "All Sizes",
-    img: "assets/client/fan-rod.svg",
+    img: "assets/client/fan-rod-client.svg",
     blurb: "Ceiling fan rods in every length, made for high and low ceilings.",
     range: "15 inch to 120 inch" }
 ];
@@ -153,7 +153,7 @@ var PRODUCTS = [
       ["Protection Features", "Surge protection"], ["Certification", "CE / RoHS"],
       ["Warranty", "1 to 2 years, by model"]] },
   { id: "fan-rod", name: "Fan Rod", cat: "fan-rods", badge: "All Sizes",
-    img: "assets/client/fan-rod.svg", box: "assets/client/fan-rod.svg",
+    img: "assets/client/fan-rod-client.svg", box: "assets/client/fan-rod-client.svg",
     desc: "Ceiling fan rods in all sizes from 15 inch to 120 inch, for high and low ceilings.",
     specs: [["Sizes", "15 inch to 120 inch"], ["Use", "Ceiling fan mounting"],
       ["Availability", "All sizes, also on demand"]] }
