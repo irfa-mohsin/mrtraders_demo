@@ -492,3 +492,134 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(26,105,157,.45);outl
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- responsiveness: every screen ---------- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+@supports not (overflow:clip){body{overflow-x:hidden}}
+h1,h2,h3,h4,p,a,button,span{overflow-wrap:break-word}
+img,iframe,table{max-width:100%}
+.btn{max-width:100%}
+.filter-btn{min-height:44px}
+.chat-quick button,.chat-quick a{min-height:40px;display:inline-flex;align-items:center}
+.chat-head button{width:40px;height:40px;flex:none}
+.chat-panel{max-height:calc(100dvh - 170px)}
+.chat-body{min-height:0}
+.form-grid input,.form-grid textarea,.chat-input input{font-size:16px}
+.spec-table td{overflow-wrap:anywhere}
+.foot-links a{padding:8px 0}
+.stat b{font-size:clamp(24px,3.4vw,34px)}
+
+/* large screens: use the space, keep equal side margins */
+@media (min-width:1680px){
+  .wrap{max-width:1360px}
+  section{padding:84px 0}
+  .showcase-photo img{height:420px}
+  .hero-grid{gap:64px}
+}
+
+/* small laptop / large tablet: five-across rows stay until they get tight */
+@media (max-width:1080px){
+  .cat-grid,.benefits{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (min-width:881px) and (max-width:1080px){
+  .hero-grid{gap:36px}
+  .hero h1{font-size:clamp(40px,5.2vw,56px)}
+  .showcase-photo img{height:340px}
+  .showcase-tab{font-size:13.5px}
+  .catalogue-grid{grid-template-columns:260px minmax(0,1fr);gap:40px}
+  .pd-grid,.about-grid{gap:40px}
+  .foot{gap:30px}
+}
+@media (max-width:960px){
+  .cat-grid,.benefits{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* tablet: two/three columns instead of one stretched column */
+@media (max-width:880px){
+  .hero-showcase,.pd-visual,.about-visual{max-width:620px;margin-inline:auto;width:100%}
+  .adv-grid,.glow-grid,.sol-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .prod .actions{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sol-card{min-height:290px}
+  .adv-card p,.glow-card p,.step p{max-width:560px}
+  .foot-links a{padding:10px 0}
+}
+@media (max-width:700px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .adv-grid,.glow-grid,.sol-grid,.steps{grid-template-columns:minmax(0,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .hero h1{font-size:clamp(34px,9.5vw,44px)}
+  .sec{font-size:clamp(27px,7.4vw,36px)}
+  .page-hero h1{font-size:clamp(31px,8.6vw,42px)}
+  .pd-info h1{font-size:clamp(29px,8vw,40px)}
+  .lead{font-size:16px}
+  .hero .sub{font-size:16.5px}
+}
+
+/* phones */
+@media (max-width:560px){
+  section{padding:46px 0}
+  .nav{min-height:66px;gap:14px}
+  .logo-img{height:44px}
+  .logo-text b{font-size:17px}
+  .logo-text small{font-size:10px}
+  .burger{width:44px;height:44px}
+  .hero{padding:36px 0 46px}
+  .hero-points{gap:14px 20px;font-size:13.5px}
+  .hero-points b{font-size:17px}
+  .hero-ctas .btn,.catalogue-actions .btn,.pd-actions .btn{
+    flex:1 1 140px;padding:13px 12px;font-size:14.5px;white-space:normal;text-align:center}
+  .showcase-brand{display:none}
+  .showcase-badge{font-size:10.5px}
+  .showcase-photo img{height:min(300px,72vw)}
+  .hero-spec{gap:12px}
+  .hero-spec-buy{width:100%;justify-content:space-between}
+  .showcase-tabs{padding:12px 12px 14px;gap:7px}
+  .showcase-tab{flex:1 1 30%;font-size:12.5px;padding:10px 3px}
+  .catalogue-cover{max-width:250px;transform:rotate(-1.5deg)}
+  .cat-grid,.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-card .ph{padding:12px}
+  .cat-card .body{padding:14px}
+  .cat-card h3{font-size:16.5px}
+  .cat-card p{font-size:13px}
+  .benefit{padding:22px 10px}
+  .benefit h3{font-size:15px}
+  .adv-card,.glow-card,.step{padding:26px 22px}
+  .sol-card{min-height:260px}
+  .sol-card .body{padding:22px}
+  .sol-card h3{font-size:23px}
+  .stat{padding:22px 12px}
+  .faq details{padding:2px 16px}
+  .faq summary{font-size:15.5px;padding:15px 0}
+  .filter-row{gap:8px;margin-top:26px}
+  .filter-btn{padding:9px 15px;font-size:13.5px}
+  .quote-note{padding:22px 20px}
+  .pd-visual{padding:20px}
+  .about-visual{padding:26px;min-height:280px}
+  .panel{padding:24px 18px}
+  .contact-map{height:260px}
+  .page-hero{padding:40px 0 6px}
+  .badge{font-size:10.5px;padding:4px 9px;top:10px;left:10px}
+  .spec-pills span{font-size:11px;padding:3px 8px}
+  .foot-base{flex-direction:column;gap:6px}
+  .chat-panel{bottom:132px;max-height:calc(100dvh - 150px)}
+}
+
+/* small phones */
+@media (max-width:380px){
+  .wrap{padding:0 14px}
+  .prod-grid{gap:11px}
+  .prod{padding:10px}
+  .prod h3{font-size:15px}
+  .prod .desc{font-size:12.5px}
+  .cat-grid,.benefits,.stats{gap:12px}
+  .showcase-tab{flex:1 1 40%}
+  .hero-ctas .btn{flex-basis:120px}
+  .float-stack{right:12px;bottom:12px}
+  .to-top{left:12px;bottom:12px;width:52px;height:52px}
+  .chat-panel{right:12px;width:calc(100vw - 24px)}
+}
