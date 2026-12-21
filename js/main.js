@@ -729,9 +729,61 @@ function addTilt(node, max, lift) {
 function initTilt(scope) {
   if (!motionOK() || !scope || !scope.querySelectorAll) return;
   var hero = scope.querySelector ? scope.querySelector("#heroShowcase") : null;
-  if (hero) addTilt(hero, 5, 2);
-  scope.querySelectorAll(".prod,.cat-card").forEach(function (n) { addTilt(n, 4, 6); });
+  if (hero) addTilt(hero, 7, 4);
+  scope.querySelectorAll(".prod,.cat-card").forEach(function (n) { addTilt(n, 6, 9); });
+  scope.querySelectorAll(".adv-card,.sol-card,.glow-card,.benefit,.stat").forEach(function (n) { addTilt(n, 3.5, 6); });
 }
+/* ---------- full animated: headline words + count-up numbers ---------- */
+function reducedMotionPref() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function splitHeadlines() {
+  if (reducedMotionPref()) return;
+  document.querySelectorAll(".hero h1,.page-hero h1").forEach(function (h) {
+    if (h.dataset.split) return;
+    h.dataset.split = "1";
+    var words = h.textContent.trim().split(/\s+/);
+    h.innerHTML = words.map(function (w, i) {
+      return '<span class="w" style="animation-delay:' + (i * 90) + 'ms">' + esc(w) + "</span>";
+    }).join(" ");
+  });
+}
+function countUp(node) {
+  var finalText = node.textContent.trim();
+  var m = finalText.match(/^(PF > )?([\d,]+(?:\.\d+)?)(\+?)$/);
+  if (!m || reducedMotionPref()) return;
+  var prefix = m[1] || "", suffix = m[3] || "";
+  var target = parseFloat(m[2].replace(/,/g, ""));
+  var decimals = (m[2].split(".")[1] || "").length;
+  var grouped = m[2].indexOf(",") > -1;
+  var start = null, dur = 1400;
+  function fmt(v) {
+    var s = v.toFixed(decimals);
+    if (grouped) s = Number(s).toLocaleString("en-US");
+    return prefix + s + suffix;
+  }
+  function step(ts) {
+    if (!node.isConnected) return;
+    if (!start) start = ts;
+    var t = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - t, 3);
+    node.textContent = t >= 1 ? finalText : fmt(target * eased);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function initCountUps() {
+  var nodes = document.querySelectorAll(".stat b,.hero-points b");
+  if (!nodes.length) return;
+  if (reducedMotionPref() || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.35 });
+  nodes.forEach(function (n) { io.observe(n); });
+}
+
 function render() {
   var hash = location.hash.replace(/^#\/?/, "");
   var parts = hash.split("/").filter(Boolean);
@@ -765,18 +817,21 @@ function render() {
   appEl.classList.add("page-enter");
   initPage();
   initTilt(document);
+  splitHeadlines();
+  initCountUps();
   try {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target);
           setTimeout(function () { e.target.classList.remove("reveal", "in");
-            e.target.style.transitionDelay = ""; }, 850); }
+            e.target.style.transitionDelay = ""; }, 1500); }
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll("section,.prod,.cat-card,.adv-card,.benefit,.sol-card,.stat,.step")
-      .forEach(function (n, i) {
+    document.querySelectorAll("section,.prod,.cat-card,.adv-card,.benefit,.sol-card,.stat,.step,.glow-card,.panel,.quote-note,.catalogue-cover")
+      .forEach(function (n) {
         n.classList.add("reveal");
-        n.style.transitionDelay = (i % 4) * 60 + "ms";
+        var sib = n.parentElement ? Array.prototype.indexOf.call(n.parentElement.children, n) : 0;
+        n.style.transitionDelay = (Math.min(sib, 7) * 85) + "ms";
         io.observe(n);
       });
   } catch (e) {}
@@ -809,13 +864,15 @@ function initPage() {
         photo.alt = p.name + " real product photo";
         el("heroModelName").textContent = p.name;
         el("heroModelSpec").textContent = p.spec;
-        el("heroBadge").textContent = p.badge;
+        var hb = el("heroBadge");
+        hb.textContent = p.badge;
+        hb.style.animation = "none"; void hb.offsetWidth; hb.style.animation = "";
         el("heroWa").href = waLink("Hello, I need the price of " + p.name + ".");
         photo.classList.remove("switching");
       };
       if (reducedMotion || !photo) { swap(); return; }
       photo.classList.add("switching");
-      setTimeout(swap, 240);
+      setTimeout(swap, 300);
     };
     var startAuto = function () {
       if (reducedMotion || heroTimer) return;
@@ -848,7 +905,7 @@ function initPage() {
       el("shopGrid").innerHTML = list.map(prodCard).join("");
       el("shopGrid").querySelectorAll(".prod").forEach(function (n, i) {
         n.classList.add("card-pop");
-        n.style.animationDelay = (i % 8) * 40 + "ms";
+        n.style.animationDelay = (i % 8) * 65 + "ms";
       });
       initTilt(el("shopGrid"));
       el("shopCount").textContent = "Showing " + list.length + " of "
