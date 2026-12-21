@@ -8,7 +8,7 @@ var SITE = {
   contactName: "Malik M. Riaz",
   contacts: [
     { name: "Malik M. Riaz", phone: "0321-4068093", wa: "923214068093" },
-    { name: "Malik M. Shahbaz", phone: "0321-4887973", wa: "923214887973" }
+    { name: "Malik Faryad", phone: "0315-1515624", wa: "923151515624" }
   ],
   ga4: "", metaPixel: ""
 };
