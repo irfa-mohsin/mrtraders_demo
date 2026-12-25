@@ -1008,3 +1008,11 @@ h1 .w{display:inline-block;animation:wordIn .65s cubic-bezier(.2,.8,.25,1.15) bo
   .wa-float,.chat-float{width:46px;height:46px}
   .chat-panel{right:10px;width:calc(100vw - 20px);bottom:118px}
 }
+
+/* showcase tabs: always three equal tabs in one row, never 2 + 1 stretched */
+@media (max-width:880px){
+  .showcase-tab{flex:1 1 0}
+}
+@media (max-width:360px){
+  .showcase-tab{font-size:11px;letter-spacing:-.01em}
+}
