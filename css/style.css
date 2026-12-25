@@ -1016,3 +1016,18 @@ h1 .w{display:inline-block;animation:wordIn .65s cubic-bezier(.2,.8,.25,1.15) bo
 @media (max-width:360px){
   .showcase-tab{font-size:11px;letter-spacing:-.01em}
 }
+
+/* product card buttons (25 Dec 2026, Irfa screenshot): Chat on WhatsApp was
+   wrapping to two lines and looking like a tall oval. One line always,
+   compact height, softer radius inside cards. */
+.prod .actions .btn{white-space:nowrap;border-radius:14px}
+@media (max-width:880px){
+  .prod .actions .btn{font-size:12px;padding:8px 4px;min-height:38px;letter-spacing:-.01em}
+}
+@media (max-width:640px){
+  .prod .actions .btn{font-size:clamp(11px,3.3vw,12.5px);padding:7px 3px;min-height:36px}
+  .prod .actions .btn svg{width:14px;height:14px}
+}
+@media (hover:none),(pointer:coarse){
+  .flip-hint{display:none}
+}
